@@ -57,4 +57,4 @@ Quy tắc đóng gói:
 
 - Số nhóm X để đặt tên ZIP.
 - File template LaTeX của môn chưa có trong repo; SEM-50 cần nhận template trước khi chuyển nội dung.
-- Lịch: SEM-34, 36, 37, 41–45 và 50 đã quá hạn ghi trong `tasks/DEADLINES.md`; báo cáo không có mục Kết quả đầu ra thật nếu các lần chạy chính chưa xong.
+- Hạn nộp đã được dời so với kế hoạch ban đầu. Khi viết mục Kết quả đầu ra, dùng pilot đã kiểm chứng và ghi rõ những lượt đo chính còn thiếu.

@@ -4,7 +4,7 @@ Cập nhật 29/10/2026 theo yêu cầu chia nhỏ. Mỗi task đúng một owne
 
 [Mở Project nhóm theo người](https://github.com/users/ThanhTris/projects/3/views/2); bảng này chỉ hiển thị task thực hiện hiện hành, được nhóm theo Owner và sắp hạn tăng dần. Mỗi thẻ đồng thời được gán đúng một tài khoản Assignees tương ứng.
 
-Hạn cuối 13/11/2026; bài nói 15 phút gồm demo. Tổng công sức giữ 100: thực hành/cơ chế 80, nghiên cứu/lập luận 20. Số task không đại diện khối lượng: Vinh có nhiều ca nhỏ; mỗi task chỉ 1–5 đơn vị.
+Mốc 13/11/2026 thuộc lịch ban đầu. Bài nói 15 phút gồm demo. Tổng công sức giữ 100: thực hành/cơ chế 80, nghiên cứu/lập luận 20. Số task không đại diện khối lượng: Vinh có nhiều ca nhỏ; mỗi task chỉ 1–5 đơn vị.
 
 | Người | GitHub | Số task | Công sức / 100 |
 |---|---|---:|---:|

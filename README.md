@@ -20,11 +20,11 @@
 - Không bắt buộc framework; chọn Kotlin native để quan sát cơ chế Android trực tiếp.
 - Thiết bị: **OPPO Find X9 và máy ảo Android**. Đã có pilot trên emulator Android 17/API 37. SEM-42 còn chờ đối chiếu trên OPPO.
 - 80% công sức cho cơ chế, demo và thực nghiệm; 20% cho nghiên cứu, lập luận và đối chiếu tài liệu.
-- Hạn bàn giao **13/11/2026**, giữ mốc ban đầu 23/10/2026; kế hoạch điều chỉnh từ 28/10/2026.
+- Ngày **13/11/2026** là mốc trong kế hoạch ba tuần ban đầu. Hạn nộp đã được dời, ngày mới chưa được ghi trong repo.
 - Repo public: [ThanhTris/Seminar-IE307](https://github.com/ThanhTris/Seminar-IE307).
 
 ## Tiến độ ngày 19/11/2026
 
-**Đúng hướng về cơ chế, chậm 6 ngày so với hạn 13/11.** GitHub Project ghi 37/45 task Done, 2 In Progress, 1 Review và 5 Todo. Build debug, server và pilot periodic trên emulator đã chạy được. Trong 20 lượt pilot SEM-41 có 8 lượt hợp lệ và 12 lượt bị loại. Cả 27 lượt đo chính trên emulator và 6 lượt trên OPPO đều chưa chạy. [Tổng hợp thực nghiệm](experiments/SUMMARY.md)
+**Seminar đang đi đúng hướng về cơ chế.** GitHub Project ghi 37/45 task Done, 2 In Progress, 1 Review và 5 Todo. Build debug, server và pilot periodic trên emulator đã chạy được. Trong 20 lượt pilot SEM-41 có 8 lượt hợp lệ và 12 lượt bị loại. Cả 27 lượt đo chính trên emulator và 6 lượt trên OPPO đều chưa chạy. [Tổng hợp thực nghiệm](experiments/SUMMARY.md)
 
 Phần còn thiếu để chứng minh đủ chủ đề là một lượt FCM data-only thật có log từ server tới lúc app cập nhật Room ở nền. Trước mắt nhóm có thể diễn tập bằng lệnh kiểm payload và bản ghi periodic. Các đầu ra nộp còn thiếu gồm báo cáo LaTeX/PDF, PPTX, APK bàn giao có checksum, video Drive và manifest gói ZIP. [Kế hoạch hoàn thiện](docs/PLAN.md#10-thứ-tự-hoàn-thiện-sau-rà-soát-1911) · [Kịch bản demo](slides/DEMO_SCRIPT.md)

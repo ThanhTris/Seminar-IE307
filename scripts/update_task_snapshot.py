@@ -277,7 +277,7 @@ def update_docs(catalog, by, statuses, stamp):
         body += '''<!-- deadline-policy:start -->
 ## Deadline từng task
 
-[Lịch đầy đủ theo từng người](DEADLINES.md). Mỗi task có ngày và giờ bàn giao theo UTC+7; cột `Deadline (UTC+7)` trên Project hiển thị đầy đủ. Các gate trong cùng ngày được xếp giờ bàn giao trước task nhận đầu vào. Gói cuối SEM-55 hạn 12/11/2026 22:00, ngày 13/11 dành dự phòng đến 22:00.
+[Lịch đầy đủ theo từng người](DEADLINES.md). Mỗi task có ngày và giờ bàn giao theo UTC+7; cột `Deadline (UTC+7)` trên Project hiển thị đầy đủ. Các gate trong cùng ngày được xếp giờ bàn giao trước task nhận đầu vào. Theo kế hoạch ban đầu, SEM-55 có mốc bàn giao 12/11/2026 lúc 22:00 và dự phòng đến 13/11 lúc 22:00. Hạn nộp đã được dời, ngày mới chưa được ghi trong repo.
 <!-- deadline-policy:end -->
 
 '''
@@ -332,7 +332,7 @@ Project là nguồn Status hiện hành. Sau khi đổi Status nguồn, chạy `
     if catalog.get('deadline_at'):
         deadline_doc = '''# Deadline từng task — một người thực hiện
 
-Tất cả mốc dưới đây dùng **giờ Việt Nam (UTC+7)**, năm **2026**. Đây là lịch mục tiêu bàn giao, không phải thời điểm task đã hoàn thành. Gói cuối SEM-55 chốt **12/11 lúc 22:00**; dự phòng sửa lỗi/nghiệm thu cuối đến **13/11 lúc 22:00**.
+Tất cả mốc dưới đây dùng **giờ Việt Nam (UTC+7)**, năm **2026**. Bảng ghi lịch mục tiêu của từng task. Trong kế hoạch ban đầu, SEM-55 bàn giao **12/11 lúc 22:00** và dự phòng đến **13/11 lúc 22:00**. Hạn nộp đã được dời, ngày mới chưa được ghi trong repo.
 
 [Mở Project theo người](https://github.com/users/ThanhTris/projects/3/views/2) · [Task và trạng thái đầu vào](README.md).
 

@@ -1,6 +1,6 @@
 # Task board — mỗi task một người
 
-Phân công 29/10/2026: **45 task SEM-11…SEM-55**, mỗi task đúng một người thực hiện. Tiến độ được đối chiếu Project trong snapshot bên dưới. Hạn cuối 13/11/2026, 15 phút gồm demo, giữ 80 đơn vị thực hành/cơ chế và 20 nghiên cứu/lập luận.
+Phân công 29/10/2026: **45 task SEM-11…SEM-55**, mỗi task đúng một người thực hiện. Tiến độ được đối chiếu Project trong snapshot bên dưới. Bài nói dài 15 phút gồm demo. Phân bổ 80 đơn vị thực hành/cơ chế và 20 nghiên cứu/lập luận.
 
 [Project hiện hành](https://github.com/users/ThanhTris/projects/3/views/1) · [Project nhóm theo người](https://github.com/users/ThanhTris/projects/3/views/2) · [Phân công trong repo](../docs/TEAM_ASSIGNMENTS.md) · [Dữ liệu task](catalog.json).
 
@@ -14,7 +14,7 @@ SEM-01…SEM-10 chỉ còn là nhóm lịch sử với link tới task thay th�
 <!-- deadline-policy:start -->
 ## Deadline từng task
 
-[Lịch đầy đủ theo từng người](DEADLINES.md). Mỗi task có ngày và giờ bàn giao theo UTC+7; cột `Deadline (UTC+7)` trên Project hiển thị đầy đủ. Các gate trong cùng ngày được xếp giờ bàn giao trước task nhận đầu vào. Gói cuối SEM-55 hạn 12/11/2026 22:00, ngày 13/11 dành dự phòng đến 22:00.
+[Lịch đầy đủ theo từng người](DEADLINES.md). Mỗi task có ngày và giờ bàn giao theo UTC+7; cột `Deadline (UTC+7)` trên Project hiển thị đầy đủ. Các gate trong cùng ngày được xếp giờ bàn giao trước task nhận đầu vào. Theo kế hoạch ban đầu, SEM-55 có mốc bàn giao 12/11/2026 lúc 22:00 và dự phòng đến 13/11 lúc 22:00. Hạn nộp đã được dời, ngày mới chưa được ghi trong repo.
 <!-- deadline-policy:end -->
 
 <!-- input-snapshot:start -->

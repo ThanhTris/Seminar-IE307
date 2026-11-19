@@ -1,6 +1,6 @@
 # Kế hoạch hiện hành — Chủ đề 12
 
-Rà soát ngày **19/11/2026** trên `main` tại `9caaf38`. Hạn ba tuần của nhóm là **13/11/2026 (UTC+7)**. Lịch gốc ở mục 6, tiến độ và việc cần làm tiếp ở mục 10.
+Rà soát ngày **19/11/2026** trên `main` tại `9caaf38`. Ngày **13/11/2026 (UTC+7)** là mốc cuối của lịch ba tuần ban đầu. Hạn nộp đã được dời, ngày mới chưa được ghi trong repo. Lịch gốc ở mục 6, tiến độ và việc cần làm tiếp ở mục 10.
 
 ## 1. Kết quả cần đạt
 
@@ -64,7 +64,7 @@ Trước code, SEM-26 (Tâm) chốt docs/API.md và docs/EVENT_SCHEMA.md. SEM-25
 
 Giảm số request/ghi DB là chỉ số công việc; chưa đủ để kết luận tiết kiệm pin. Không cần tự viết scheduler, foreground service hoặc alarm để né hạn chế nền.
 
-## 6. Lịch và gate hiện hành
+## 6. Lịch mục tiêu ban đầu và điều kiện bàn giao
 
 Các task thực hiện là SEM-11…SEM-55, tra dependency đầy đủ tại [task board](../tasks/README.md). SEM-01…10 chỉ giữ mapping lịch sử, không giao nhiều người trên cùng một task.
 
