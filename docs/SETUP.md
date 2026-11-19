@@ -71,7 +71,7 @@ adb devices
 adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
-*Nếu dùng thiết bị thật qua cáp USB:*
+*OPPO qua USB cần bản app trỏ tới `http://127.0.0.1:3000`. Bản hiện tại mặc định dùng địa chỉ emulator. Sau khi có bản phù hợp, chọn đúng thiết bị rồi tạo ánh xạ dưới đây và kiểm bằng một lần lấy snapshot trong app.*
 ```powershell
 # Chuyển tiếp cổng kết nối từ thiết bị về máy host
 adb reverse tcp:3000 tcp:3000
@@ -131,5 +131,5 @@ python experiments/scripts/export_logs.py --run-id "$RUN_ID" --manifest experime
 
 - **Cổng 3000 bị chiếm dụng (EADDRINUSE):** Chạy `Get-Process -Id (Get-NetTCPConnection -LocalPort 3000).OwningProcess | Stop-Process` trên PowerShell hoặc đổi cổng qua biến môi trường `$env:PORT = '3001'`.
 - **Khóa `state.json.lock` cũ sau khi server bị tắt đột ngột (SIGKILL):** Kiểm tra tiến trình cũ đã dừng hoàn toàn, sau đó xóa tệp `server/data/state.json.lock`.
-- **Android không kết nối được Server host (`Connection refused`):** Đảm bảo dùng URL `http://10.0.2.2:3000/api/bulletin` đối với Emulator, hoặc chạy `adb reverse tcp:3000 tcp:3000` đối với thiết bị thật.
+- **Android không kết nối được Server host (`Connection refused`):** Đảm bảo dùng URL `http://10.0.2.2:3000/api/bulletin` đối với Emulator, hoặc kiểm tra cả endpoint loopback trong app lẫn ánh xạ ADB reverse đối với thiết bị thật.
 - **Lỗi Windows fsync thư mục:** Snapshot server đã được cấu hình tối ưu để bỏ qua `fsync` directory trên Windows (commit `af60deb`), bảo đảm an toàn trên mọi hệ điều hành.

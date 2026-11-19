@@ -2,18 +2,17 @@
 
 - **Người thực hiện:** Trang (`rosy179`).
 - **Nhiệm vụ:** [SEM-47](../tasks/backlog/SEM-47.md) — Viết phần silent push và lời dẫn demo 4 phút.
-- **Ngày cập nhật:** 11/11/2026 (UTC+7).
-- **Đối chiếu base source:** `3fa78ac9ca00230253bb60008bedc16a7480b1fd` (`origin/main`).
+- **Ngày cập nhật:** 19/11/2026. Đối chiếu log trên `main` tại `9caaf38`.
 - **Khung thời gian:** **Slide 6 (`07:00–11:00`, tổng 240 giây)** theo [PRESENTATION_PLAN.md](../docs/PRESENTATION_PLAN.md).
 - **Phân vai cố định:**
-  - **Trang (`rosy179`):** Dẫn lời liên tục cả 3 phần (Push, Periodic, Doze/Hybrid) để không ngắt quãng buổi nói.
+  - **Trang (`rosy179`):** Dẫn lời liên tục cả 3 phần (push, periodic, hybrid) để không ngắt quãng buổi nói.
   - **Trí (`ThanhTris`):** Thao tác thiết bị, chạy lệnh CLI và chuyển màn hình log/playback theo nhịp dẫn.
 
 > [!IMPORTANT]
 > **Nguyên tắc demo:**
 > 1. Chỉ nói câu ở thì hoàn thành (*"đã nhận"*, *"đã áp dụng"*) khi dòng sự kiện hiển thị thật trên màn hình live hoặc trên bản ghi playback.
 > 2. **Ngưỡng 30 giây** là quy tắc quản trị thời lượng thuyết trình (timebox 4 phút), **không phải cam kết kỹ thuật (SLA) của FCM**.
-> 3. Hiện trạng dữ liệu tại base `3fa78ac`: Repo đã có dữ liệu thật của Manual M1 ([`M1.md`](../docs/evidence/SEM-28/M1.md)) và 2 lượt chạy Pilot Periodic E01 ([`SEM-29 CHECKS`](../docs/evidence/SEM-29/CHECKS.md)). Pilot Push E02 ([SEM-34](../tasks/backlog/SEM-34.md)) và video demo ([SEM-53](../tasks/backlog/SEM-53.md)) đang `Todo` (`Not run`) do Blocker B1 (chưa có Firebase credential/token thật). Khi chưa có run push bàn giao, phương án dự phòng là dùng `--validate-only` (TH5); chỉ dùng `[PLAYBACK]` push khi SEM-34/SEM-53 bàn giao.
+> 3. Chọn nhánh trước khi lên sân khấu. Hiện dùng TH5 để minh họa payload. Chỉ dùng nhánh gửi thật sau khi SEM-34 đã quan sát E02 trên bản dùng để demo. Nếu có bản ghi push thật, chuẩn bị đúng run để phát lại. [Trạng thái thực nghiệm](../experiments/SUMMARY.md)
 
 ---
 
@@ -24,9 +23,9 @@
 | Phân đoạn | Mốc demo | Mốc toàn bài | Thời lượng | Chế độ | Ngân sách lời nói |
 |---|---|---|---:|---|---:|
 | **1. Baseline & Background** | `0:00–0:30` | `07:00–07:30` | 30s | **`[LIVE]`** | ~45 từ |
-| **2. Push Trigger & Ngưỡng 30s** | `0:30–1:30` | `07:30–08:30` | 60s | **`[LIVE]`** (quá 30s chuyển **`[PLAYBACK]`** / **`[TH5]`**) | ~85 từ |
+| **2. Push Trigger & Ngưỡng 30s** | `0:30–1:30` | `07:30–08:30` | 60s | **TH5** hiện tại. Khi đã có E02, dùng live hoặc playback | ~85 từ |
 | **3. Periodic Tự nhiên** | `1:30–2:30` | `08:30–09:30` | 60s | **`[PLAYBACK — Pilot E01]`** | ~85 từ |
-| **4. Doze / Hybrid Bỏ gửi Push** | `2:30–3:30` | `09:30–10:30` | 60s | **`[PLAYBACK — Skip-Push & Policy]`** | ~85 từ |
+| **4. Hybrid bỏ gửi push** | `2:30–3:30` | `09:30–10:30` | 60s | **`[PLAYBACK — Pilot E06]`** | ~85 từ |
 | **5. Kết nối & Chuyển vai** | `3:30–4:00` | `10:30–11:00` | 30s | **`[TỔNG KẾT]`** | ~45 từ |
 | **Tổng cộng** | | | **240s** | | **~345 từ** |
 
@@ -38,73 +37,32 @@
 
 ### Phân đoạn 1 (`0:00–0:30`) — `[LIVE]` Baseline và Đưa App về Nền
 
-- **Nhãn màn hình:** `[LIVE — emulator-01 — run-demo-01]`
-- **Thao tác của Trí:**
-  1. Mở màn hình cấu hình, nhập run ID và device alias thực của lần demo, chọn mode theo protocol, rồi xác nhận các giá trị hiển thị. Sau cài mới/nâng cấp cần cấu hình lại; không có mode HYBRID mặc định. Chỉ tiếp tục khi thiết bị hiển thị đúng `run_id`, `device_alias`, mode và cache ban đầu `Version cache: v1`.
-  2. Bước chuẩn bị và đối chiếu token:
-     - Trước demo, khởi động lại app một lần (`adb shell am force-stop com.thanhtris.seminarie307 && adb shell am start -n com.thanhtris.seminarie307/.MainActivity`) để `SeminarApp.onCreate()` kích hoạt lưu token vào Room.
-     - Trên terminal, chạy `adb logcat -d -s FcmTokenManager` đối chiếu dòng log thật:
-       `FCM token stored: source=STARTUP, changed=..., fingerprint=<16-hex>`
-       *(Lưu ý: mã trạng thái `fcmTokenStatus = READY` được lưu bền vững trong Room `sync_metadata`; Logcat chỉ ghi dòng `FCM token stored` tại thời điểm lưu token nên cần bước khởi động lại app để log nằm trong buffer. Trạng thái bền vững cũng được xác nhận qua file debug `.local/secrets/device-token.txt` có fingerprint khớp logcat).*
-  3. Bấm **Home** đưa app về nền (`stopped=false`); mở sẵn hai khung log Server và Android đã lọc theo `run-demo-01`.
-- **Lời dẫn của Trang (50 từ, ~22 giây):**
-  > “Bây giờ là 4 phút demo luồng dữ liệu từ trigger đến Room cache. Trên màn hình là app với cache ban đầu **version 1**, run ID và device alias của lần chạy, cùng mode đã chọn theo protocol. Trí vừa bấm nút **Home** đưa app về nền; logcat xác nhận token đã lưu kèm fingerprint an toàn, sẵn sàng nhận tín hiệu ngầm.”
+Trí mở app, chỉ vào version đang có trong Room, mode, run ID và device alias rồi nhấn Home. Trang hỏi “Khi màn hình này đóng, điều gì sẽ khiến dữ liệu trong cache thay đổi?” Nếu gửi FCM thật, kiểm tra quyền mạng cục bộ và fingerprint token trước giờ nói. [Hướng dẫn push](../docs/PUSH.md)
 
----
+### Phân đoạn 2 (`0:30–1:30`) — Tín hiệu push
 
-### Phân đoạn 2 (`0:30–1:30`) — `[LIVE]` Push Trigger và Ngưỡng 30 Giây
+**TH5 đang dùng.** Từ thư mục `server/`, Trí chạy lệnh dưới và chiếu JSON trả về. Trang chỉ vào `data`, `signal_id`, `version_hint` và priority `normal`. Lời dẫn: “Lệnh vừa kiểm cấu trúc bản tin tại máy gửi. Khi gửi thật, app nhận tín hiệu rồi giao việc cho WorkManager. Worker sẽ đọc snapshot và cập nhật Room nếu version mới hơn. Nhóm còn chờ log E02 để xác nhận cả luồng.”
 
-- **Thao tác của Trí:**
-  1. Tại `0:30`, chạy lệnh cập nhật snapshot lên version 2 trên terminal server:
-     ```sh
-     npm run update -- --update-id update-demo-01 --run run-demo-01 --mode PUSH --device emulator-01 --title "Demo v2" --body "Bản tin cập nhật qua silent push"
-     ```
-  2. Tiếp tục chạy lệnh gửi push (đầy đủ tham số):
-     ```sh
-     # Chạy live khi có Firebase credential và token:
-     npm run send-push -- --send --run run-demo-01 --mode PUSH --device emulator-01 --update-id update-demo-01 --signal-id signal-demo-01 --version 2
-     ```
-  3. Tô sáng `server_updated` và `push_send_accepted` trên log server. Đếm đồng hồ 30 giây:
-     - **Nhánh A (Live hoàn tất $\le 30$s):** Tô sáng `push_received` $\to$ `work_enqueued` $\to$ `work_started` $\to$ `snapshot_applied` (v2) trên log Android; sau đó mở lại app đọc cache v2.
-     - **Nhánh B (Live quá 30s):** Dừng chờ live ở giây thứ 30. *Nếu SEM-34/53 đã bàn giao:* mở tab `[PLAYBACK]` của run push. *Nếu chưa có run push (hiện trạng Blocker B1):* chuyển sang **TH5** chạy lệnh kiểm hợp đồng `--validate-only` và đối chiếu bằng chứng Room M1.
+```sh
+npm run send-push -- --validate-only --run run-demo-01 --mode PUSH --device emulator-01 --update-id update-demo-01 --signal-id signal-demo-01 --version 2
+```
 
-- **Lời dẫn của Trang:**
-  - *Mở đầu (`0:30–0:45`, 25 từ):*
-    > “Trí vừa cập nhật bản tin lên version 2 và phát silent push qua FCM. Log server đã ghi `server_updated` và `push_send_accepted` kèm `message_id`.”
-  - *Nhánh A — Live hoàn tất trong 30s (`0:45–1:30`, 60 từ):*
-    > “Phía Android nhận callback ở nền: log ghi `push_received`, adapter enqueue `SyncWorker` thành công (`work_enqueued`). Khi worker chạy, dữ liệu vượt qua Version Guard và commit `snapshot_applied` version 2. Chỉ sau khi cache đã đổi ở nền, Trí mới mở lại app: giao diện hiển thị ngay version 2 đọc từ Room mà không gọi mạng.”
-  - *Nhánh B — Quá 30s chưa hoàn tất (`0:45–1:30`, 70 từ):*
-    > “Đã qua 30 giây kể từ lúc gửi, live chưa có `snapshot_applied`. Xin lưu ý: **30 giây là ngưỡng điều phối thời lượng thuyết trình, không phải cam kết của FCM**. Do repo đang chờ SEM-34 nghiệm thu run push thiết bị vì vướng blocker credential B1, nhóm chuyển sang lệnh kiểm tra hợp đồng `--validate-only` và đối chiếu bằng chứng giao dịch Room M1 để quan sát luồng commit.”
+**Nhánh gửi thật sau khi đã kiểm E02.** Chuẩn bị server store, token và mode PUSH. Các lệnh sau minh họa run có version đầu bằng 1. Khi diễn tập và quay, dùng ID riêng cho lượt đó ở cả app và hai lệnh, điền version thực vừa được server trả về.
 
----
+```sh
+npm run update -- --update-id update-demo-01 --run run-demo-01 --mode PUSH --device emulator-01 --title "Demo v2" --body "Bản tin cập nhật qua silent push"
+npm run send-push -- --send --run run-demo-01 --mode PUSH --device emulator-01 --update-id update-demo-01 --signal-id signal-demo-01 --version 2
+```
 
-### Phân đoạn 3 (`1:30–2:30`) — `[PLAYBACK]` Periodic WorkManager Tự nhiên
+Trí chỉ từng mốc có thật trên log. Trang đọc `server_updated → push_send_accepted → push_received → work_enqueued → work_started → snapshot_applied`. Đối chiếu run và device, nối signal giữa server và callback rồi nối request/work tới version đã apply trước khi mở UI. Nếu hết 30 giây, nói đến mốc cuối đã thấy và chuyển sang bản ghi E02 đã xác minh hoặc TH5. [Protocol E02](../experiments/PROTOCOL.md#e02--push-emulator-và-oppo)
 
-- **Nhãn màn hình:** `[PLAYBACK — Pilot periodic E01: run-sem29-periodic-emulator-20261107-r2 — Android 17 API 37 — run_phase: pilot, validity: NOT_ASSESSED]`
-- **Thao tác của Trí:**
-  1. Mở file `analysis.json` và `events.jsonl` của run pilot SEM-29 r2.
-  2. Chỉ vào mốc đăng ký `periodic_registered` (`10:07:21Z`), lượt recovery của setup (`snapshot_applied` v3 lúc `10:08:35Z`), và quét qua **5 chu kỳ periodic tự nhiên mới** (`10:23:58Z`, `10:39:08Z`, `10:58:22Z`, `11:14:22Z`, `11:34:23Z`).
-- **Lời dẫn của Trang (80 từ, ~35 giây):**
-  > “Sang phút thứ hai là bản ghi **pilot Periodic E01** 90 phút trên máy ảo Android 17. Nhóm không ép chạy worker mà để WorkManager kích hoạt tự nhiên.
-  > Bản ghi cho thấy: `periodic_registered` chỉ là mốc nhận lịch. Trong 90 phút có 6 lần worker chạy: lần đầu là recovery của setup áp dụng version 3, tiếp theo là **5 chu kỳ tự nhiên mới** cách nhau từ 15 đến 20 phút. Khi server không đổi, Version Guard giữ cache và ghi `snapshot_unchanged`, chứng minh chi phí chu kỳ rỗng.”
+### Phân đoạn 3 (`1:30–2:30`) — Phát lại pilot periodic E01
 
----
+Trí mở log emulator của lượt `575a7a`, lọc `work_started` và `snapshot_applied`. Trang nói “Trong 90 phút trên máy ảo này, nhóm quan sát 5 chu kỳ periodic tự nhiên. Cache từ v15 lên v16. Mốc worker bắt đầu và mốc Room ghi version mới cho thấy hai bước riêng trong cùng lần đồng bộ.” [Log E01](../experiments/pilots/run-sem41-pilot-e01-1-20261115-575a7a/events.jsonl) · [Kết quả lọc theo cửa sổ đo](../experiments/pilots/run-sem41-pilot-e01-1-20261115-575a7a/audit.json)
 
-### Phân đoạn 4 (`2:30–3:30`) — `[PLAYBACK]` Giới hạn Doze và Hybrid Bỏ gửi Push
+### Phân đoạn 4 (`2:30–3:30`) — Phát lại pilot hybrid E06
 
-- **Nhãn màn hình:** `[PLAYBACK — Doze Mode (E03) & Fault Injection Skip-Push (E06) — SEM-40 / SEM-38]`
-- **Thao tác của Trí:**
-  1. Chiếu lệnh Doze `dumpsys deviceidle get deep` = `IDLE`, chỉ rõ trigger bị hoãn tới khi thoát idle.
-  2. Chiếu lệnh CLI fault injection:
-     ```sh
-     npm run update -- --update-id update-e06-01 --run run-e06-01 --mode HYBRID --device emulator-01 --title "E06" --body "Skip push" --skip-push
-     ```
-     Tô sáng sự kiện `server_updated` đi kèm `push_send_skipped` (`reason: FAULT_INJECTION_SKIP`, `message_id: null`) và bảng ca kiểm `DUPLICATE_SIGNAL` của `PushInputPolicy`.
-- **Lời dẫn của Trang (80 từ, ~35 giây):**
-  > “Ở phút thứ ba, chúng ta quan sát giới hạn nền và cơ chế tự bảo vệ. Trong Doze Mode, hệ điều hành hoãn tác vụ ngầm cho tới cửa sổ bảo trì hoặc mốc thoát idle; nếu app bị Force-stop (`stopped=true`), broadcast bị chặn hoàn toàn.
-  > Với kịch bản Hybrid bỏ gửi push, lệnh `--skip-push` tạo lỗi có kiểm soát: server tăng version nhưng ghi `push_send_skipped`. Nhờ chế độ **HYBRID**, chu kỳ Periodic tự nhiên tiếp theo sẽ bù đắp kéo dữ liệu. Nếu tín hiệu bị gửi lặp, `PushInputPolicy` chặn bằng `DUPLICATE_SIGNAL`.”
-
----
+Trí mở log lượt `aa16ca`, lần lượt chỉ `server_updated`, `push_send_skipped` và `snapshot_applied` có nguồn PERIODIC. Trang nói “Trong ca thử này, server chủ động bỏ gửi push. Khi periodic worker chạy, nó lấy bản mới và cache từ v21 lên v22. Đây là một lượt pilot trên emulator với cấu hình chưa bật Firebase.” [Log E06](../experiments/pilots/run-sem41-pilot-e06-1-20261116-aa16ca/events.jsonl) · [Manifest thiết bị và build](../experiments/pilots/run-sem41-pilot-e06-1-20261116-aa16ca/manifest.json)
 
 ### Phân đoạn 5 (`3:30–4:00`) — `[TỔNG KẾT]` Kết nối lại 3 Câu hỏi và Chuyển vai
 
@@ -124,10 +82,10 @@
 | Tình huống | Thao tác | Câu dẫn |
 |---|---|---|
 | **TH1: Live xong $\le 30$s** | Tô sáng từ `server_updated` đến `snapshot_applied`; sau đó mới mở app. | *“Trong cửa sổ live, app đã nhận tín hiệu và commit `snapshot_applied` ở nền. Giờ Trí mở lại UI đọc cache mới.”* |
-| **TH2: Quá 30s chưa xong** | Dừng live ở 30s. Nếu có run push: mở `[PLAYBACK]`. Nếu chưa có: dùng TH5. | *“Đã hết 30 giây live; đây là ngưỡng thời lượng trình bày, không phải SLA của FCM. Nhóm chuyển sang bản ghi dự phòng có metadata.”* |
+| **TH2: Quá 30s chưa xong** | Dừng live ở 30s. Nếu có run push: mở `[PLAYBACK]`. Nếu chưa có: dùng TH5. | *“Đã hết 30 giây live; đây là ngưỡng thời lượng trình bày, không phải SLA của FCM. Nhóm chuyển sang phần minh họa dự phòng đã chuẩn bị.”* |
 | **TH3: Trigger bị từ chối** | Tô sáng `push_received` + `trigger_rejected` (`MODE_DISABLED` / `DUPLICATE_SIGNAL`). | *“Callback đã nhận nhưng adapter từ chối xếp lịch đúng theo chính sách bảo vệ đầu vào.”* |
-| **TH4: Sender báo lỗi** | Giữ log lỗi CLI (`push_send_rejected` / `push_send_failed_local`), mở playback. | *“Sender ghi nhận trạng thái từ chối rõ ràng, không báo thành công giả. Nhóm chuyển sang bản ghi playback.”* |
-| **TH5: Chưa có Firebase thật (Blocker B1)** | Chạy `npm run send-push -- --validate-only ...`, đối chiếu test suite và Room M1. | *“Do credential thật đang ở blocker B1, nhóm trình diễn kiểm tra hợp đồng `--validate-only`, bộ test adapter đã pass và bản ghi đồng bộ M1.”* |
+| **TH4: Sender báo lỗi** | Giữ log lỗi CLI (`push_send_rejected` / `push_send_failed_local`), mở bản ghi E02 có thật hoặc chuyển TH5. | *“Sender ghi nhận trạng thái từ chối rõ ràng, không báo thành công giả. Nhóm sẽ chỉ mốc cuối cùng có trên log.”* |
+| **TH5: Chưa có Firebase thật (Blocker B1)** | Chạy lệnh kiểm payload ở phân đoạn 2 rồi mở log E01. | *“Đây là payload CLI đã kiểm ở máy gửi. Tiếp theo chúng ta xem lần WorkManager thật sự cập nhật cache trên emulator.”* |
 
 ---
 

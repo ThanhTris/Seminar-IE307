@@ -25,7 +25,7 @@ cd ..
 Get-FileHash -Algorithm SHA256 android\app\build\outputs\apk\debug\app-debug.apk
 ```
 
-Record build output, app commit, server commit, package/version, SDK levels, dependency lock state, and APK SHA-256 in `release/BUILD_MANIFEST.json`. Install only that APK. For SEM-34 instrumentation, install the matching `app-debug-androidTest.apk` as well. The repo owner reports both assemble tasks passed on review head `051f6b0`; the current workstation cannot rerun them because SDK licenses are not accepted, no APK/checksum was handed off, and the final test assertion fix still needs verification.
+Record build output, app commit, server commit, package/version, SDK levels, dependency lock state, and APK SHA-256 in `release/BUILD_MANIFEST.json`. Install only that APK. For SEM-34 instrumentation, install the matching `app-debug-androidTest.apk` as well. The 19 November review built the debug app and instrumentation APK and passed 32 Android unit tests on main at `9caaf38`. The release manifest still lacks the handoff APK and checksum.
 
 ## 3. Start the snapshot server
 
@@ -39,7 +39,7 @@ npm test
 npm start
 ```
 
-Check `http://127.0.0.1:3000/health`. For an emulator, the app uses `http://10.0.2.2:3000`; for a USB device, follow the approved `adb reverse tcp:3000 tcp:3000` setup in [`docs/SETUP.md`](SETUP.md). Use a run-scoped server store and record its commit and starting version.
+Check `http://127.0.0.1:3000/health`. For an emulator, the app uses `http://10.0.2.2:3000`; the current app defaults to this emulator address. For OPPO over USB, the app needs a build configured to call `http://127.0.0.1:3000` and an ADB reverse mapping on that device. SEM-42 still awaits this configuration and an app-level snapshot fetch on OPPO. [Device setup](environment/DEVICES.md) Use a run-scoped server store and record its commit and starting version.
 
 ## 4. Select a mode and run
 
