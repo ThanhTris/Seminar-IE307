@@ -279,6 +279,11 @@ private fun StepRow(story: SyncStory) {
                 "snapshot_stale" -> "Bỏ qua"
                 else -> step.step.title
             }
+            val hint = when (event?.eventType) {
+                "snapshot_unchanged" -> "giữ nguyên"
+                "snapshot_stale" -> "bản cũ hơn"
+                else -> step.step.hint
+            }
             val container = when {
                 isFailure -> MaterialTheme.colorScheme.errorContainer
                 neutralOutcome -> MaterialTheme.colorScheme.surface
@@ -309,7 +314,14 @@ private fun StepRow(story: SyncStory) {
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         Text(step.step.circled, style = MaterialTheme.typography.titleMedium, color = content)
-                        Text(title, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, color = content)
+                        Text(
+                            title,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            textAlign = TextAlign.Center,
+                            color = content,
+                        )
+                        Text(hint, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, color = content)
                         if (event != null) {
                             Text(
                                 EventLabels.formatClock(event.occurredAtEpochMillis),
@@ -365,6 +377,9 @@ private fun BulletinContent(
     modifier: Modifier = Modifier,
 ) {
     val latest = latestSync(buildSyncStories(data.timeline))
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    val visibleItems = if (showAll) data.snapshot else data.snapshot.take(VISIBLE_BULLETINS)
+    val hiddenCount = data.snapshot.size - VISIBLE_BULLETINS
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(16.dp),
@@ -372,14 +387,7 @@ private fun BulletinContent(
     ) {
         item { FlowCard(latest) }
 
-        if (data.snapshot.isEmpty()) {
-            item { EmptyCard(title = "Chưa có bản tin trong cache", description = "Sẽ hiện sau lượt đồng bộ đầu tiên.") }
-        } else {
-            items(data.snapshot, key = BulletinItem::id) { item ->
-                BulletinCard(item)
-            }
-        }
-
+        // The button sits right under the card it feeds, so nobody has to scroll to find it.
         item {
             val context = data.manualContextOrNull()
             val canEnqueue = data.canEnqueueManual && !viewState.isEnqueueing
@@ -419,8 +427,25 @@ private fun BulletinContent(
                 )
             }
         }
+
+        if (data.snapshot.isEmpty()) {
+            item { EmptyCard(title = "Chưa có bản tin trong cache", description = "Sẽ hiện sau lượt đồng bộ đầu tiên.") }
+        } else {
+            items(visibleItems, key = BulletinItem::id) { item ->
+                BulletinCard(item)
+            }
+            if (hiddenCount > 0) {
+                item {
+                    TextButton(onClick = { showAll = !showAll }) {
+                        Text(if (showAll) "Thu gọn" else "Xem thêm $hiddenCount tin cũ")
+                    }
+                }
+            }
+        }
     }
 }
+
+private const val VISIBLE_BULLETINS = 2
 
 @Composable
 private fun EmptyCard(title: String, description: String) {
@@ -511,9 +536,9 @@ private fun StoryCard(story: SyncStory) {
                 )
             }
             Text(story.resultText, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-            Text("run_id: ${story.runId ?: "—"}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
             if (expanded) {
+                Text("run_id: ${story.runId ?: "—"}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 HorizontalDivider(Modifier.padding(vertical = 4.dp))
                 if (story.isSync) story.steps.forEach { StepDetail(it) }
                 HorizontalDivider(Modifier.padding(vertical = 4.dp))

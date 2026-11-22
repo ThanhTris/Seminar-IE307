@@ -11,7 +11,7 @@ Dùng ảnh [`app/03_luot_dong_bo.png`](app/03_luot_dong_bo.png), đánh số �
 | Số trên slide | Vùng trên màn hình | Câu trên slide |
 |---|---|---|
 | ① | Ba ô đầu trang: **Bản tin trên máy**, **Cách nhận**, **Cập nhật lúc** | "Máy đang giữ bản tin nào, nhận cập nhật bằng cách nào, lần cuối lúc nào." |
-| ② | Thẻ **Lượt đồng bộ gần nhất**, hàng 4 ô ① Tín hiệu, ② Android cho chạy, ③ Hỏi server, ④ Lưu vào máy | "Một lượt đồng bộ đi qua 4 bước. Ô sáng khi bước đó thật sự xảy ra, kèm giờ." |
+| ② | Thẻ **Lượt đồng bộ gần nhất**, hàng 4 ô ① Có tín hiệu, ② Được chạy, ③ Hỏi server, ④ Lưu vào máy | "Một lượt đồng bộ đi qua 4 bước. Ô sáng khi bước đó thật sự xảy ra, kèm giờ." |
 | ③ | Dòng **Kết quả** | "Chỉ khi bước ④ sáng mới là dữ liệu đã cập nhật." |
 | ④ | Tab **Nhật ký** | "Mỗi lượt là một thẻ; bấm để xem mã sự kiện gốc." |
 
@@ -25,17 +25,19 @@ Nút **Thiết lập** (góc trên) là việc của người chạy demo, khôn
 
 Mã gốc vẫn là thứ được ghi vào log và xuất cho phân tích; app chỉ thêm nhãn tiếng Việt khi hiển thị.
 
-| Bước | Tên trên app | Sự kiện gốc | Nói gì được, không nói gì |
+| Bước | Tên trên app (dòng nhỏ) | Sự kiện gốc | Nói gì được, không nói gì |
 |---|---|---|---|
-| ① | Tín hiệu | `push_received`, `work_enqueued` (bấm tay thì chỉ có `work_enqueued`; định kỳ không có tín hiệu riêng, ô hiện ghi chú "theo lịch") | Có tín hiệu **chưa** có nghĩa là đã chạy |
-| ② | Android cho chạy | `work_started` | Hệ điều hành quyết định lúc này, app chỉ xin |
-| ③ | Hỏi server | `snapshot_fetch_started`, `snapshot_fetch_completed` (HTTP 200 có bản mới, HTTP 304 không đổi) | Hỏi server xong chưa có nghĩa là đã lưu |
-| ④ | Lưu vào máy | `snapshot_applied` (đã lưu), `snapshot_unchanged` (ô hiện "Không đổi"), `snapshot_stale` (ô hiện "Bỏ qua") | Chỉ `snapshot_applied` là dữ liệu đã cập nhật |
+| ① | Có tín hiệu (báo tin mới) | `push_received`, `work_enqueued` (bấm tay thì chỉ có `work_enqueued`; định kỳ không có tín hiệu riêng, ô hiện ghi chú "theo lịch") | Có tín hiệu **chưa** có nghĩa là đã chạy |
+| ② | Được chạy (Android quyết) | `work_started` | Hệ điều hành quyết định lúc này, app chỉ xin |
+| ③ | Hỏi server (có gì mới?) | `snapshot_fetch_started`, `snapshot_fetch_completed` (HTTP 200 có bản mới, HTTP 304 không đổi) | Hỏi server xong chưa có nghĩa là đã lưu |
+| ④ | Lưu vào máy (đã cập nhật) | `snapshot_applied` (đã lưu), `snapshot_unchanged` (ô đổi thành "Không đổi / giữ nguyên"), `snapshot_stale` (ô đổi thành "Bỏ qua / bản cũ hơn") | Chỉ `snapshot_applied` là dữ liệu đã cập nhật |
 
 Hai ví dụ có sẵn làm ảnh minh họa:
-- [`app/03_luot_dong_bo.png`](app/03_luot_dong_bo.png): bấm tay, server có v2, bốn ô sáng, kết quả "Đã lưu bản tin v2 vào máy".
-- [`app/04_khong_co_tin_moi.png`](app/04_khong_co_tin_moi.png): bấm lại khi server vẫn v2, server trả HTTP 304, ô ④ chuyển xám và ghi "Không đổi", kết quả "Không có tin mới". Dùng ảnh này để nói: chạy rồi vẫn chưa chắc có tin mới.
-- [`app/05_nhat_ky.png`](app/05_nhat_ky.png): tab Nhật ký, mỗi lượt một thẻ, có thể lọc theo mã lượt.
+- [`app/03_luot_dong_bo.png`](app/03_luot_dong_bo.png): bấm tay khi server có bản mới, bốn ô sáng, kết quả "Đã lưu bản tin vN vào máy".
+- [`app/04_khong_co_tin_moi.png`](app/04_khong_co_tin_moi.png): bấm lại khi server chưa có bản mới, server trả HTTP 304, ô ④ chuyển xám có viền và ghi "Không đổi", kết quả "Không có tin mới". Dùng ảnh này để nói: chạy rồi vẫn chưa chắc có tin mới.
+- [`app/05_nhat_ky.png`](app/05_nhat_ky.png): tab Nhật ký, mỗi lượt một thẻ gọn (nguồn, giờ, kết quả); bấm thẻ mới thấy run_id và mã event gốc; có thể lọc theo mã lượt.
+
+Trên màn hình chính, nút **Đồng bộ thủ công** nằm ngay dưới thẻ lượt đồng bộ; chỉ hai bản tin mới nhất hiện ra, các tin cũ mở bằng "Xem thêm".
 
 ## 4. Câu nói gộp ba cách nhận cập nhật (dùng được ở slide 2 và slide 5)
 
@@ -57,7 +59,7 @@ Theo `docs/PRESENTATION_PLAN.md` (9 slide, demo ở slide 6).
 | 1 Bài toán bảng tin | Khi app không mở, tin mới đến cache bằng cách nào? | Ô "Bản tin trên máy" (v1 → v2) | Dùng ảnh 03 làm hình nền câu hỏi |
 | 2 Hai cách kích hoạt | Định kỳ chủ động hỏi, push báo cần kiểm tra | Ô "Cách nhận" và nhãn nguồn "Định kỳ" / "Push im lặng" ở đầu thẻ lượt | Nhắc: "Bấm tay" là để chuẩn bị, không tính là nền |
 | 3 Cơ chế fetch nền | Scheduler, ràng buộc, worker | Lượt "Định kỳ": ô ① ghi "theo lịch"; nhật ký có "Đã đăng ký lịch định kỳ (chưa có nghĩa là đã chạy)" | Số liệu playback là pilot ở `experiments/results.csv`; ghi nhãn pilot, một thiết bị, đang sạc USB, đồng hồ chưa kiểm soát |
-| 4 Silent push | Server → FCM → callback → công việc | Ô ① "Tín hiệu" sáng bằng "Nhận tín hiệu push im lặng từ server"; ba mốc khác nhau ①②④ | Chưa có Firebase nên chưa có ảnh push thật; dùng lệnh `--validate-only` như `TRANG.md` hướng dẫn |
+| 4 Silent push | Server → FCM → callback → công việc | Ô ① "Có tín hiệu" sáng bằng "Nhận tín hiệu push im lặng từ server"; ba mốc khác nhau ①②④ | Chưa có Firebase nên chưa có ảnh push thật; dùng lệnh `--validate-only` như `TRANG.md` hướng dẫn |
 | 5 Kiến trúc demo | Ba trigger một đường đồng bộ | Cùng một thẻ 4 ô cho cả ba nguồn | Dùng ảnh 03 (bấm tay) và 04 (không đổi) |
 | 6 Demo | Phân đoạn trong `slides/DEMO_SCRIPT.md` | Thẻ "Lượt đồng bộ gần nhất" sáng dần; cần chiếu cả "Nhật ký" cho phân đoạn 3 và 4 | Người điều khiển cấu hình ở "Thiết lập" trước khi lên sân khấu |
 | 7 Kết quả | Tỷ lệ, độ trễ, ca chưa đo | Không dùng ảnh app | Số từ `VINH.md` và `results.csv`; không dùng ảnh minh họa làm số đo |

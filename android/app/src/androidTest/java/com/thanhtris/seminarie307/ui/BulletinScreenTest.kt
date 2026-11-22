@@ -165,7 +165,10 @@ class BulletinScreenTest {
         composeRule.onNodeWithText("Bấm tay").assertIsDisplayed()
         composeRule.onNodeWithText("Push im lặng").assertIsDisplayed()
         composeRule.onNodeWithText("Đã lưu bản tin v41 vào máy").assertIsDisplayed()
+        // The run id is a technical detail: hidden until the card is opened.
+        composeRule.onNodeWithText("run_id: run-a").assertDoesNotExist()
         composeRule.onNodeWithText("Đã lưu bản tin v41 vào máy").performClick()
+        composeRule.onNodeWithText("run_id: run-a").assertIsDisplayed()
         composeRule.onNodeWithText("request_id: request-test").assertIsDisplayed()
         composeRule.onNodeWithText("snapshot_applied").assertIsDisplayed()
         composeRule.onNodeWithText("Lọc theo mã lượt (run_id)").performTextInput(" run-a ")
@@ -198,6 +201,10 @@ class BulletinScreenTest {
         }
 
         composeRule.onNodeWithText("Bản tin").assertIsDisplayed()
+        // Only the newest bulletins show first; the rest open on request.
+        composeRule.onNodeWithText("Tin mẫu 12").assertDoesNotExist()
+        scrollToText("Xem thêm 10 tin cũ")
+        composeRule.onNodeWithText("Xem thêm 10 tin cũ").performClick()
         scrollToText("Tin mẫu 12")
         composeRule.onNodeWithText("Tin mẫu 12").assertIsDisplayed()
         scrollToText("Đồng bộ thủ công")

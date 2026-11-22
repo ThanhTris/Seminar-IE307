@@ -8,11 +8,11 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /** The four stages every sync goes through; only the last one means the cache really changed. */
-enum class FlowStep(val number: Int, val title: String, val circled: String) {
-    SIGNAL(1, "Tín hiệu", "①"),
-    WORKER(2, "Android cho chạy", "②"),
-    SERVER(3, "Hỏi server", "③"),
-    SAVED(4, "Lưu vào máy", "④"),
+enum class FlowStep(val number: Int, val title: String, val hint: String, val circled: String) {
+    SIGNAL(1, "Có tín hiệu", "báo tin mới", "①"),
+    WORKER(2, "Được chạy", "Android quyết", "②"),
+    SERVER(3, "Hỏi server", "có gì mới?", "③"),
+    SAVED(4, "Lưu vào máy", "đã cập nhật", "④"),
 }
 
 /**
