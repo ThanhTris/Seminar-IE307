@@ -47,7 +47,7 @@ Open the installed app, enter the real run ID and device alias, select the mode,
 
 ### Manual baseline
 
-Issue a new snapshot through the server CLI, tap **Đồng bộ thủ công**, then inspect the timeline. The success sequence is `work_enqueued` → `work_started` → fetch/result → `snapshot_applied`; `work_enqueued` alone is not a sync result. Reopen the app offline to demonstrate Room persistence only when the run protocol calls for it.
+Issue a new snapshot through the server CLI, tap **Đồng bộ thủ công**, then inspect the "Lượt đồng bộ gần nhất" card and the **Nhật ký** tab (the former Timeline). The success sequence is `work_enqueued` → `work_started` → fetch/result → `snapshot_applied`; `work_enqueued` alone is not a sync result. Reopen the app offline to demonstrate Room persistence only when the run protocol calls for it.
 
 ### PERIODIC
 

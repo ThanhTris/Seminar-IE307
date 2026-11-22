@@ -2,10 +2,13 @@ package com.thanhtris.seminarie307.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,17 +18,20 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -38,19 +44,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.thanhtris.seminarie307.integration.BulletinItem
 import com.thanhtris.seminarie307.integration.BulletinUiState
 import com.thanhtris.seminarie307.integration.CorrelationUi
 import com.thanhtris.seminarie307.integration.ManualSyncContext
 import com.thanhtris.seminarie307.integration.SyncMode
-import com.thanhtris.seminarie307.integration.SyncSource
-import com.thanhtris.seminarie307.integration.TimelineEvent
 
 private enum class BulletinTab(val label: String) {
     BULLETIN("Bản tin"),
-    TIMELINE("Timeline"),
+    LOG("Nhật ký"),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -63,22 +67,15 @@ fun BulletinScreen(
 ) {
     var selectedTabName by rememberSaveable { mutableStateOf(BulletinTab.BULLETIN.name) }
     var runFilter by rememberSaveable { mutableStateOf("") }
+    var showSetup by rememberSaveable { mutableStateOf(false) }
     val selectedTab = BulletinTab.valueOf(selectedTabName)
 
     Scaffold(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = {
-                    Column {
-                        Text("Seminar IE307")
-                        Text(
-                            text = "Đồng bộ bảng tin Android",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                },
+                title = { Text("Bảng tin môn học") },
+                actions = { TextButton(onClick = { showSetup = true }) { Text("Thiết lập") } },
             )
         },
     ) { contentPadding ->
@@ -87,7 +84,7 @@ fun BulletinScreen(
                 .fillMaxSize()
                 .padding(contentPadding),
         ) {
-            StatusSummary(viewState.data, onModeSelected)
+            StatusSummary(viewState.data)
             PrimaryTabRow(selectedTabIndex = selectedTab.ordinal) {
                 BulletinTab.entries.forEach { tab ->
                     Tab(
@@ -106,8 +103,8 @@ fun BulletinScreen(
                     modifier = Modifier.weight(1f),
                 )
 
-                BulletinTab.TIMELINE -> TimelineContent(
-                    events = viewState.data.timeline,
+                BulletinTab.LOG -> LogContent(
+                    state = viewState.data,
                     filter = runFilter,
                     onFilterChange = { runFilter = it },
                     modifier = Modifier.weight(1f),
@@ -115,61 +112,209 @@ fun BulletinScreen(
             }
         }
     }
+
+    if (showSetup) {
+        SetupDialog(
+            data = viewState.data,
+            onModeSelected = onModeSelected,
+            onDismiss = { showSetup = false },
+        )
+    }
+}
+
+/** Three numbers only: what is stored, how updates arrive, and when it last changed. */
+@Composable
+private fun StatusSummary(state: BulletinUiState) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        StatBlock(
+            value = state.cachedVersion?.let { "v$it" } ?: "—",
+            label = "Bản tin trên máy",
+            modifier = Modifier.weight(1f),
+        )
+        StatBlock(
+            value = EventLabels.modeTitle(state.mode),
+            label = "Cách nhận",
+            modifier = Modifier.weight(1f),
+        )
+        StatBlock(
+            value = EventLabels.formatUtcAsClock(state.lastSyncAtUtc) ?: "—",
+            label = "Cập nhật lúc",
+            modifier = Modifier.weight(1f),
+        )
+    }
 }
 
 @Composable
-private fun StatusSummary(state: BulletinUiState, onModeSelected: (SyncMode, String, String) -> Unit) {
-    var runId by rememberSaveable(state.activeRunId) {
-        mutableStateOf(state.activeRunId.orEmpty())
-    }
-    var deviceAlias by rememberSaveable(state.deviceAlias) {
-        mutableStateOf(state.deviceAlias.orEmpty())
-    }
+private fun StatBlock(value: String, label: String, modifier: Modifier = Modifier) {
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+        modifier = modifier,
+        shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            StatusLine("Version cache", state.cachedVersion?.let { "v$it" } ?: "—")
-            StatusLine("Mode", state.mode?.label() ?: "Chưa cấu hình")
-            OutlinedTextField(
-                value = runId,
-                onValueChange = { runId = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("Run ID") },
-                singleLine = true,
-            )
-            OutlinedTextField(
-                value = deviceAlias,
-                onValueChange = { deviceAlias = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("Device alias") },
-                singleLine = true,
+            Text(
+                value,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
             )
             Text(
-                "Dùng ID theo protocol; không nhập serial hoặc token.",
-                style = MaterialTheme.typography.bodySmall,
+                label,
+                style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
             )
-            StatusLine("Run đang chọn", state.activeRunId ?: "Chưa cấu hình")
-            StatusLine("Device alias đang chọn", state.deviceAlias ?: "Chưa cấu hình")
-            StatusLine("Lần sync gần nhất", state.lastSyncAtUtc ?: "Chưa đồng bộ")
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
+        }
+    }
+}
+
+/** For the person running the demo; kept out of the main screen so the audience sees only results. */
+@Composable
+private fun SetupDialog(
+    data: BulletinUiState,
+    onModeSelected: (SyncMode, String, String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var runId by rememberSaveable(data.activeRunId) { mutableStateOf(data.activeRunId.orEmpty()) }
+    var deviceAlias by rememberSaveable(data.deviceAlias) { mutableStateOf(data.deviceAlias.orEmpty()) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Thiết lập (người chạy demo)") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = runId,
+                    onValueChange = { runId = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Mã lượt (Run ID)") },
+                    singleLine = true,
+                )
+                OutlinedTextField(
+                    value = deviceAlias,
+                    onValueChange = { deviceAlias = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Tên thiết bị (Device alias)") },
+                    singleLine = true,
+                )
                 SyncMode.entries.forEach { mode ->
-                    TextButton(
-                        onClick = { onModeSelected(mode, runId, deviceAlias) },
-                        enabled = (mode != state.mode || runId != state.activeRunId || deviceAlias != state.deviceAlias) &&
-                            runId.isNotBlank() && deviceAlias.isNotBlank(),
+                    val selected = mode == data.mode && runId == data.activeRunId && deviceAlias == data.deviceAlias
+                    val enabled = !selected && runId.isNotBlank() && deviceAlias.isNotBlank()
+                    val onClick = { onModeSelected(mode, runId, deviceAlias) }
+                    val label = EventLabels.modeTitle(mode) + if (selected) " ✓" else ""
+                    if (mode == data.mode) {
+                        FilledTonalButton(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth()) { Text(label) }
+                    } else {
+                        OutlinedButton(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth()) { Text(label) }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Đóng") } },
+    )
+}
+
+@Composable
+private fun FlowCard(story: SyncStory?) {
+    var showDetail by rememberSaveable(story?.key) { mutableStateOf(false) }
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Lượt đồng bộ gần nhất", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (story == null) {
+                Text(
+                    "Chưa có lượt nào.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                return@Column
+            }
+            Text(
+                "${EventLabels.sourceLabel(story.source)} · ${EventLabels.formatClock(story.startedAtMillis)}",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            StepRow(story)
+            ResultLine(story)
+            Text(
+                if (showDetail) "Ẩn chi tiết" else "Xem chi tiết",
+                modifier = Modifier.clickable { showDetail = !showDetail },
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            if (showDetail) story.steps.forEach { StepDetail(it) }
+        }
+    }
+}
+
+@Composable
+private fun StepRow(story: SyncStory) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        story.steps.forEach { step ->
+            val event = step.event
+            val lit = event != null
+            val isFailure = event != null &&
+                (event.outcome == "failure" || event.eventType == "sync_failed" || event.eventType == "trigger_rejected")
+            // Stage 4 only counts as "saved" when data really changed; unchanged/stale stay neutral.
+            val neutralOutcome = event != null && (event.eventType == "snapshot_unchanged" || event.eventType == "snapshot_stale")
+            val title = when (event?.eventType) {
+                "snapshot_unchanged" -> "Không đổi"
+                "snapshot_stale" -> "Bỏ qua"
+                else -> step.step.title
+            }
+            val container = when {
+                isFailure -> MaterialTheme.colorScheme.errorContainer
+                neutralOutcome -> MaterialTheme.colorScheme.surfaceVariant
+                lit -> MaterialTheme.colorScheme.primaryContainer
+                else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+            }
+            val content = when {
+                neutralOutcome -> MaterialTheme.colorScheme.onSurfaceVariant
+                lit -> MaterialTheme.colorScheme.onPrimaryContainer
+                else -> MaterialTheme.colorScheme.outline
+            }
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            ) {
+                Card(
+                    modifier = Modifier.fillMaxSize(),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(containerColor = container),
+                ) {
+                    Column(
+                        Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 4.dp, vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
-                        Text(mode.name)
+                        Text(step.step.circled, style = MaterialTheme.typography.titleMedium, color = content)
+                        Text(title, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, color = content)
+                        if (event != null) {
+                            Text(
+                                EventLabels.formatClock(event.occurredAtEpochMillis),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = content,
+                            )
+                        }
                     }
                 }
             }
@@ -178,22 +323,36 @@ private fun StatusSummary(state: BulletinUiState, onModeSelected: (SyncMode, Str
 }
 
 @Composable
-private fun StatusLine(label: String, value: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(
-            value,
-            modifier = Modifier.padding(start = 12.dp),
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Medium,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+private fun StepDetail(step: StoryStep) {
+    val event = step.event
+    val text = when {
+        event != null -> {
+            val delay = step.delayFromPreviousMs?.let { " (${EventLabels.formatDelay(it)})" }.orEmpty()
+            "${step.step.circled} ${EventLabels.describe(event)}$delay"
+        }
+        step.note != null -> "${step.step.circled} ${step.note}"
+        else -> "${step.step.circled} chưa xảy ra"
     }
+    Text(
+        text,
+        style = MaterialTheme.typography.bodySmall,
+        color = if (event != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+    )
+}
+
+@Composable
+private fun ResultLine(story: SyncStory) {
+    val color = when (story.result) {
+        StoryResult.SAVED_NEW -> MaterialTheme.colorScheme.primary
+        StoryResult.FAILED, StoryResult.REJECTED -> MaterialTheme.colorScheme.error
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    Text(
+        "Kết quả: ${story.resultText}",
+        style = MaterialTheme.typography.bodyMedium,
+        fontWeight = FontWeight.SemiBold,
+        color = color,
+    )
 }
 
 @Composable
@@ -203,18 +362,16 @@ private fun BulletinContent(
     onManualSync: (ManualSyncContext) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val latest = latestSync(buildSyncStories(data.timeline))
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        item { FlowCard(latest) }
+
         if (data.snapshot.isEmpty()) {
-            item {
-                EmptyCard(
-                    title = "Chưa có bản tin trong cache",
-                    description = "Bản tin sẽ xuất hiện sau khi sync core lưu snapshot vào máy.",
-                )
-            }
+            item { EmptyCard(title = "Chưa có bản tin trong cache", description = "Sẽ hiện sau lượt đồng bộ đầu tiên.") }
         } else {
             items(data.snapshot, key = BulletinItem::id) { item ->
                 BulletinCard(item)
@@ -244,7 +401,7 @@ private fun BulletinContent(
         if (!data.canEnqueueManual) {
             item {
                 Text(
-                    text = "Đồng bộ chưa khả dụng: chưa có gateway hoặc run đang hoạt động.",
+                    text = "Bấm Thiết lập ở góc trên để bắt đầu.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -282,19 +439,19 @@ private fun BulletinCard(item: BulletinItem) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(item.body, style = MaterialTheme.typography.bodyLarge)
-            Text("Version v${item.version}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Text("Phiên bản v${item.version}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         }
     }
 }
 
 @Composable
-private fun TimelineContent(
-    events: List<TimelineEvent>,
+private fun LogContent(
+    state: BulletinUiState,
     filter: String,
     onFilterChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val filteredEvents = filterTimeline(events, filter)
+    val stories = buildSyncStories(filterTimeline(state.timeline, filter))
     Column(modifier = modifier.fillMaxWidth()) {
         OutlinedTextField(
             value = filter,
@@ -302,20 +459,15 @@ private fun TimelineContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 10.dp),
-            label = { Text("Lọc theo run_id") },
-            supportingText = { Text("So khớp chính xác; để trống để xem mọi run.") },
+            label = { Text("Lọc theo mã lượt (run_id)") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None),
         )
 
-        if (filteredEvents.isEmpty()) {
+        if (stories.isEmpty()) {
             EmptyCard(
-                title = if (filter.isBlank()) "Chưa có sự kiện" else "Không có sự kiện cho run này",
-                description = if (filter.isBlank()) {
-                    "Timeline sẽ hiển thị các trigger và kết quả được ghi local."
-                } else {
-                    "Kiểm tra run_id hoặc xóa bộ lọc để xem toàn bộ timeline."
-                },
+                title = if (filter.isBlank()) "Chưa có lượt nào" else "Không có lượt nào cho mã này",
+                description = if (filter.isBlank()) "Mỗi lượt đồng bộ sẽ hiện ở đây." else "Kiểm tra mã hoặc xóa bộ lọc.",
             )
         } else {
             LazyColumn(
@@ -323,8 +475,8 @@ private fun TimelineContent(
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                items(filteredEvents, key = TimelineEvent::eventId) { event ->
-                    TimelineCard(event)
+                items(stories, key = SyncStory::key) { story ->
+                    StoryCard(story)
                 }
             }
         }
@@ -332,8 +484,8 @@ private fun TimelineContent(
 }
 
 @Composable
-private fun TimelineCard(event: TimelineEvent) {
-    var expanded by rememberSaveable(event.eventId) { mutableStateOf(false) }
+private fun StoryCard(story: SyncStory) {
+    var expanded by rememberSaveable(story.key) { mutableStateOf(false) }
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -346,30 +498,30 @@ private fun TimelineCard(event: TimelineEvent) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = event.source?.label() ?: "Nguồn chưa rõ",
+                    text = EventLabels.sourceLabel(story.source),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
-                Text(event.eventType, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                Text(
+                    EventLabels.formatClock(story.startedAtMillis),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                )
             }
-            Text(event.occurredAtUtc, style = MaterialTheme.typography.bodySmall)
-            Text("run_id: ${event.runId ?: "—"}", style = MaterialTheme.typography.bodyMedium)
-            val details = listOfNotNull(
-                event.version?.let { "v$it" },
-                event.outcome,
-                event.reason,
-            ).joinToString(" · ")
-            if (details.isNotEmpty()) Text(details, style = MaterialTheme.typography.bodySmall)
+            Text(story.resultText, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+            Text("run_id: ${story.runId ?: "—"}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
             if (expanded) {
                 HorizontalDivider(Modifier.padding(vertical = 4.dp))
-                CorrelationDetails(event.correlation)
-            } else if (event.correlation.hasAnyId()) {
-                Text(
-                    "Chi tiết correlation",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                if (story.isSync) story.steps.forEach { StepDetail(it) }
+                HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                story.events.forEach { event ->
+                    Text(event.eventType, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                    Text(event.occurredAtUtc, style = MaterialTheme.typography.bodySmall)
+                    val details = listOfNotNull(event.version?.let { "v$it" }, event.outcome, event.reason).joinToString(" · ")
+                    if (details.isNotEmpty()) Text(details, style = MaterialTheme.typography.bodySmall)
+                    CorrelationDetails(event.correlation)
+                }
             }
         }
     }
@@ -377,10 +529,7 @@ private fun TimelineCard(event: TimelineEvent) {
 
 @Composable
 private fun CorrelationDetails(correlation: CorrelationUi?) {
-    if (correlation == null || !correlation.hasAnyId()) {
-        Text("Không có correlation ID.", style = MaterialTheme.typography.bodySmall)
-        return
-    }
+    if (correlation == null || !correlation.hasAnyId()) return
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         correlation.requestId?.let { Text("request_id: $it", style = MaterialTheme.typography.bodySmall) }
         correlation.workId?.let { Text("work_id: $it", style = MaterialTheme.typography.bodySmall) }
@@ -390,15 +539,3 @@ private fun CorrelationDetails(correlation: CorrelationUi?) {
 
 private fun CorrelationUi?.hasAnyId(): Boolean =
     this != null && listOf(requestId, workId, messageId).any { !it.isNullOrBlank() }
-
-private fun SyncMode.label(): String = when (this) {
-    SyncMode.PERIODIC -> "PERIODIC"
-    SyncMode.PUSH -> "PUSH"
-    SyncMode.HYBRID -> "HYBRID"
-}
-
-private fun SyncSource.label(): String = when (this) {
-    SyncSource.MANUAL -> "MANUAL"
-    SyncSource.PERIODIC -> "PERIODIC"
-    SyncSource.PUSH -> "PUSH"
-}
