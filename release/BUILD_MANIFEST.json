@@ -62,5 +62,23 @@
       "experiments/pilots/run-sem42-oppo-e01-03",
       "experiments/pilots/run-sem41-pilot-e01-1-20261120-8d5816"
     ]
+  },
+  "demo_artifacts": {
+    "note": "Debug APK pair with the plain-language UI (PR codex/app-ui-plain-language). UI display layer only: sync core, scheduler, FCM callback, Room schema and stored event names are unchanged from main. Pilot runs stay tied to pilot_artifacts (814347F...) and must not be pooled with runs on this build.",
+    "base_commit": "db8dc5f16a72177ab78605445c4e1a26113aadb1",
+    "source_commit": "106ee25bb0c54c6449447db9ad90479d4aba5e99",
+    "built_on": "workstation of the repository owner, 2026-11-22",
+    "app_apk": "app-debug.apk",
+    "app_apk_sha256": "2B73B991C464D7336A5EE96EFACA665F1CBF789E1894E299B3EC228F84A8D530",
+    "android_test_apk": "app-debug-androidTest.apk",
+    "android_test_apk_sha256": "68D0C883419E75878EAB04A2B0421D3E35FA4CFC69136D09140D1C6789327363",
+    "signing_certificate_sha256": "6B88FF7E2835A23374715E1838327A6709CBC9D9573638E1C4DC3188BE87E1C3",
+    "permissions": "unchanged from main (INTERNET, ACCESS_LOCAL_NETWORK, ACCESS_NETWORK_STATE, WAKE_LOCK, RECEIVE_BOOT_COMPLETED, FOREGROUND_SERVICE, POST_NOTIFICATIONS, FCM receive)",
+    "verification": {
+      "android_unit_tests": "PASS: 52 tests, 0 failures",
+      "ui_screenshots": "Captured on Medium_Phone_API_37.0 (API 37) with manual syncs only; no push or periodic capture, no Firebase",
+      "instrumented_ui_tests": "PASS: BulletinScreenTest 7/7 on Medium_Phone_API_37.0 (API 37) for this build; the two pilot-harness entries in the report are assumption skips (no action given)"
+    },
+    "storage": "Not committed to the repository; kept on the owner's workstation. No Release or Drive upload yet."
   }
 }
