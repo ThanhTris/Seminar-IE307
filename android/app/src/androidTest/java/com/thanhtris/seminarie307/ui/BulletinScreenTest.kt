@@ -86,8 +86,8 @@ class BulletinScreenTest {
         composeRule.waitUntil(timeoutMillis = 5_000) { gateway.enqueueCount == 1 }
         assertEquals(expectedContext, gateway.receivedContext)
         assertEquals(1, gateway.enqueueCount)
-        scrollToText("Đã xếp lịch; chưa xác nhận đã đồng bộ.")
-        composeRule.onNodeWithText("Đã xếp lịch; chưa xác nhận đã đồng bộ.").assertIsDisplayed()
+        scrollToText("Đã gửi yêu cầu; kết quả hiện ở thẻ phía trên.")
+        composeRule.onNodeWithText("Đã gửi yêu cầu; kết quả hiện ở thẻ phía trên.").assertIsDisplayed()
         composeRule.onNodeWithText("Bản tin trên máy").assertIsDisplayed()
         composeRule.onNodeWithText("v41").assertIsDisplayed()
     }

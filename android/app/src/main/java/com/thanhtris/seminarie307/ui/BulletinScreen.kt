@@ -1,5 +1,6 @@
 package com.thanhtris.seminarie307.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -280,7 +281,7 @@ private fun StepRow(story: SyncStory) {
             }
             val container = when {
                 isFailure -> MaterialTheme.colorScheme.errorContainer
-                neutralOutcome -> MaterialTheme.colorScheme.surfaceVariant
+                neutralOutcome -> MaterialTheme.colorScheme.surface
                 lit -> MaterialTheme.colorScheme.primaryContainer
                 else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
             }
@@ -298,6 +299,7 @@ private fun StepRow(story: SyncStory) {
                     modifier = Modifier.fillMaxSize(),
                     shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(containerColor = container),
+                    border = if (neutralOutcome) BorderStroke(1.dp, MaterialTheme.colorScheme.outline) else null,
                 ) {
                     Column(
                         Modifier

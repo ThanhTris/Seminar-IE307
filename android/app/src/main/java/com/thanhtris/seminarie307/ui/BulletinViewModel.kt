@@ -54,7 +54,7 @@ class BulletinViewModel(private val gateway: BulletinUiGateway) : ViewModel() {
                 it.copy(
                     isEnqueueing = false,
                     manualFeedback = when (result) {
-                        ManualEnqueueResult.Accepted -> "Đã xếp lịch; chưa xác nhận đã đồng bộ."
+                        ManualEnqueueResult.Accepted -> "Đã gửi yêu cầu; kết quả hiện ở thẻ phía trên."
                         is ManualEnqueueResult.Rejected -> "Không xếp được: ${result.reason}"
                     },
                 )
