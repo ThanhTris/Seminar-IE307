@@ -10,10 +10,31 @@ import com.thanhtris.seminarie307.integration.SyncSource
 import com.thanhtris.seminarie307.integration.TimelineEvent
 import com.thanhtris.seminarie307.ui.theme.SeminarTheme
 
+private fun previewEvent(
+    id: String,
+    type: String,
+    millis: Long,
+    elapsed: Long,
+    outcome: String? = null,
+    version: Long? = null,
+) = TimelineEvent(
+    eventId = id,
+    source = SyncSource.PUSH,
+    eventType = type,
+    occurredAtEpochMillis = millis,
+    occurredAtUtc = "2026-10-31T05:00:00Z",
+    runId = "preview-run-01",
+    version = version,
+    outcome = outcome,
+    correlation = CorrelationUi(requestId = "preview-request-01", messageId = "preview-message-01"),
+    elapsedRealtimeMillis = elapsed,
+)
+
 private val PreviewState = BulletinUiState(
     cachedVersion = 42,
     mode = SyncMode.HYBRID,
     activeRunId = "preview-run-01",
+    deviceAlias = "preview-device",
     lastSyncAtUtc = "2026-10-31T05:00:00Z",
     snapshot = listOf(
         BulletinItem(
@@ -23,18 +44,12 @@ private val PreviewState = BulletinUiState(
             version = 42,
         ),
     ),
+    // One full push sync: signal, worker start, server answer, saved. Fixture only.
     timeline = listOf(
-        TimelineEvent(
-            eventId = "preview-event-1",
-            source = SyncSource.MANUAL,
-            eventType = "snapshot_applied",
-            occurredAtEpochMillis = 1_793_426_400_000,
-            occurredAtUtc = "2026-10-31T05:00:00Z",
-            runId = "preview-run-01",
-            version = 42,
-            outcome = "applied",
-            correlation = CorrelationUi(requestId = "preview-request-01"),
-        ),
+        previewEvent("preview-event-1", "work_enqueued", 1_793_426_400_000, 10_000),
+        previewEvent("preview-event-2", "work_started", 1_793_426_400_400, 10_400),
+        previewEvent("preview-event-3", "snapshot_fetch_completed", 1_793_426_400_900, 10_900, outcome = "success", version = 42),
+        previewEvent("preview-event-4", "snapshot_applied", 1_793_426_400_950, 10_950, outcome = "applied", version = 42),
     ),
     manualAvailable = true,
 )
