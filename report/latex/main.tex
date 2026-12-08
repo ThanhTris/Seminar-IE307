@@ -29,7 +29,7 @@
 \titlespacing*{\section}{0pt}{16pt plus 2pt minus 1pt}{7pt}
 \titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 1pt}{5pt}
 \setcounter{tocdepth}{1}
-\newcommand{\repo}{https://github.com/ThanhTris/Seminar-IE307/blob/db8dc5f}
+\newcommand{\repo}{https://github.com/ThanhTris/Seminar-IE307/blob/3a1cce4}
 \newcommand{\source}[2]{\href{\repo/#1}{#2}}
 
 \begin{document}
@@ -134,7 +134,9 @@ Chuỗi log dùng \texttt{run\_id}, \texttt{device\_alias} và \texttt{signal\_i
 \subsection{Tổng hợp dữ liệu và phạm vi phép đo}
 Snapshot SEM-43 tại \texttt{007a1aa} ghi 20 lượt thử SEM-41, gồm tám VALID/SUCCESS sau khi sửa collector và 12 INVALID lịch sử. SEM-45 v0.7.0 tại \texttt{db8dc5f} thêm ba pilot E01 trong PR 35, cho tổng \textbf{23 pilot} thuộc 10 nhóm, với 10 VALID/COMPLETED và 13 INVALID theo manifest. Outcome toàn inventory là 15 SUCCESS, 5 TIMEOUT, 2 FAILURE và 1 UNKNOWN. Hai pilot legacy SEM-29 và các control development được đọc riêng theo SUMMARY.
 
-Kế hoạch main có 33 slot gồm 27 emulator và 6 OPPO. Snapshot bàn giao có 0 run main hợp lệ. Tỷ lệ hoàn thành và thống kê latency main để N/A. Cả ba pilot mới có candidate gate false, cùng build pilot nhưng khác route/thiết bị. \source{experiments/SUMMARY.md}{SUMMARY SEM-43} · \source{experiments/results.csv}{CSV SEM-45} · \source{docs/evidence/SEM-45/CHECKS.md}{CHECKS SEM-45}.
+Kế hoạch tập chính có 33 lượt, gồm 27 trên emulator và 6 trên OPPO. Tập chính có 0 lượt hợp lệ nên chưa tính tỷ lệ hoàn thành và độ trễ. Ba lượt pilot ngày 20/11 dùng cùng bản build chưa đạt điều kiện cho tập chính và có thiết bị hoặc tuyến kết nối khác nhau. \source{experiments/SUMMARY.md}{SUMMARY SEM-43} · \source{experiments/results.csv}{CSV SEM-45} · \source{docs/evidence/SEM-45/CHECKS.md}{CHECKS SEM-45}.
+
+Theo kết quả ngày 22/11/2026, 52/52 kiểm thử đơn vị Android, 7/7 kiểm thử giao diện Compose trên emulator API 37 và 22/22 kiểm thử server Node đạt. Các lượt này kiểm tra logic, giao diện và hành vi server trong bộ kiểm thử. Phép đo push đầu cuối được theo dõi riêng ở E02. \source{docs/TEST_GUIDE.md}{Hướng dẫn và kết quả kiểm thử}.
 
 \subsection{Quan sát periodic trên OPPO và emulator}
 Bảng~\ref{tab:e01} trình bày ba lượt E01 ngày 20/11. Mục tiêu quan sát của E01 là ít nhất ba chu kỳ tự nhiên trong 90 phút. Điều kiện nguồn điện, tuyến mạng và bản build được giữ cùng từng kết quả.
@@ -155,7 +157,7 @@ Emulator 8d5816 & COMPLETED / SUCCESS / VALID & 2 chu kỳ, dưới mục tiêu 
 \end{tabularx}
 \end{table}
 
-Phép đếm mô tả dùng work start PERIODIC, attempt 0, request ID riêng trong khoảng elapsed đã khai báo. Event thiếu boot ID nên cột xác minh theo boot vẫn trống. Mốc 930\,021 ms là thời gian theo Android elapsed tính từ đầu cửa sổ. Clock liên máy chưa kiểm soát nên latency server đến Android để trống. \source{experiments/pilots/run-sem42-oppo-e01-03/manifest.json}{Manifest OPPO run-03} · \source{docs/evidence/SEM-42/CHECKS.md}{CHECKS SEM-42}.
+Phép đếm dùng các lần worker định kỳ bắt đầu với mã yêu cầu riêng trong cửa sổ đã khai báo, chỉ đếm lần chạy đầu của mỗi yêu cầu. Sự kiện thiếu mã phiên khởi động nên cột xác minh theo phiên vẫn trống. Mốc 930\,021 ms tính từ đầu cửa sổ theo đồng hồ Android. Chưa kiểm soát chênh lệch đồng hồ giữa hai máy nên để trống độ trễ từ server đến Android. \source{experiments/pilots/run-sem42-oppo-e01-03/manifest.json}{Manifest OPPO run-03} · \source{docs/evidence/SEM-42/CHECKS.md}{CHECKS SEM-42}.
 
 \subsection{Quan sát theo điều kiện thực thi}
 Trong E03, hai pilot PERIODIC áp dụng target sau khi thoát force-idle. Trong E04, ba pilot PERIODIC áp dụng target sau reconnect. Cả hai nhóm mô tả hành vi ở các điều kiện đã được tạo trong lượt thử. E06 ghi hai lần server chủ động bỏ gửi và ứng dụng vẫn áp dụng được target từ nguồn PERIODIC. Các lượt E06 dùng APK chưa cấu hình Firebase, nên kết quả mô tả đường dự phòng periodic trong tình huống bỏ gửi chủ động.
@@ -202,7 +204,18 @@ Dấu vết xử lý
 \end{figure}
 
 \subsection{Đọc giao diện và chuỗi sự kiện}
-Màn hình bảng tin hiển thị version cache, mode, run ID và timeline. Trong PERIODIC, theo dõi lần \texttt{work\_started} có source PERIODIC. Với PUSH, đọc chuỗi từ callback đến apply. HYBRID có thể nhận cả hai loại trigger. Khi phân tích E06, kiểm nhật ký máy chủ để xác nhận lượt bỏ gửi và nối lần apply về chu kỳ PERIODIC. Bước mở app sau cửa sổ dùng để đọc cache. \source{android/app/src/main/java/com/thanhtris/seminarie307/ui/BulletinScreen.kt}{Màn hình Compose} · \source{slides/DEMO_SCRIPT.md}{Kịch bản demo}.
+Ba ô \textbf{Bản tin trên máy}, \textbf{Cách nhận} và \textbf{Cập nhật lúc} tóm tắt trạng thái bảng tin. Thẻ \textbf{Lượt đồng bộ gần nhất} hiển thị bốn bước Có tín hiệu, Được chạy, Hỏi server và Lưu vào máy. Với định kỳ, ô Có tín hiệu để mờ vì công việc đến từ lịch. Phần Xem chi tiết giải thích trường hợp này. Tab \textbf{Nhật ký} hiển thị từng lượt và cho phép mở mã sự kiện gốc. Mã lượt, tên thiết bị và lựa chọn cách nhận nằm trong hộp \textbf{Thiết lập}. \source{slides/inputs/APP_GUIDE.md}{Hướng dẫn giao diện}.
+
+Hình~\ref{fig:manual-ui} minh họa lượt Bấm tay trên emulator Android 17 (API 37). Manifest ghi riêng bản giao diện demo \texttt{8E9EB84\ldots}, bản APK đo pilot \texttt{814347F\ldots} và bản debug bàn giao ban đầu \texttt{DBAAD\ldots}. Kết quả đo định kỳ được trình bày riêng theo log pilot. \source{release/BUILD_MANIFEST.json}{Manifest các bản build}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.43\linewidth,height=.39\textheight,keepaspectratio]{../../slides/inputs/app/03_luot_dong_bo.png}
+\hspace{1cm}
+\includegraphics[width=.43\linewidth,height=.39\textheight,keepaspectratio]{../../slides/inputs/app/05_nhat_ky.png}
+\caption{Lượt Bấm tay trên emulator. Màn hình đồng bộ ở trái, tab Nhật ký ở phải}
+\label{fig:manual-ui}
+\end{figure}
 
 \subsection{Timeline của một lượt periodic trên OPPO}
 Hình~\ref{fig:oppo-timeline} đặt năm mốc bắt đầu worker của OPPO run-03 trên trục thời gian tính từ đầu cửa sổ. Chu kỳ 1 bắt đầu tại 929\,992 ms. Sau khi GET trả HTTP 200, app ghi \texttt{snapshot\_applied} v5 tại 930\,021 ms với cùng request ID. Bốn chu kỳ sau trả 304 và giữ version 5. Đây là dấu vết của cache đã cập nhật, với năm lần thực thi worker trong cửa sổ. \source{experiments/pilots/run-sem42-oppo-e01-03/events.jsonl}{Timeline canonical run-03}.
@@ -248,7 +261,7 @@ Hình~\ref{fig:oppo-timeline} đặt năm mốc bắt đầu worker của OPPO r
 \section{Vấn đề gặp phải và cách xử lý}
 \begin{itemize}
   \setlength{\itemsep}{2pt}
-  \item \textbf{Lịch nền và Doze.} Lịch đăng ký xuất hiện trước work start. Constraint và idle có thể hoãn thực thi \citep{AndroidDefineWork,AndroidDozeStandby}. Audit loạt cũ phát hiện thao tác dump scheduler có khả năng làm thay đổi trạng thái timer. Nhóm thu hồi qualification của các lượt bị ảnh hưởng, giữ outcome cũ và dùng batch chạy lại để mô tả pilot.
+  \item \textbf{Lịch nền và Doze.} Lịch đăng ký xuất hiện trước lúc worker chạy. Điều kiện chạy và chế độ nghỉ có thể làm công việc chạy muộn \citep{AndroidDefineWork,AndroidDozeStandby}. Kiểm tra loạt cũ cho thấy thao tác trích trạng thái bộ lập lịch có thể ảnh hưởng bộ hẹn giờ. Nhóm loại các lượt bị ảnh hưởng khỏi tập hợp lệ, giữ kết quả gốc để đối chiếu và dùng các lượt chạy lại để mô tả pilot.
   \item \textbf{Token và callback.} Token có thể đổi, normal priority có thể trễ khi Doze, và callback có thời gian xử lý giới hạn \citep{FirebaseReceiveMessages,FirebaseAndroidPriority}. Kiểm cấu hình và token local, chuyển công việc sang worker, đối chiếu update ID, signal ID và kết quả cache.
   \item \textbf{Trùng tín hiệu và response cũ.} Log rejection và correlation giúp truy vết tín hiệu trùng. Version guard trong transaction bảo vệ cache khi response đến khác thứ tự. Khả năng giữ update trong E05-C cần overlap và target cuối từ một lượt riêng.
   \item \textbf{OEM, nguồn điện và clock.} OPPO run-02 bị gián đoạn khi app lên tiền cảnh; run-03 hoàn tất với USB. Các cấu hình khác nhau được giữ riêng. Khi clock hoặc boot thiếu căn cứ, báo count mô tả và giữ duration chưa xác minh ở trạng thái trống.
@@ -256,11 +269,13 @@ Hình~\ref{fig:oppo-timeline} đặt năm mốc bắt đầu worker của OPPO r
 \source{docs/evidence/SEM-41/SCHEDULER_OBSERVER_AUDIT.json}{Audit collector} · \source{docs/evidence/SEM-39/CORE_CASES.md}{Kiểm version guard} · \source{docs/evidence/SEM-42/CHECKS.md}{Evidence thiết bị}.
 
 \section{Video demo}
-Bản trình bày demo đi theo ba đoạn. Đoạn PERIODIC đối chiếu lịch đăng ký và chu kỳ nền thật. Đoạn PUSH theo dõi update, callback, worker và snapshot áp dụng. Đoạn HYBRID đối chiếu lượt bỏ gửi phía server và lần worker định kỳ lấy target. Khi dùng playback, hiển thị nhãn và run ID để người xem truy được mốc trong log. \source{docs/DEMO_RUNBOOK.md}{Quy trình demo} · \source{slides/DEMO_SCRIPT.md}{Kịch bản trình chiếu}.
+Chưa có video demo. Mục này sẽ bổ sung liên kết sau khi SEM-53 bàn giao bản quay.
 
 \chapter{Kết luận và khuyến nghị}
 \section{Kết luận}
 Nhóm đã hiện thực đường đồng bộ chung tới cache và quan sát periodic ở cấu hình pilot emulator và OPPO. E06 có quan sát deliberate skip cùng phục hồi qua periodic. Các lần thử bị hủy, timeout và thiếu evidence được giữ cùng trạng thái nguồn. Những kết quả này mô tả khả năng chạy của cấu hình thử. Phép so latency, năng lượng và khả năng delivery FCM cần mẫu main, clock kiểm soát và điều kiện thiết bị được ghi rõ.
+
+Môi trường thử nghiệm chưa có cấu hình Firebase. Nhóm chưa đo push đầu cuối (E02 ở trạng thái \texttt{NOT\_RUN}).
 
 \section{Khuyến nghị}
 Periodic phù hợp khi dữ liệu có thể chờ cơ hội chạy nền và cần lượt kiểm tra định kỳ. Push thích hợp cho thay đổi do server phát hiện khi có Firebase và cùng chuỗi evidence nhận đến áp dụng. Hybrid phù hợp khi thiết kế cần cả tín hiệu thay đổi và cơ hội kiểm tra định kỳ, với version guard và quy tắc xử lý trùng rõ ràng. Chọn cơ chế theo yêu cầu độ mới dữ liệu, chi phí GET và điều kiện thiết bị. Sau khi có candidate, ưu tiên chạy E02 đầu cuối và E05-C với overlap quan sát được, đồng thời kiểm cửa sổ và clock trước khi so sánh.
