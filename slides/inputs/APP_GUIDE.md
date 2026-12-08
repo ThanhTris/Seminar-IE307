@@ -27,7 +27,7 @@ Mã gốc vẫn là thứ được ghi vào log và xuất cho phân tích; app 
 
 | Bước | Tên trên app (dòng nhỏ) | Sự kiện gốc | Nói gì được, không nói gì |
 |---|---|---|---|
-| ① | Có tín hiệu (báo tin mới) | `push_received`, `work_enqueued` (bấm tay thì chỉ có `work_enqueued`; định kỳ không có tín hiệu riêng, ô hiện ghi chú "theo lịch") | Có tín hiệu **chưa** có nghĩa là đã chạy |
+| ① | Có tín hiệu (báo tin mới) | `push_received`, `work_enqueued` (bấm tay thì chỉ có `work_enqueued`; định kỳ không có tín hiệu riêng nên ô ① để mờ, bấm "Xem chi tiết" mới thấy ghi chú "theo lịch, không có tín hiệu riêng") | Có tín hiệu **chưa** có nghĩa là đã chạy |
 | ② | Được chạy (Android quyết) | `work_started` | Hệ điều hành quyết định lúc này, app chỉ xin |
 | ③ | Hỏi server (có gì mới?) | `snapshot_fetch_started`, `snapshot_fetch_completed` (HTTP 200 có bản mới, HTTP 304 không đổi) | Hỏi server xong chưa có nghĩa là đã lưu |
 | ④ | Lưu vào máy (đã cập nhật) | `snapshot_applied` (đã lưu), `snapshot_unchanged` (ô đổi thành "Không đổi / giữ nguyên"), `snapshot_stale` (ô đổi thành "Bỏ qua / bản cũ hơn") | Chỉ `snapshot_applied` là dữ liệu đã cập nhật |
@@ -58,8 +58,8 @@ Theo `docs/PRESENTATION_PLAN.md` (9 slide, demo ở slide 6).
 |---|---|---|---|
 | 1 Bài toán bảng tin | Khi app không mở, tin mới đến cache bằng cách nào? | Ô "Bản tin trên máy" (v1 → v2) | Dùng ảnh 03 làm hình nền câu hỏi |
 | 2 Hai cách kích hoạt | Định kỳ chủ động hỏi, push báo cần kiểm tra | Ô "Cách nhận" và nhãn nguồn "Định kỳ" / "Push im lặng" ở đầu thẻ lượt | Nhắc: "Bấm tay" là để chuẩn bị, không tính là nền |
-| 3 Cơ chế fetch nền | Scheduler, ràng buộc, worker | Lượt "Định kỳ": ô ① ghi "theo lịch"; nhật ký có "Đã đăng ký lịch định kỳ (chưa có nghĩa là đã chạy)" | Số liệu playback là pilot ở `experiments/results.csv`; ghi nhãn pilot, một thiết bị, đang sạc USB, đồng hồ chưa kiểm soát |
-| 4 Silent push | Server → FCM → callback → công việc | Ô ① "Có tín hiệu" sáng bằng "Nhận tín hiệu push im lặng từ server"; ba mốc khác nhau ①②④ | Chưa có Firebase nên chưa có ảnh push thật; dùng lệnh `--validate-only` như `TRANG.md` hướng dẫn |
+| 3 Cơ chế fetch nền | Scheduler, ràng buộc, worker | Lượt "Định kỳ": ô ① để mờ, ô ②③④ sáng ("Xem chi tiết" ghi "theo lịch, không có tín hiệu riêng"); nhật ký có "Đã đăng ký lịch định kỳ (chưa có nghĩa là đã chạy)" | Số liệu playback là pilot ở `experiments/results.csv`; ghi nhãn pilot, một thiết bị, đang sạc USB, đồng hồ chưa kiểm soát |
+| 4 Silent push | Server → FCM → callback → công việc | Ô ① "Có tín hiệu" sáng ("Xem chi tiết" ghi "Nhận tín hiệu push im lặng từ server"); ba mốc khác nhau ①②④ | Chưa có Firebase nên chưa có ảnh push thật; dùng lệnh `--validate-only` như `TRANG.md` hướng dẫn |
 | 5 Kiến trúc demo | Ba trigger một đường đồng bộ | Cùng một thẻ 4 ô cho cả ba nguồn | Dùng ảnh 03 (bấm tay) và 04 (không đổi) |
 | 6 Demo | Phân đoạn trong `slides/DEMO_SCRIPT.md` | Thẻ "Lượt đồng bộ gần nhất" sáng dần; cần chiếu cả "Nhật ký" cho phân đoạn 3 và 4 | Người điều khiển cấu hình ở "Thiết lập" trước khi lên sân khấu |
 | 7 Kết quả | Tỷ lệ, độ trễ, ca chưa đo | Không dùng ảnh app | Số từ `VINH.md` và `results.csv`; không dùng ảnh minh họa làm số đo |
