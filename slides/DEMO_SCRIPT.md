@@ -40,7 +40,7 @@
 
 - **Nhãn màn hình:** `[LIVE — emulator-01 — run-demo-01]`
 - **Thao tác của Trí:**
-  1. Mở màn hình cấu hình, nhập run ID và device alias thực của lần demo, chọn mode theo protocol, rồi xác nhận các giá trị hiển thị. Sau cài mới/nâng cấp cần cấu hình lại; không có mode HYBRID mặc định. Chỉ tiếp tục khi thiết bị hiển thị đúng `run_id`, `device_alias`, mode và cache ban đầu `Version cache: v1`.
+  1. Mở mục "Thiết lập thí nghiệm", nhập mã lượt thí nghiệm (run ID) và tên thiết bị (device alias) thực của lần demo, chọn cách nhận cập nhật theo protocol, rồi xác nhận các giá trị hiển thị. Sau cài mới/nâng cấp cần cấu hình lại; không có mode HYBRID mặc định. Chỉ tiếp tục khi thiết bị hiển thị đúng run ID, device alias, cách nhận cập nhật và "Bản tin đang lưu trên máy: v1" (version cache). Hướng dẫn đọc từng vùng màn hình: [APP_GUIDE](inputs/APP_GUIDE.md).
   2. Bước chuẩn bị và đối chiếu token:
      - Trước demo, khởi động lại app một lần (`adb shell am force-stop com.thanhtris.seminarie307 && adb shell am start -n com.thanhtris.seminarie307/.MainActivity`) để `SeminarApp.onCreate()` kích hoạt lưu token vào Room.
      - Trên terminal, chạy `adb logcat -d -s FcmTokenManager` đối chiếu dòng log thật:

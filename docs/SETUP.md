@@ -86,7 +86,7 @@ Quy trình xác nhận hệ thống hoạt động thực tế đầu cuối qua
 1. **Khởi động ban đầu:**
    - Server đang chạy (`npm start` trong thư mục `server/`).
    - Mở ứng dụng "Seminar IE307" trên Android Emulator.
-   - Trạng thái ban đầu: Thẻ trạng thái hiển thị Version `—` hoặc `v1`, tab Bản tin hiển thị rỗng hoặc dữ liệu khởi tạo, nút "Đồng bộ thủ công" sẵn sàng.
+   - Trạng thái ban đầu: thẻ trạng thái hiển thị "Bản tin đang lưu trên máy" (version cache) là `—` hoặc `v1`; tab Bản tin hiển thị rỗng hoặc dữ liệu khởi tạo. Nút "Đồng bộ thủ công" chỉ bấm được sau khi nhập mã lượt thí nghiệm (Run ID), tên thiết bị (Device alias) và chọn cách nhận cập nhật ở mục "Thiết lập thí nghiệm".
 
 2. **Phát hành bản tin mới từ Server:**
    - Mở terminal tại thư mục `server/`, chạy lệnh:
@@ -101,9 +101,9 @@ Quy trình xác nhận hệ thống hoạt động thực tế đầu cuối qua
    - `RealBulletinUiGateway` chuyển tiếp tới `SyncWorkEnqueuer`, xếp lịch `OneTimeWorkRequest` và ghi nhận `work_enqueued`.
    - `SyncWorker` chạy ngầm gửi GET kèm ETag tới Server, nhận HTTP 200, Room lưu snapshot trong transaction nguyên tử.
    - Sau vài giây:
-     - Version cache chuyển sang phiên bản mới.
+     - "Bản tin đang lưu trên máy" (version cache) chuyển sang phiên bản mới.
      - Tab **Bản tin** hiển thị bản tin "Bản tin Cột mốc M1".
-     - Tab **Timeline** ghi nhận chuỗi sự kiện hoàn chỉnh: `work_enqueued` ➔ `work_started` ➔ `snapshot_applied` (outcome: `applied`, version: mới).
+     - Thẻ "Lượt đồng bộ gần nhất" sáng đủ bốn bước ① Tín hiệu ➔ ② Android cho chạy ➔ ③ Hỏi server ➔ ④ Lưu vào máy. Tab **Nhật ký** ghi lượt đó; mở thẻ để thấy chuỗi event gốc `work_enqueued` ➔ `work_started` ➔ `snapshot_fetch_completed` ➔ `snapshot_applied` (outcome: `applied`, version: mới).
 
 4. **Kiểm tra ngoại tuyến (Offline Persistence):**
    - Đóng hoàn toàn ứng dụng (Vuốt tắt khỏi Recents hoặc chạy `adb shell am force-stop com.thanhtris.seminarie307`).
