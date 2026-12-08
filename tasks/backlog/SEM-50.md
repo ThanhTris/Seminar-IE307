@@ -53,13 +53,14 @@ Status nguồn được đối chiếu Project lúc **2026-12-08 03:40:17 UTC**;
 
 ## Tiêu chí hoàn thành
 
-Bản review ngày 26/11/2026 đã có [nguồn LaTeX](../../report/latex/main.tex) chuyển từ mẫu Word, [PDF](../../report/seminar-ie307.pdf), [bibliography](../../research/references.bib) và [CLAIMS](../../docs/CLAIMS.md). PDF có sơ đồ kiến trúc, lược đồ Room và timeline OPPO. Thông tin bìa, ảnh minh chứng app/cơ sở dữ liệu và link Drive từ SEM-53 còn chờ bàn giao. Kết quả main vẫn `NOT_RUN`. Đối chiếu nguồn, bản build và bàn giao trong [CHECKS](../../docs/evidence/SEM-50/CHECKS.md).
+Bản review ngày 08/12/2026 đã cập nhật [nguồn LaTeX](../../report/latex/main.tex) và [PDF](../../report/seminar-ie307.pdf) theo giao diện mới. Báo cáo có ảnh lượt Bấm tay trên emulator và ghi rõ E02 chưa đo đầu cuối, video demo chưa có. Tuấn tự điền số nhóm, họ tên và MSSV. Ảnh Database Inspector và video của SEM-53 còn chờ bàn giao. Kết quả tập chính vẫn `NOT_RUN`. Đối chiếu nguồn, bản build và bàn giao trong [CHECKS](../../docs/evidence/SEM-50/CHECKS.md).
 
 - [x] Bố cục bản review đủ 3 chương, phụ lục Bảng phân công và 9 mục trong chương Hiện thực.
 - [x] PDF biên dịch được từ mã LaTeX trong repo, hai nghiên cứu có vai trò trong lập luận và DOI/citation truy được.
 - [x] Số liệu và giới hạn khớp log, CSV và phạm vi snapshot SUMMARY. Phần chưa chạy ghi rõ trong CHECKS.
 - [x] Chuyển mẫu Word sang LaTeX và đưa sơ đồ, lược đồ Room, timeline dựng từ log vào nội dung.
-- [ ] Bổ sung thông tin bìa, ảnh chụp app/Database Inspector và cập nhật PDF cuối sau khi SEM-55 chèn link video.
+- [x] Bổ sung ảnh giao diện app cho lượt Bấm tay và ghi rõ phạm vi minh họa.
+- [ ] Tuấn điền thông tin bìa, bổ sung ảnh Database Inspector và cập nhật PDF cuối sau khi SEM-55 chèn link video.
 
 ## Task được mở khóa
 
