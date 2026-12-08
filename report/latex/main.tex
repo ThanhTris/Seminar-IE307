@@ -3,12 +3,13 @@
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \usepackage{graphicx,xcolor,booktabs,tabularx,longtable,titlesec}
+\usepackage[font={small,it},labelsep=period]{caption}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Tìm nạp nền và thông báo đẩy im lặng trên Android}}
 \urlstyle{same}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.4em}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
 \setlength{\emergencystretch}{2em}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \definecolor{diagramink}{HTML}{224563}
@@ -16,19 +17,20 @@
 \newcommand{\diagramnode}[1]{\fcolorbox{diagramink}{diagramfill}{\strut\small #1}}
 \renewcommand{\chaptername}{Chương}
 \renewcommand{\appendixname}{Phụ lục}
-\renewcommand{\contentsname}{Mục lục}
-\renewcommand{\listfigurename}{Danh sách hình}
-\renewcommand{\listtablename}{Danh sách bảng}
-\renewcommand{\bibname}{Tài liệu tham khảo}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH SÁCH HÌNH ẢNH}
+\renewcommand{\listtablename}{DANH SÁCH BẢNG}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
 \renewcommand{\tablename}{Bảng}
 \renewcommand{\figurename}{Hình}
-\titleformat{\chapter}[hang]{\normalfont\bfseries\fontsize{16}{20}\selectfont}{\chaptertitlename\ \thechapter.}{0.6em}{}
+\newcommand{\chapterdisplaynumber}{\Roman{chapter}}
+\titleformat{\chapter}[block]{\normalfont\centering\bfseries\fontsize{16}{20}\selectfont}{\chaptertitlename\ \chapterdisplaynumber.}{0.6em}{\MakeUppercase}
 \titleformat{\section}{\normalfont\bfseries\fontsize{15}{19}\selectfont}{\thesection.}{0.6em}{}
 \titleformat{\subsection}{\normalfont\bfseries\fontsize{14}{18}\selectfont}{\thesubsection.}{0.6em}{}
-\titlespacing*{\chapter}{0pt}{10pt}{22pt}
-\titlespacing*{\section}{0pt}{16pt plus 2pt minus 1pt}{7pt}
-\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 1pt}{5pt}
-\setcounter{tocdepth}{1}
+\titlespacing{\chapter}{0pt}{18pt}{10pt}
+\titlespacing{\section}{0pt}{8pt plus 2pt minus 1pt}{4pt}
+\titlespacing{\subsection}{0pt}{8pt plus 2pt minus 1pt}{4pt}
+\setcounter{tocdepth}{2}
 \newcommand{\repo}{https://github.com/ThanhTris/Seminar-IE307/blob/3a1cce4}
 \newcommand{\source}[2]{\href{\repo/#1}{#2}}
 
@@ -132,7 +134,7 @@ Chuỗi log dùng \texttt{run\_id}, \texttt{device\_alias} và \texttt{signal\_i
 \section{Kết quả đầu ra}
 \label{sec:results}
 \subsection{Tổng hợp dữ liệu và phạm vi phép đo}
-Snapshot SEM-43 tại \texttt{007a1aa} ghi 20 lượt thử SEM-41, gồm tám VALID/SUCCESS sau khi sửa collector và 12 INVALID lịch sử. SEM-45 v0.7.0 tại \texttt{db8dc5f} thêm ba pilot E01 trong PR 35, cho tổng \textbf{23 pilot} thuộc 10 nhóm, với 10 VALID/COMPLETED và 13 INVALID theo manifest. Outcome toàn inventory là 15 SUCCESS, 5 TIMEOUT, 2 FAILURE và 1 UNKNOWN. Hai pilot legacy SEM-29 và các control development được đọc riêng theo SUMMARY.
+Tại \texttt{007a1aa}, SEM-43 ghi 20 lượt SEM-41, gồm tám lượt hợp lệ và thành công sau khi sửa bộ thu log cùng 12 lượt không hợp lệ. SEM-45 v0.7.0 tại \texttt{db8dc5f} thêm ba pilot E01 trong PR 35, cho tổng \textbf{23 pilot} thuộc 10 nhóm, với 10 VALID/COMPLETED và 13 INVALID theo manifest. Outcome toàn inventory là 15 SUCCESS, 5 TIMEOUT, 2 FAILURE và 1 UNKNOWN. Hai pilot legacy SEM-29 và các control development được đọc riêng theo SUMMARY.
 
 Kế hoạch tập chính có 33 lượt, gồm 27 trên emulator và 6 trên OPPO. Tập chính có 0 lượt hợp lệ nên chưa tính tỷ lệ hoàn thành và độ trễ. Ba lượt pilot ngày 20/11 dùng cùng bản build chưa đạt điều kiện cho tập chính và có thiết bị hoặc tuyến kết nối khác nhau. \source{experiments/SUMMARY.md}{SUMMARY SEM-43} · \source{experiments/results.csv}{CSV SEM-45} · \source{docs/evidence/SEM-45/CHECKS.md}{CHECKS SEM-45}.
 
@@ -281,6 +283,7 @@ Môi trường thử nghiệm chưa có cấu hình Firebase. Nhóm chưa đo pu
 Periodic phù hợp khi dữ liệu có thể chờ cơ hội chạy nền và cần lượt kiểm tra định kỳ. Push thích hợp cho thay đổi do server phát hiện khi có Firebase và cùng chuỗi evidence nhận đến áp dụng. Hybrid phù hợp khi thiết kế cần cả tín hiệu thay đổi và cơ hội kiểm tra định kỳ, với version guard và quy tắc xử lý trùng rõ ràng. Chọn cơ chế theo yêu cầu độ mới dữ liệu, chi phí GET và điều kiện thiết bị. Sau khi có candidate, ưu tiên chạy E02 đầu cuối và E05-C với overlap quan sát được, đồng thời kiểm cửa sổ và clock trước khi so sánh.
 
 \appendix
+\renewcommand{\chapterdisplaynumber}{\thechapter}
 \chapter{Bảng phân công công việc}
 Phân công theo từng owner từ \source{docs/TEAM_ASSIGNMENTS.md}{TEAM\_ASSIGNMENTS} và \source{tasks/catalog.json}{catalog}. Bảng trình bày đầu việc được giao theo snapshot báo cáo.
 \input{assignments.tex}
