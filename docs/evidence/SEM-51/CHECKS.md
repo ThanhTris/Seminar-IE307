@@ -1,0 +1,26 @@
+# Kiểm chứng và bàn giao SEM-51
+
+Tuấn (`mtuan2491`), 09/12/2026. Nhánh `codex/SEM-51-seminar-deck` từ `main` tại `3a1cce4`. Commit lời dẫn `6c4f978`, commit PPTX/PDF `88c0f32c9533e016835bb0181eae3caf78ba4c19`.
+
+## Đầu ra
+
+- [PPTX chỉnh sửa được](../../../slides/seminar-ie307.pptx) · SHA-256 `88960f226179b49dda193eed11c12d6b148343af8419ea0c7de7a694fa0ddc84`
+- [PDF trình chiếu](../../../slides/seminar-ie307.pdf) · SHA-256 `2d29d439caddcdf11cd649d57de7fa7e1dbdccb4d12195227b2c0dc6c6f262f7`
+- [Speaker notes, bảng thời lượng và liên kết nguồn](../../../slides/SPEAKER_NOTES.md)
+
+## Kiểm chứng
+
+| Kiểm tra | Mong đợi | Kết quả thực tế | Trạng thái |
+| --- | --- | --- | --- |
+| Dựng và xuất | Có 9 slide tỷ lệ 16:9, sửa được và có PDF cùng nội dung | Kiểm bản phác HTML bằng Edge headless. Dựng PPTX bằng Artifact Tool, qua kiểm cấu trúc, cỡ slide, font Arial và nhập lại. Mở chính file PPTX trong PowerPoint để xuất PDF 9 trang. Render và kiểm hình ảnh từng trang PDF | Pass |
+| Lời dẫn | Có ghi chú và nguồn theo slide | Kiểm XML của 9 slide, cả 9 đều có đối tượng chữ và speaker notes nhúng với lời dẫn, nguồn. Các link tệp tương đối trong bản Markdown trỏ tới tệp có thật | Pass |
+| Thời lượng kế hoạch | 15:00 gồm 7 lượt nói, 30 giây chuyển tiếp và 4 phút demo | Đối chiếu từng mốc với [PRESENTATION_PLAN](../../PRESENTATION_PLAN.md). Tổng 14:30 nội dung, 6 lần chuyển × 5 giây. Demo nằm trong 07:00–11:00 và gồm 5 giây bàn giao cuối | Pass cho kế hoạch |
+| Số liệu | Phân biệt pilot và main, có thể truy lại run | Đếm 23 dòng pilot trong [CSV](../../../experiments/results.csv), 10 VALID và 13 INVALID, 0 eligible. Đối chiếu 33 lượt main theo kế hoạch trong [SUMMARY](../../../experiments/SUMMARY.md). Dựng 5 mốc E01 từ thời điểm Android của [run-03](../../../experiments/pilots/run-sem42-oppo-e01-03/events.jsonl), HTTP 200 ở chu kỳ đầu và 304 ở bốn chu kỳ sau | Pass |
+| Nhãn demo | Có nhãn đúng cho từng loại bằng chứng | Ảnh bìa ghi **Bấm tay**. Slide 6 ghi **LIVE nếu sẵn sàng** cho bước chuẩn bị, **CONTRACT** cho `--validate-only`, **PLAYBACK** cho log E01/E06. Kiểm E06 pilot `aa16ca` có `push_send_skipped` phía server và Android áp dụng v22 từ PERIODIC. [Kịch bản](../../../slides/DEMO_SCRIPT.md) · [Log E06](../../../experiments/pilots/run-sem41-pilot-e06-1-20261116-aa16ca/events.jsonl) | Pass cho nội dung |
+| Chạy thử trên thiết bị | Có kết quả demo thiết bị và hai lượt diễn tập bấm giờ | SEM-51 kiểm deck và tài liệu bàn giao. Chưa chạy demo hoặc xác minh thời gian nói thực tế trong SEM-51. [SEM-54](../../../tasks/backlog/SEM-54.md) | Not run |
+
+## Giới hạn và bàn giao
+
+- Phần Định kỳ được tổng hợp từ [tài liệu PERIODIC](../../PERIODIC.md) và kế hoạch trình bày. Trung cần duyệt lời dẫn cho slide 2–3 trong lần diễn tập.
+- E02 đầu cuối còn thiếu Firebase. Dùng phương án kiểm hợp đồng và phát lại log pilot có sẵn. Video dự phòng từ SEM-53 chưa bàn giao và phần chạy demo thực tế để SEM-54 kiểm. [PR SEM-53 #34](https://github.com/ThanhTris/Seminar-IE307/pull/34)
+- Tham chiếu báo cáo theo [Draft PR SEM-50 #38](https://github.com/ThanhTris/Seminar-IE307/pull/38). Bộ slide, PDF và ghi chú đã có để SEM-54 dùng diễn tập và SEM-55 chuẩn bị đóng gói.
