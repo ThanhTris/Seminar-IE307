@@ -1,6 +1,6 @@
 # Nguồn nghiên cứu và đối chiếu
 
-Nguồn kỹ thuật được đối chiếu ngày **28/10/2026**; phân công cập nhật **29/10/2026**. Nguồn dưới đây là documentation chính thức; **chưa có bài báo học thuật được tuyển chọn hoặc PDF tải về**. [SEM-20](../tasks/backlog/SEM-20.md) do Tuấn đọc bài thứ nhất; [SEM-21](../tasks/backlog/SEM-21.md) do Tâm đọc bài thứ hai; [SEM-22](../tasks/backlog/SEM-22.md) do Trang đối chiếu với API. Mỗi task chỉ một người thực hiện.
+Nhóm đã có ghi chú và metadata của hai nghiên cứu. Tuấn phụ trách bài về chi phí năng lượng của đồng bộ vi sai. Tâm phụ trách bài về độ tin cậy của lập lịch trên Android. Trang đã đối chiếu phạm vi thiết bị, API và các giả thuyết có thể kiểm trong demo. [Bài 1](notes/PAPER_1.md) · [Bài 2](notes/PAPER_2.md) · [Đối chiếu API](notes/API_CROSSCHECK.md)
 
 ## Nguồn kỹ thuật
 
@@ -27,7 +27,9 @@ Mỗi ghi chú research/notes/<paper-id>.md gồm metadata, câu hỏi, phương
 
 Mỗi người lưu metadata riêng trong research/metadata/paper-1.bib hoặc paper-2.bib, không cùng sửa bibliography tổng hợp. SEM-50 do Tuấn ghép research/references.bib và docs/CLAIMS.md sau khi nhận đủ input. PDF chỉ đưa vào research/papers/ khi quyền chia sẻ cho phép; nếu không, giữ link và ghi chú. Bài thứ 3–4 là tùy chọn sau demo cốt lõi.
 
-## Bảng claim cần phát triển
+## Giả thuyết ban đầu (28/10)
+
+Khi viết kết quả, dùng các quan sát mới hơn tại [SUMMARY](../experiments/SUMMARY.md), gồm E01, E03, E04 và E06 trên emulator. E02 trên Firebase và đối chiếu OPPO còn thiếu bằng chứng.
 
 | Claim cần kiểm chứng | Nguồn ban đầu | Ca thử | Trạng thái |
 |---|---|---|---|
