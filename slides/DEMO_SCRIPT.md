@@ -37,7 +37,7 @@
 
 ### Phân đoạn 1 (`0:00–0:30`) — `[LIVE]` Baseline và Đưa App về Nền
 
-Trí mở app, chỉ vào version đang có trong Room, mode, run ID và device alias rồi nhấn Home. Trang hỏi “Khi màn hình này đóng, điều gì sẽ khiến dữ liệu trong cache thay đổi?” Nếu gửi FCM thật, kiểm tra quyền mạng cục bộ và fingerprint token trước giờ nói. [Hướng dẫn push](../docs/PUSH.md)
+Trí mở mục "Thiết lập thí nghiệm", nhập run ID và device alias thực của lần demo rồi chọn cách nhận cập nhật theo protocol. Sau cài mới hoặc nâng cấp phải cấu hình lại, vì app không có mode mặc định. Chỉ tiếp tục khi màn hình hiển thị đúng run ID, device alias, cách nhận cập nhật và "Bản tin đang lưu trên máy" (version trong Room), rồi nhấn Home. Trang hỏi “Khi màn hình này đóng, điều gì sẽ khiến dữ liệu trong cache thay đổi?” Nếu gửi FCM thật, kiểm tra quyền mạng cục bộ và fingerprint token trước giờ nói. [Hướng dẫn đọc màn hình](inputs/APP_GUIDE.md) · [Hướng dẫn push](../docs/PUSH.md)
 
 ### Phân đoạn 2 (`0:30–1:30`) — Tín hiệu push
 

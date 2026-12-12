@@ -25,7 +25,7 @@ cd ..
 Get-FileHash -Algorithm SHA256 android\app\build\outputs\apk\debug\app-debug.apk
 ```
 
-Record build output, app commit, server commit, package/version, SDK levels, dependency lock state, and APK SHA-256 in `release/BUILD_MANIFEST.json`. Install only that APK. For SEM-34 instrumentation, install the matching `app-debug-androidTest.apk` as well. The 19 November review built the debug app and instrumentation APK and passed 32 Android unit tests on main at `9caaf38`. The release manifest still lacks the handoff APK and checksum.
+Record build output, app commit, server commit, package/version, SDK levels, dependency lock state, and APK SHA-256 in `release/BUILD_MANIFEST.json`. Install only that APK. For SEM-34 instrumentation, install the matching `app-debug-androidTest.apk` as well. The repo owner reports both assemble tasks passed on review head `051f6b0`; the current workstation cannot rerun them because SDK licenses are not accepted, no APK/checksum was handed off, and the final test assertion fix still needs verification.
 
 ## 3. Start the snapshot server
 
@@ -39,7 +39,7 @@ npm test
 npm start
 ```
 
-Check `http://127.0.0.1:3000/health`. For an emulator, the app uses `http://10.0.2.2:3000`; the current app defaults to this emulator address. For OPPO over USB, the app needs a build configured to call `http://127.0.0.1:3000` and an ADB reverse mapping on that device. SEM-42 still awaits this configuration and an app-level snapshot fetch on OPPO. [Device setup](environment/DEVICES.md) Use a run-scoped server store and record its commit and starting version.
+Check `http://127.0.0.1:3000/health`. The shared APK selects `http://10.0.2.2:3000` on an emulator and `http://127.0.0.1:3000` on a physical device. For a USB device, run `adb -s <serial-local> reverse tcp:3000 tcp:3000` on the same host as the server, then trigger a manual sync and verify the resulting `snapshot_fetch_completed` status and cache version in the app timeline. This confirms the app's GET path; a host-side curl alone does not. Use a run-scoped server store and record its commit and starting version. Device-side confirmation is pending until this procedure is run on OPPO.
 
 ## 4. Select a mode and run
 
@@ -47,7 +47,7 @@ Open the installed app, enter the real run ID and device alias, select the mode,
 
 ### Manual baseline
 
-Issue a new snapshot through the server CLI, tap **Đồng bộ thủ công**, then inspect the timeline. The success sequence is `work_enqueued` → `work_started` → fetch/result → `snapshot_applied`; `work_enqueued` alone is not a sync result. Reopen the app offline to demonstrate Room persistence only when the run protocol calls for it.
+Issue a new snapshot through the server CLI, tap **Đồng bộ thủ công**, then inspect the "Lượt đồng bộ gần nhất" card and the **Nhật ký** tab (the former Timeline). The success sequence is `work_enqueued` → `work_started` → fetch/result → `snapshot_applied`; `work_enqueued` alone is not a sync result. Reopen the app offline to demonstrate Room persistence only when the run protocol calls for it.
 
 ### PERIODIC
 

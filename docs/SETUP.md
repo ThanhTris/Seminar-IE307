@@ -71,7 +71,7 @@ adb devices
 adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
-*OPPO qua USB cần bản app trỏ tới `http://127.0.0.1:3000`. Bản hiện tại mặc định dùng địa chỉ emulator. Sau khi có bản phù hợp, chọn đúng thiết bị rồi tạo ánh xạ dưới đây và kiểm bằng một lần lấy snapshot trong app.*
+*Nếu dùng thiết bị thật qua cáp USB:*
 ```powershell
 # Chuyển tiếp cổng kết nối từ thiết bị về máy host
 adb reverse tcp:3000 tcp:3000
@@ -86,7 +86,7 @@ Quy trình xác nhận hệ thống hoạt động thực tế đầu cuối qua
 1. **Khởi động ban đầu:**
    - Server đang chạy (`npm start` trong thư mục `server/`).
    - Mở ứng dụng "Seminar IE307" trên Android Emulator.
-   - Trạng thái ban đầu: Thẻ trạng thái hiển thị Version `—` hoặc `v1`, tab Bản tin hiển thị rỗng hoặc dữ liệu khởi tạo, nút "Đồng bộ thủ công" sẵn sàng.
+   - Trạng thái ban đầu: thẻ trạng thái hiển thị "Bản tin đang lưu trên máy" (version cache) là `—` hoặc `v1`; tab Bản tin hiển thị rỗng hoặc dữ liệu khởi tạo. Nút "Đồng bộ thủ công" chỉ bấm được sau khi nhập mã lượt thí nghiệm (Run ID), tên thiết bị (Device alias) và chọn cách nhận cập nhật ở mục "Thiết lập thí nghiệm".
 
 2. **Phát hành bản tin mới từ Server:**
    - Mở terminal tại thư mục `server/`, chạy lệnh:
@@ -101,9 +101,9 @@ Quy trình xác nhận hệ thống hoạt động thực tế đầu cuối qua
    - `RealBulletinUiGateway` chuyển tiếp tới `SyncWorkEnqueuer`, xếp lịch `OneTimeWorkRequest` và ghi nhận `work_enqueued`.
    - `SyncWorker` chạy ngầm gửi GET kèm ETag tới Server, nhận HTTP 200, Room lưu snapshot trong transaction nguyên tử.
    - Sau vài giây:
-     - Version cache chuyển sang phiên bản mới.
+     - "Bản tin đang lưu trên máy" (version cache) chuyển sang phiên bản mới.
      - Tab **Bản tin** hiển thị bản tin "Bản tin Cột mốc M1".
-     - Tab **Timeline** ghi nhận chuỗi sự kiện hoàn chỉnh: `work_enqueued` ➔ `work_started` ➔ `snapshot_applied` (outcome: `applied`, version: mới).
+     - Thẻ "Lượt đồng bộ gần nhất" sáng đủ bốn bước ① Tín hiệu ➔ ② Android cho chạy ➔ ③ Hỏi server ➔ ④ Lưu vào máy. Tab **Nhật ký** ghi lượt đó; mở thẻ để thấy chuỗi event gốc `work_enqueued` ➔ `work_started` ➔ `snapshot_fetch_completed` ➔ `snapshot_applied` (outcome: `applied`, version: mới).
 
 4. **Kiểm tra ngoại tuyến (Offline Persistence):**
    - Đóng hoàn toàn ứng dụng (Vuốt tắt khỏi Recents hoặc chạy `adb shell am force-stop com.thanhtris.seminarie307`).
@@ -131,5 +131,5 @@ python experiments/scripts/export_logs.py --run-id "$RUN_ID" --manifest experime
 
 - **Cổng 3000 bị chiếm dụng (EADDRINUSE):** Chạy `Get-Process -Id (Get-NetTCPConnection -LocalPort 3000).OwningProcess | Stop-Process` trên PowerShell hoặc đổi cổng qua biến môi trường `$env:PORT = '3001'`.
 - **Khóa `state.json.lock` cũ sau khi server bị tắt đột ngột (SIGKILL):** Kiểm tra tiến trình cũ đã dừng hoàn toàn, sau đó xóa tệp `server/data/state.json.lock`.
-- **Android không kết nối được Server host (`Connection refused`):** Đảm bảo dùng URL `http://10.0.2.2:3000/api/bulletin` đối với Emulator, hoặc kiểm tra cả endpoint loopback trong app lẫn ánh xạ ADB reverse đối với thiết bị thật.
+- **Android không kết nối được Server host (`Connection refused`):** App tự chọn `http://10.0.2.2:3000` trên emulator và `http://127.0.0.1:3000` trên thiết bị thật. Với thiết bị USB, giữ server bind `127.0.0.1:3000` trên cùng máy và chạy `adb -s <serial-local> reverse tcp:3000 tcp:3000`; sau đó đồng bộ thủ công để xác nhận GET `/api/bulletin` từ app. Không ghi serial thiết bị vào evidence.
 - **Lỗi Windows fsync thư mục:** Snapshot server đã được cấu hình tối ưu để bỏ qua `fsync` directory trên Windows (commit `af60deb`), bảo đảm an toàn trên mọi hệ điều hành.
