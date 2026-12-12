@@ -1,6 +1,6 @@
 # Kế hoạch hiện hành — Chủ đề 12
 
-Cập nhật 29/10/2026: chia 45 task một người; lịch và phạm vi kỹ thuật giữ theo bản 28/10. Hạn cuối vẫn là **13/11/2026 (UTC+7)**. Đã mất 5 ngày lịch kể từ mốc khởi đầu; repo chưa có bằng chứng triển khai. Kế hoạch dưới đây là lịch mục tiêu, cần báo sớm nếu cổng kiểm tra bị trễ.
+Rà soát ngày **19/11/2026** trên `main` tại `9caaf38`. Ngày **13/11/2026 (UTC+7)** là mốc cuối của lịch ba tuần ban đầu. Hạn nộp đã được dời, ngày mới chưa được ghi trong repo. Lịch gốc ở mục 6, tiến độ và việc cần làm tiếp ở mục 10.
 
 ## 1. Kết quả cần đạt
 
@@ -64,7 +64,7 @@ Trước code, SEM-26 (Tâm) chốt docs/API.md và docs/EVENT_SCHEMA.md. SEM-25
 
 Giảm số request/ghi DB là chỉ số công việc; chưa đủ để kết luận tiết kiệm pin. Không cần tự viết scheduler, foreground service hoặc alarm để né hạn chế nền.
 
-## 6. Lịch và gate hiện hành
+## 6. Lịch mục tiêu ban đầu và điều kiện bàn giao
 
 Các task thực hiện là SEM-11…SEM-55, tra dependency đầy đủ tại [task board](../tasks/README.md). SEM-01…10 chỉ giữ mapping lịch sử, không giao nhiều người trên cùng một task.
 
@@ -110,4 +110,21 @@ Theo [task board](../tasks/README.md). Không đánh dấu task done chỉ vì �
 
 ## 9. Thông tin còn phải đo hoặc cung cấp
 
-Đã xác nhận framework tự do, 15 phút gồm demo, OPPO Find X9 và máy ảo. Còn thiếu phiên bản thiết bị, Firebase project/quyền gửi test, môi trường build. SEM-11/12/13 kiểm tra từng phần này trước khi chốt môi trường; hạn 13/11 giữ nguyên. Cập nhật 11/11/2026: yêu cầu báo cáo và gói nộp của giảng viên đã có tại [SUBMISSION_REQUIREMENTS.md](SUBMISSION_REQUIREMENTS.md); còn thiếu số nhóm để đặt tên ZIP và file template LaTeX của môn.
+Emulator đã có pilot Android 17 và máy build đã tạo được APK debug. Để chốt bản nộp, nhóm còn cần cấu hình Firebase dùng được cho app và sender, hồ sơ thực tế của OPPO, template LaTeX của môn và số nhóm để đặt tên ZIP. [Yêu cầu nộp](SUBMISSION_REQUIREMENTS.md)
+
+## 10. Thứ tự hoàn thiện sau rà soát 19/11
+
+**Ưu tiên của buổi làm việc kế tiếp là thu một lượt E02 trên emulator và viết báo cáo từ các log hiện có.** Giữ phân bổ 80/20. Hai bài nghiên cứu đã có ghi chú và đối chiếu API. Dành thời gian nghiên cứu còn lại cho việc nối từng kết luận với nguồn. [Đối chiếu hai bài nghiên cứu](../research/notes/API_CROSSCHECK.md)
+
+| Người | Việc có thể bắt đầu | Dấu hiệu có thể bàn giao |
+|---|---|---|
+| Trang | Kiểm và sửa việc callback FCM trả về trước khi WorkManager nhận việc (SEM-32). | Bản sửa đã kiểm có thể truy tới commit. Callback chỉ xử lý đầu vào và bàn giao việc tải snapshot cho worker. |
+| Tâm | Kiểm cấu hình sender với quyền gửi của project Firebase (SEM-13/35). Khi có CSV mới từ Tuấn, kiểm độc lập theo SEM-44. | Có kết quả gửi thật kèm run, update và signal ID. Báo cáo audit ghi đúng nguồn CSV và số lượt main đã nhận. |
+| Trung | Chuẩn bị APK demo (SEM-37/52). Cho phép app chọn endpoint dùng được qua USB trên OPPO và sửa test UI cuộn danh sách khi dùng chữ lớn. | Build và test lại bản sửa. Manifest ghi revision, cấu hình và SHA-256 APK được cài. |
+| Vinh | Khi nhận APK và sender đã cấu hình, chạy E02 trên emulator (SEM-34). Đối chiếu lại hình SEM-48 với nguồn của bảng kết quả. | Log cùng run nối update, gửi, nhận, enqueue, worker và apply đúng version trước mở UI. Ghi riêng timeout/lỗi. Bàn giao hình cùng revision tái tạo được. |
+| Trí | Chuẩn bị OPPO cho SEM-42. Khi app truy cập được server, chạy E01/E02 theo protocol. Dùng bản đã kiểm để quay SEM-53. | Có model/OS, endpoint, run ID, manifest và log của từng ca. Video có link Drive và quyền xem theo yêu cầu môn. |
+| Tuấn | Sửa hai ca E02/E03 trong PR #30 (SEM-45). Trong nhánh SEM-50, chuyển bản nháp Markdown sang template LaTeX của môn. Dùng SUMMARY và hai ghi chú nghiên cứu để hoàn thiện SEM-50/51 trong lúc chờ log E02. | Parser loại được hai lượt sai điều kiện và giữ được ca đối chứng. Báo cáo đúng template gồm giới thiệu, hiện thực, kết luận và phụ lục phân công. Deck có PPTX, PDF, speaker notes và nguồn của hình. |
+
+Lượt E02 đầu tiên phục vụ kiểm tra và quay demo. Tập đo chính tiếp tục theo [protocol và số lượt từng ca](../experiments/PROTOCOL.md) trên bản ứng viên đã chốt. Ở bản SEM-48 đã kiểm (`c1e62a8`), sáu file CSV/SVG/PNG tái tạo khớp checksum. Để dùng nguồn mới trên main, Vinh cần đối chiếu thay đổi ở `experiments/AUDIT.md` và các nguồn được ghim trong `INPUTS.json`, sau đó chạy lại verifier. Khi báo cáo, ghi **8 pilot hợp lệ trong 20 lần thử SEM-41** và **0 lượt đo chính trên 33 lượt kế hoạch**. Với tập chính, tỷ lệ hoàn thành và độ trễ trung vị hiện là N/A. CSV của PR #30 ở `0faf74d` chỉ chứa 12 pilot lịch sử bị loại. [SUMMARY](../experiments/SUMMARY.md) · [Nhận xét PR #30](https://github.com/ThanhTris/Seminar-IE307/pull/30#issuecomment-6998533668)
+
+Khi đã có deck và video, Tuấn ghi thời lượng hai lượt diễn tập SEM-54, tính cả demo và đổi người. Mỗi lượt tối đa 15 phút. Sau đó chèn link video vào báo cáo, biên dịch PDF lần cuối và lập manifest SEM-55 cho `IE307.R11_Seminar_NhomX.ZIP` với số nhóm thực tế. [Danh mục nộp](SUBMISSION_REQUIREMENTS.md)

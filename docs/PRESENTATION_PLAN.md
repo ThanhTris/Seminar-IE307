@@ -11,8 +11,8 @@
 | 02:00–04:00 | 2:00 | 3. Cơ chế fetch nền | Scheduler, constraints, worker; một timeline thực của periodic |
 | 04:00–06:00 | 2:00 | 4. Cơ chế silent push | Server/FCM/callback/work; phân biệt notification và data-only v1 |
 | 06:00–07:00 | 1:00 | 5. Kiến trúc demo | Cùng sync engine, version guard và ba mode; một sơ đồ |
-| 07:00–11:00 | 4:00 | 6. Demo | Push live + periodic/Doze từ log hoặc video có nhãn |
-| 11:00–12:45 | 1:45 | 7. Kết quả thực nghiệm | Tỷ lệ trong cửa sổ, độ trễ, ca không quan sát được và OPPO/emulator |
+| 07:00–11:00 | 4:00 | 6. Demo | Kiểm payload hoặc gửi FCM khi đã chạy thử E02. Phát lại log periodic và hybrid có nhãn pilot |
+| 11:00–12:45 | 1:45 | 7. Kết quả thực nghiệm | 8 pilot hợp lệ trong 20 lần thử SEM-41. E01 có 5 chu kỳ trong 90 phút. Tập chính 0 lượt, OPPO chưa đo |
 | 12:45–14:00 | 1:15 | 8. Lập luận và lựa chọn | Hai nghiên cứu hỗ trợ giả thuyết; kết quả nào phù hợp/khác và vì sao |
 | 14:00–15:00 | 1:00 | 9. Kết luận | Dùng khi nào, hạn chế nào, cách phục hồi; nguồn và repo ở chân slide |
 
@@ -36,13 +36,7 @@ Gộp thành 7 lượt nói liên tục: Trí → Trung → Trang → Tâm → T
 
 ## Kịch bản demo 4 phút
 
-1. 0:00–0:30: cho thấy mode PUSH, cache version N; đưa app về background. Màn hình timeline của server và log đã lọc device/run sẵn.
-2. 0:30–1:30: tạo version N+1 và gửi normal-priority data-only; chỉ ra accepted → received → work_started → snapshot_applied. Mở lại app chỉ đọc cache để xác nhận.
-3. 1:30–2:30: mở timeline/video **đã ghi trước** của periodic tự nhiên; chỉ ra schedule khác start, không bấm chạy worker rồi gọi đó là periodic.
-4. 2:30–3:30: dùng clip/log **đã ghi trước** của Doze hoặc bỏ gửi push và hybrid phục hồi; liên hệ trạng thái hệ điều hành với kết quả.
-5. 3:30–4:00: kết nối lại câu hỏi ban đầu: ai kích hoạt, ai quyết định chạy, lúc nào dữ liệu thật sự đổi.
-
-Ngưỡng đổi sang video: live chưa hoàn tất trong 30 giây kể từ lúc gửi. Nói rõ “chưa cập nhật trong cửa sổ live”, chuyển bản ghi của run có metadata; không gọi đây là bảo đảm push phải tới trong 30 giây. Các file dự phòng phải lấy từ bản build thật đã kiểm chứng.
+Trang dẫn, Trí thao tác. Dùng chung [kịch bản theo từng mốc](../slides/DEMO_SCRIPT.md). Trước khi có lượt E02 thật, dùng lệnh kiểm payload và ghi rõ trạng thái silent push. Phần phát lại dùng log E01 và E06 của SEM-41. Khi đã kiểm được luồng FCM, thay phần kiểm payload bằng gửi thật trong cùng khung 60 giây. Chờ tối đa 30 giây trên sân khấu rồi chuyển sang bản ghi đã có. [Bằng chứng từng lượt](../experiments/SUMMARY.md)
 
 ## Những điều phải nhìn thấy trong evidence
 
