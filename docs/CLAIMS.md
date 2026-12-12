@@ -1,6 +1,6 @@
 # Ma trận luận điểm và evidence SEM-50
 
-Tuấn (`mtuan2491`), 26/11/2026. Ma trận truy vết báo cáo LaTeX trên nền `db8dc5f`. SUMMARY của SEM-43 mô tả snapshot `007a1aa`. Ba pilot E01 ngày 20/11 được dẫn trực tiếp từ CSV SEM-45 và evidence SEM-42. [Bản LaTeX](../report/latex/main.tex) · [Yêu cầu SEM-50](../tasks/backlog/SEM-50.md)
+Tuấn (`mtuan2491`), 12/12/2026. Ma trận truy vết báo cáo LaTeX trên nền `0e30546`. SUMMARY của SEM-43 mô tả snapshot `007a1aa`. Ba pilot E01 ngày 20/11 được dẫn trực tiếp từ CSV SEM-45 và evidence SEM-42. [Bản LaTeX](../report/latex/main.tex) · [Yêu cầu SEM-50](../tasks/backlog/SEM-50.md)
 
 ## 1. Cách đọc trạng thái
 
@@ -10,6 +10,7 @@ Tuấn (`mtuan2491`), 26/11/2026. Ma trận truy vết báo cáo LaTeX trên n�
 | DESIGN | Quyết định hoặc yêu cầu thiết kế của project đã có artifact |
 | HYPOTHESIS | Ý tưởng nhóm cần đối chiếu với case và dữ liệu thực |
 | OBSERVED_PILOT | Quan sát từ run pilot, kèm build, route và giới hạn evidence |
+| RECORDED_PLAYBACK | Lượt ghi hình minh họa, tách khỏi tập pilot và main |
 | NOT_RUN | Chưa quan sát ở phạm vi nêu trong claim |
 
 Cột vị trí dùng chương và mục của bản LaTeX. Citation key theo references.bib đã tổng hợp. [Bibliography](../research/references.bib)
@@ -40,6 +41,7 @@ Cột vị trí dùng chương và mục của bản LaTeX. Citation key theo re
 | R5 | Hai E06 HYBRID của loạt chạy lại ghi deliberate skip và apply qua periodic | [SUMMARY](../experiments/SUMMARY.md) §3–4, [run aa16ca](../experiments/pilots/run-sem41-pilot-e06-1-20261116-aa16ca/events.jsonl), [run 8f734c](../experiments/pilots/run-sem41-pilot-e06-2-20261116-8f734c/events.jsonl) | E06, §2.6, Chương 3 | Pilot INJECTED, APK chưa cấu hình Firebase | OBSERVED_PILOT |
 | R6 | Chưa có kết quả FCM E02 đầu cuối, E05 race trên thiết bị hoặc so sánh pin và latency giữa máy | [SUMMARY](../experiments/SUMMARY.md) §2, [CHECKS SEM-42](evidence/SEM-42/CHECKS.md), [CHECKS SEM-45](evidence/SEM-45/CHECKS.md) | E02/E05, §2.6, Chương 3 | Main/candidate và phép đo clock/năng lượng còn thiếu | NOT_RUN |
 | R7 | OPPO run-03 ghi năm lần `work_started` ở phút 15,500 / 31,346 / 46,717 / 63,875 / 78,877 theo Android elapsed. Chu kỳ đầu nhận HTTP 200 và apply v5. Bốn chu kỳ sau nhận HTTP 304 | [Manifest](../experiments/pilots/run-sem42-oppo-e01-03/manifest.json), [events](../experiments/pilots/run-sem42-oppo-e01-03/events.jsonl) | E01, §2.7.3, Hình timeline | Chỉ dùng attempt 0, từng request riêng trong cửa sổ; nối kết quả fetch/apply theo request ID và work ID | OBSERVED_PILOT |
+| V1 | Trên máy ảo API 37, lượt định kỳ lưu v5 và lượt kết hợp lưu v7 qua lịch định kỳ sau khi máy chủ bỏ gửi. PUSH chỉ kiểm cấu trúc tín hiệu | [Nhật ký](evidence/SEM-53/EMULATOR_2026-12-12.md), [ảnh](evidence/SEM-53/images/README.md), [manifest](../release/VIDEO_MANIFEST.json) | §2.9 | Bản quay 153 giây, APK 8E9EB840…, không có bằng chứng nhận FCM | RECORDED_PLAYBACK |
 
 ## 3. Cách tiếp nhận các luận điểm từ SEM-22
 
