@@ -1,40 +1,43 @@
 \hypersetup{pageanchor=false}
 \begin{titlepage}
+  \thispagestyle{empty}
+  \AddToHookNext{shipout/background}{%
+    \put(24,-821.05){\color[HTML]{215E99}\begingroup
+      \setlength{\fboxsep}{3pt}\setlength{\fboxrule}{.8pt}
+      \fbox{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{2pt}%
+        \fbox{\rule{0pt}{\dimexpr\paperheight-59.6pt}\rule{\dimexpr\paperwidth-59.6pt}{0pt}}}%
+    \endgroup}}
   \centering
   \setlength{\parskip}{0pt}
-  {\fontsize{15}{19}\selectfont\bfseries
-   TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN, ĐHQG-HCM\par}
-  \vspace{1.2cm}
-  \includegraphics[height=2.8cm]{assets/uit-logo.png}\par
-  \vspace{1.25cm}
-  {\fontsize{18}{22}\selectfont\bfseries BÁO CÁO SEMINAR\par}
-  \vspace{0.65cm}
-  {\fontsize{18}{23}\selectfont\bfseries XỬ LÝ VIỆC TÌM NẠP NỀN VÀ\par
-   THÔNG BÁO ĐẨY IM LẶNG TRÊN ANDROID\par}
-  \vspace{1.2cm}
-  \begin{minipage}{0.9\textwidth}
+  {\fontsize{13}{17}\selectfont\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN, ĐHQG-HCM\par}
+  \smallskip
+  {\fontsize{15}{19}\selectfont\bfseries KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN\par}
+  \vfill
+  \includegraphics[width=5.41cm,height=4.46cm]{assets/uit-logo.png}\par
+  \vfill
+  {\fontsize{18}{24}\selectfont\bfseries BÁO CÁO SEMINAR\par
+   \vspace{.8cm}
+   ĐỀ TÀI: XỬ LÝ VIỆC TÌM NẠP NỀN VÀ\par
+   THÔNG BÁO ĐẨY IM LẶNG\par}
+  \vfill
+  \begin{minipage}{\linewidth}
     \fontsize{13}{18}\selectfont
-    \begin{tabularx}{\linewidth}{@{}lX@{}}
-      \textbf{Môn học} & IE307.R11 — Công nghệ lập trình đa nền tảng cho ứng dụng di động \\
-      \textbf{Giảng viên} & ThS. Phạm Nhật Duy \\
-      \textbf{Nhóm} & \rule{2cm}{0.3pt} \\
-    \end{tabularx}
-    \par\medskip
-    \begin{tabularx}{\linewidth}{@{}X p{3cm} l@{}}
-      \toprule
+    \textbf{Môn học:} IE307 -- Công nghệ lập trình đa nền tảng cho ứng dụng di động\par\medskip
+    \textbf{Giảng viên hướng dẫn:} ThS. Phạm Nhật Duy\par\medskip
+    \textbf{Thực hiện bởi nhóm 4, bao gồm:}\par\medskip
+    \begin{tabularx}{\linewidth}{@{\hspace{.6cm}}X p{3.6cm}p{3.5cm}@{}}
       \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Vai trò} \\
-      \midrule
-      Trí   & & Trưởng nhóm \\
-      Trang & & Thành viên \\
-      Vinh  & & Thành viên \\
-      Trung & & Thành viên \\
-      Tâm   & & Thành viên \\
-      Tuấn  & & Thành viên \\
-      \bottomrule
+      Lê Thị Thùy Trang & 23521627 & Thành viên \\
+      Nguyễn Thanh Trí & 23521645 & Trưởng nhóm \\
+      Trần Minh Hoài Tâm & 23521394 & Thành viên \\
+      Nguyễn Quốc Trung & 23521680 & Thành viên \\
+      Phạm Hoàng Vinh & 23521793 & Thành viên \\
+      Nguyễn Minh Tuấn & 23521720 & Thành viên
     \end{tabularx}
+    \par\bigskip
+    \textbf{Thời gian thực hiện:} Tháng 10 -- tháng 12 năm 2026
   \end{minipage}
   \vfill
-  {Thành phố Hồ Chí Minh, tháng 11 năm 2026\par}
 \end{titlepage}
 \cleardoublepage
 \pagenumbering{roman}
@@ -46,22 +49,23 @@
 \tableofcontents
 \endgroup
 \clearpage
-\phantomsection
-\addcontentsline{toc}{chapter}{\listfigurename}
-\listoffigures
-\clearpage
-\phantomsection
-\addcontentsline{toc}{chapter}{\listtablename}
-\listoftables
+\chapter*{DANH SÁCH HÌNH, BẢNG}
+\addcontentsline{toc}{chapter}{DANH SÁCH HÌNH, BẢNG}
+\makeatletter
+\section*{Danh sách hình}
+\@starttoc{lof}
+\section*{Danh sách bảng}
+\@starttoc{lot}
+\makeatother
 \clearpage
 \chapter*{TÓM TẮT}
 \addcontentsline{toc}{chapter}{TÓM TẮT}
 \fontsize{13}{17}\selectfont
-Báo cáo trình bày ứng dụng bảng tin Android lưu snapshot có phiên bản trong Room và nhận dữ liệu mới khi ở nền. Hệ thống triển khai ba chế độ đồng bộ. PERIODIC dùng WorkManager, PUSH dùng thông báo data-only của Firebase Cloud Messaging và HYBRID kết hợp hai trigger. Cả ba chế độ dùng chung worker lấy snapshot và khâu kiểm phiên bản trước khi ghi cache.
+Khi người dùng rời ứng dụng bảng tin, máy chủ vẫn có thể đăng thông báo mới. Nhóm xây dựng ứng dụng Android để kiểm tra khi nào bản tin trên máy được cập nhật và cách ứng dụng xử lý một lần gửi thông báo bị bỏ qua. Ứng dụng đọc dữ liệu từ Room. Công việc định kỳ do WorkManager quản lý và tín hiệu đẩy im lặng qua Firebase Cloud Messaging (FCM) cùng dẫn đến một quy trình lấy dữ liệu và kiểm tra phiên bản.
 
-Nhóm đối chiếu kết quả với manifest và log theo từng lượt. Bộ dữ liệu có 23 lượt pilot, gồm 10 lượt hoàn tất hợp lệ theo manifest. OPPO Find X9 ghi nhận năm chu kỳ periodic tự nhiên trong 90 phút và áp dụng snapshot v5. Hai pilot HYBRID ghi nhận ứng dụng lấy được snapshot qua periodic sau khi máy chủ chủ động bỏ gửi push. Các quan sát này mô tả cấu hình pilot đã chạy. Tập chính chưa có lượt đủ điều kiện để so sánh tỷ lệ hoàn thành hoặc độ trễ giữa các cơ chế.
+Trong 23 lượt thử sơ bộ, 10 lượt hoàn tất hợp lệ. Trên OPPO Find X9, ứng dụng thực hiện năm chu kỳ trong 90 phút. Chu kỳ đầu lưu phiên bản 5, bốn chu kỳ sau giữ nguyên dữ liệu. Ở hai lượt thử chế độ kết hợp, ứng dụng lấy được bản mới qua lịch định kỳ dù máy chủ chủ động bỏ gửi tín hiệu.
 
-Môi trường thử nghiệm chưa có cấu hình Firebase. Nhóm chưa đo push đầu cuối (E02 ở trạng thái \texttt{NOT\_RUN}).
+Môi trường thử nghiệm chưa cấu hình Firebase nên nhóm chưa đo được đường truyền từ máy chủ đến ứng dụng qua FCM (E02, \texttt{NOT\_RUN}). Tập đo chính chưa có lượt hợp lệ để so sánh độ trễ hoặc tỷ lệ hoàn thành giữa các chế độ.
 
 \textbf{Từ khóa.} Android, tải dữ liệu nền, thông báo đẩy im lặng, WorkManager, FCM, Room.
 \clearpage

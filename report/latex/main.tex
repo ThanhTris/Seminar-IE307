@@ -6,7 +6,7 @@
 \usepackage[font={small,it},labelsep=period]{caption}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Tìm nạp nền và thông báo đẩy im lặng trên Android}}
+\hypersetup{pdftitle={Xử lý việc tìm nạp nền và thông báo đẩy im lặng}}
 \urlstyle{same}
 \setlength{\parindent}{1cm}
 \setlength{\parskip}{6pt}
@@ -31,9 +31,17 @@
 \titlespacing{\section}{0pt}{8pt plus 2pt minus 1pt}{4pt}
 \titlespacing{\subsection}{0pt}{8pt plus 2pt minus 1pt}{4pt}
 \setcounter{tocdepth}{2}
-\newcommand{\repo}{https://github.com/ThanhTris/Seminar-IE307/blob/3a1cce4}
+\newcommand{\repo}{https://github.com/ThanhTris/Seminar-IE307/blob/0e30546}
 \newcommand{\source}[2]{\href{\repo/#1}{#2}}
 
+\makeatletter
+\def\ps@seminar{%
+  \def\@oddhead{\small\itshape Báo cáo seminar IE307\hfil Nhóm 4}%
+  \def\@oddfoot{\hfil\thepage\hfil}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\let\ps@plain\ps@seminar
+\makeatother
+\pagestyle{seminar}
 \begin{document}
 \input{front-matter.tex}
 \pagenumbering{arabic}
