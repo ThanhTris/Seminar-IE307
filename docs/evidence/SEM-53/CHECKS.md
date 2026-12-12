@@ -1,5 +1,25 @@
 # SEM-53 — Kiểm tra chuẩn bị tái lập và quay demo
 
+## Lượt quay demo ngày 12/12/2026
+
+APK demo source `f06d75c` trên emulator API 37. [Timeline và sai lệch runbook](EMULATOR_2026-12-12.md). [Ảnh minh chứng và chú thích cho báo cáo](images/README.md).
+
+| Kiểm tra | Expected | Actual | Kết quả |
+| --- | --- | --- | --- |
+| Tái lập đúng build | APK cài trên emulator trùng hash bàn giao | `8E9EB840…` trùng `demo_artifacts` trong BUILD_MANIFEST. | Pass |
+| PUSH live | FCM thật, có callback và applied | Chưa cấu hình Firebase. Chỉ `--validate-only` trả `validated_locally`, hiển thị với nhãn CONTRACT. | Not run |
+| PERIODIC playback | Có clip từ cycle tự nhiên | `sem53-periodic-r1`: cache 4 → 5 khi app ở nền, source PERIODIC, một chu kỳ. | Pass |
+| HYBRID playback | Có `push_send_skipped` và applied từ PERIODIC | `sem53-hybrid-r1`: server bỏ gửi ở version 7, PERIODIC applied 7 sau đó khoảng 15 phút. | Pass |
+| Video | Clip thật ≤4 phút, có hash | 153 giây, 1920×1080, SHA-256 `41BE57B0…688F`. Lưu ngoài Git trên máy người quay. | Pass |
+| Drive | Upload, chia sẻ, kiểm bằng tài khoản được chia sẻ | Chưa upload. | Not run |
+| Playback offline và đổi sang clip sau 30 giây | Người trình bày diễn tập | Mới kiểm khung hình bằng ffmpeg, chưa diễn tập. | Not run |
+
+- App commit `f06d75ca58ac0dadcdb721624573fd5d7e5b3bf7`, server commit `82cc4095e3b902b8b342fd801ffebf81fe68b057`, build debug, emulator gọi `http://10.0.2.2:3000`.
+- Blocker: `FIREBASE_NOT_CONFIGURED`, `DRIVE_UPLOAD_PENDING`. Mục `demo_artifacts` chỉ có trong BUILD_MANIFEST trên `main`; nhánh này cần gộp `main` thì tham chiếu mới khớp.
+- Đầu ra bàn giao: video `.local/sem53-demo/sem53-demo.mp4` trên máy người quay (SHA-256 `41BE57B08107E895A31705B3681C549AB303062F5731BBA3024CEC699C07688F`, H.264), [VIDEO_MANIFEST](../../../release/VIDEO_MANIFEST.json), timeline ở trên.
+
+SEM-53 chưa Done: còn PUSH live và Drive.
+
 ## Kết quả runtime ngày 20/11/2026
 
 Dùng cặp APK debug đã xác minh từ commit app/server `76fece00110e0dba83c59b3e56bdabd2b4b7934e`. E01 được ghi ở pha `pilot`. [Hash hai APK và các bộ dữ liệu](https://github.com/ThanhTris/Seminar-IE307/blob/a7f7d2b4148d97280affd468fbcabdc288868173/docs/evidence/SEM-42/CHECKS.md)

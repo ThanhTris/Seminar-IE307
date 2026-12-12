@@ -1,6 +1,17 @@
 # SEM-53 — Quy trình tái lập demo
 
-**Tình trạng:** APK debug đã bàn giao ở `release/` (PR #36); còn chờ cấu hình Firebase cho đoạn PUSH và bản quay video. Quy trình dưới đây chuẩn bị cho lần chạy thật trên emulator. Kết quả từng bước ghi tại [CHECKS](CHECKS.md).
+**Tình trạng:** Ngày 12/12/2026 đã quay PERIODIC và HYBRID playback trên APK demo; PUSH chỉ có đoạn kiểm hợp đồng vì chưa cấu hình Firebase; chưa upload Drive. Kết quả từng bước ghi tại [CHECKS](CHECKS.md).
+
+## Các bước đã chạy ngày 12/12/2026
+
+1. Khởi động `Medium_Phone_API_37.0` với `-gpu host`, đối chiếu SHA-256 của APK đang cài với `demo_artifacts`.
+2. Trong `server/`: đặt `STORE_DIR` tới thư mục demo riêng, `npm test`, rồi `npm start`. Trên emulator, app gọi thẳng `http://10.0.2.2:3000` nên không cần `adb reverse` (thiết bị thật thì cần, xem [runbook](../../DEMO_RUNBOOK.md)).
+3. PERIODIC: trong app bấm Thiết lập, nhập Run ID và device alias `emulator-main`, chọn **Chỉ định kỳ**. Đợi chu kỳ setup áp dụng baseline. `npm run update` với `--mode PERIODIC`, đưa app về nền, đợi worker tự chạy (khoảng 15 phút).
+4. HYBRID: đổi Run ID, chọn **Kết hợp** (chế độ đang chọn bị khóa, muốn đăng ký lại cùng chế độ thì chuyển qua chế độ khác trước). Sau chu kỳ setup, `npm run update` với `--mode HYBRID --skip-push`, đưa app về nền và đợi.
+5. PUSH (CONTRACT): `npm run send-push -- --validate-only` với version đã publish.
+6. Quay bằng `adb emu screenrecord start --time-limit <giây> --fps 10 <file.webm>`; dựng bằng ffmpeg, cắt thời gian chờ và gắn nhãn CONTRACT/PLAYBACK.
+
+Quy trình chuẩn bị ban đầu giữ ở dưới để dùng khi có Firebase.
 
 ## Cài và kiểm tra đầu vào
 

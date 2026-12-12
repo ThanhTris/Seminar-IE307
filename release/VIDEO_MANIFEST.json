@@ -1,13 +1,13 @@
 {
   "manifest_version": "1.0.0",
-  "status": "NOT_RUN",
+  "status": "PARTIAL",
   "build_manifest": "BUILD_MANIFEST.json",
-  "app_commit": null,
-  "server_commit": null,
-  "apk_sha256": null,
-  "video_sha256": null,
-  "duration_seconds": null,
-  "recorded_at_utc": null,
+  "app_commit": "f06d75ca58ac0dadcdb721624573fd5d7e5b3bf7",
+  "server_commit": "82cc4095e3b902b8b342fd801ffebf81fe68b057",
+  "apk_sha256": "8E9EB8406DF59BA06A0ADB3F3DE9D72A864C6E3BF08F4ACD6FAF5281E04E4EA1",
+  "video_sha256": "41BE57B08107E895A31705B3681C549AB303062F5731BBA3024CEC699C07688F",
+  "duration_seconds": 153,
+  "recorded_at_utc": "2026-12-12T13:07:57Z",
   "drive_url": null,
   "drive_access_verified": false,
   "offline_playback_verified": false,
@@ -15,24 +15,25 @@
     {
       "mode": "PUSH",
       "status": "NOT_RUN",
-      "run_id": null,
-      "evidence": null
+      "run_id": "sem53-push-contract",
+      "evidence": "docs/evidence/SEM-53/EMULATOR_2026-12-12.md",
+      "note": "CONTRACT only: fcm-sender --validate-only. No FCM message was sent or received."
     },
     {
       "mode": "PERIODIC",
-      "status": "NOT_RUN",
-      "run_id": null,
-      "evidence": null
+      "status": "RECORDED_PLAYBACK",
+      "run_id": "sem53-periodic-r1",
+      "evidence": "docs/evidence/SEM-53/EMULATOR_2026-12-12.md"
     },
     {
       "mode": "HYBRID",
-      "status": "NOT_RUN",
-      "run_id": null,
-      "evidence": null
+      "status": "RECORDED_PLAYBACK",
+      "run_id": "sem53-hybrid-r1",
+      "evidence": "docs/evidence/SEM-53/EMULATOR_2026-12-12.md"
     }
   ],
   "blockers": [
-    "VIDEO_NOT_RECORDED",
-    "FIREBASE_NOT_CONFIGURED"
+    "FIREBASE_NOT_CONFIGURED",
+    "DRIVE_UPLOAD_PENDING"
   ]
 }
