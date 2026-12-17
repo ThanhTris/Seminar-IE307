@@ -1,6 +1,6 @@
 # SEM-50 — Kiểm chứng và bàn giao báo cáo LaTeX
 
-Tuấn (`mtuan2491`), 17/12/2026. Bản cập nhật review dùng `main` tại `0e30546`. Nguồn biên dịch tại `34b407dd92adf913524495f1ae04f3f8d90e5edc`. Trạng thái bàn giao là bản review.
+Tuấn (`mtuan2491`), 17/12/2026. Bản cập nhật review dùng `main` tại `0e30546`. Nguồn biên dịch tại `cce396a77b989fee5d512e31cc345369d6396252`. Trạng thái bàn giao là bản review.
 
 [Yêu cầu SEM-50](../../../tasks/backlog/SEM-50.md) · [Yêu cầu giảng viên](../../SUBMISSION_REQUIREMENTS.md) · [Nguồn LaTeX và hướng dẫn build](../../../report/latex/README.md) · [PDF](../../../report/seminar-ie307.pdf) · [Bibliography](../../../research/references.bib) · [CLAIMS](../../CLAIMS.md)
 
@@ -8,10 +8,10 @@ Tuấn (`mtuan2491`), 17/12/2026. Bản cập nhật review dùng `main` tại `
 
 | Kiểm tra | Mong đợi | Thực tế | Kết quả |
 |---|---|---|---|
-| Bố cục và hiển thị | Bìa, mục lục, danh sách hình, danh sách bảng, tóm tắt, ba chương và phụ lục | PDF A4 28 trang. Đã render và xem đủ 28 trang. Chương Hiện thực có đủ chín mục. Kiểm tiếng Việt, danh sách tự sinh, số trang, 12 hình và bốn bảng nội dung. Bìa tính là trang 1 và ẩn số. Trang nhận xét là trang 2. Đã kiểm tra các số trang 2–28, viền bảng và nội dung chính Times New Roman 13 pt | Pass |
-| Phụ lục phân công | Đủ mã theo từng người | Đã đối chiếu 45/45 mã với [catalog](../../../tasks/catalog.json) và kiểm tra mỗi mã xuất hiện đúng một lần trong phụ lục PDF, nhóm theo 6 thành viên | Pass |
+| Bố cục và hiển thị | Bìa, mục lục, danh sách hình, danh sách bảng, tóm tắt, ba chương và phụ lục | PDF A4 29 trang. Đã render và xem đủ 29 trang. Chương Hiện thực có đủ chín mục. Kiểm tiếng Việt, danh sách tự sinh, số trang, 12 hình và bốn bảng nội dung. Bìa tính là trang 1 và ẩn số. Trang nhận xét là trang 2. Đã kiểm tra các số trang 2–29, viền bảng và nội dung chính Times New Roman 13 pt | Pass |
+| Phụ lục phân công | Hai cột, đủ sáu thành viên | Đã kiểm tra 6 MSSV, giữ mô tả nhiệm vụ theo thành viên, bỏ mã công việc và vai trò trong bảng | Pass |
 | Trích dẫn và truy vết | Hai paper có DOI, nội dung nằm trong phạm vi nguồn. Citation và link evidence dùng được | Hai DOI có trong bibliography và là link trong PDF. Các đích mã nguồn và bằng chứng ghim theo 0e30546 và 78539fa (OPPO). CLAIMS ghi case, vị trí, evidence và trạng thái | Pass |
-| Biên dịch lại | Nguồn đã commit tạo PDF với mục lục và citation đầy đủ | Tectonic `0.17.0+20260731`, Windows, Times New Roman, BibTeX và `SOURCE_DATE_EPOCH=1795651200`. Hai lượt build ra thư mục riêng cho PDF khớp từng byte. SHA-256 `0db3c31fbc3528deac5adec16f7447c11135d4e57671db31619c4b3747b9ca5d` | Pass |
+| Biên dịch lại | Nguồn đã commit tạo PDF với mục lục và citation đầy đủ | Tectonic `0.17.0+20260731`, Windows, Times New Roman, Consolas, BibTeX và `SOURCE_DATE_EPOCH=1795651200`. Hai lượt build ra thư mục riêng cho PDF khớp từng byte. SHA-256 `f76b3b31d2e0692ec26d66cc292eff8c7d8c793c6a51a66fdd04752a5af49a88` | Pass |
 | Tái lập dữ liệu | CSV và summary khớp bộ đã merge | Analyzer v0.7.0 chạy `--dataset pilot --source-index docs/evidence/SEM-45/INPUTS.json` với output riêng. `results.csv` và `summary.json` khớp từng byte | Pass |
 | Phạm vi mẫu | Giữ riêng pilot, nhóm route/build và mẫu số main | 23 pilot, 10 nhóm, 10 VALID/COMPLETED, 13 INVALID; outcome nguồn 15 SUCCESS / 5 TIMEOUT / 2 FAILURE / 1 UNKNOWN. Tất cả `eligible=false`. Kế hoạch main có 33 slot, số lượt main hợp lệ bằng 0, latency main N/A | Pass |
 | E01 ngày 20/11 | Số chu kỳ theo elapsed, target và route khớp với log/manifest | OPPO run-03 có 5 request PERIODIC riêng, attempt 0, trong cửa sổ. Apply v5 tại 930021 ms tính từ đầu cửa sổ, với bốn HTTP 304 tiếp theo trong cửa sổ. Run-02 ABORTED/INVALID, thiếu mốc mở, count null. Emulator gateway có 2 chu kỳ và thuộc nhóm khác host HTTP. Cả ba dùng APK `814347F…` | Pass |
@@ -23,7 +23,7 @@ Tuấn (`mtuan2491`), 17/12/2026. Bản cập nhật review dùng `main` tại `
 | Quyền Drive | Giảng viên truy cập được thư mục | Tuấn xác nhận quyền truy cập. Chưa kiểm tra độc lập tệp video mới | Theo xác nhận của nhóm |
 | Candidate/main | Có dữ liệu main và clock kiểm soát cho kết luận về latency; có evidence E02 FCM đầu cuối và E05 race | Bản review dùng evidence đã bàn giao, gồm pilot và kiểm logic đã có. Chưa chạy bổ sung trên thiết bị trong SEM-50. [CHECKS SEM-45](../SEM-45/CHECKS.md) | Not run |
 
-Tectonic báo một dòng giãn chữ (underfull), cảnh báo đường dẫn font Windows và thay thế cỡ font LaTeX tối đa 1 pt. Build hoàn tất, log không báo thiếu glyph, citation chưa giải quyết hoặc hộp tràn lề. Tái lập từng byte được kiểm trên cùng phiên bản công cụ và font.
+Tectonic báo hai dòng giãn chữ (underfull), cảnh báo đường dẫn font Windows và thay thế cỡ font LaTeX tối đa 1 pt. Build hoàn tất, log không báo thiếu glyph, citation chưa giải quyết hoặc hộp tràn lề. Tái lập từng byte được kiểm trên cùng phiên bản công cụ và font.
 
 ## Đã hoàn thành
 
