@@ -53,10 +53,14 @@ Status nguồn được đối chiếu Project lúc **2026-12-08 03:40:17 UTC**;
 
 ## Tiêu chí hoàn thành
 
-- [ ] Bố cục đúng 3 chương và phụ lục Bảng phân công theo yêu cầu giảng viên; chương Hiện thực đủ 9 mục con.
-- [ ] PDF biên dịch được từ mã LaTeX trong repo; hai nghiên cứu có vai trò trong lập luận, DOI/metadata khớp và citations truy được.
-- [ ] Số liệu/giới hạn khớp logs/CSV/SUMMARY; phần chưa chạy nêu rõ.
-- [ ] Đầu ra và CHECKS có thật, link đọc được; chưa chạy phải ghi Not run, không tự chuyển Done từ kế hoạch.
+Bản review ngày 08/12/2026 đã cập nhật [nguồn LaTeX](../../report/latex/main.tex) và [PDF](../../report/seminar-ie307.pdf) theo giao diện mới. Báo cáo có ảnh lượt Bấm tay trên emulator và ghi rõ E02 chưa đo đầu cuối, video demo chưa có. Tuấn tự điền số nhóm, họ tên và MSSV. Ảnh Database Inspector và video của SEM-53 còn chờ bàn giao. Kết quả tập chính vẫn `NOT_RUN`. Đối chiếu nguồn, bản build và bàn giao trong [CHECKS](../../docs/evidence/SEM-50/CHECKS.md).
+
+- [x] Bố cục bản review đủ 3 chương, phụ lục Bảng phân công và 9 mục trong chương Hiện thực.
+- [x] PDF biên dịch được từ mã LaTeX trong repo, hai nghiên cứu có vai trò trong lập luận và DOI/citation truy được.
+- [x] Số liệu và giới hạn khớp log, CSV và phạm vi snapshot SUMMARY. Phần chưa chạy ghi rõ trong CHECKS.
+- [x] Chuyển mẫu Word sang LaTeX và đưa sơ đồ, lược đồ Room, timeline dựng từ log vào nội dung.
+- [x] Bổ sung ảnh giao diện app cho lượt Bấm tay và ghi rõ phạm vi minh họa.
+- [ ] Tuấn điền thông tin bìa, bổ sung ảnh Database Inspector và cập nhật PDF cuối sau khi SEM-55 chèn link video.
 
 ## Task được mở khóa
 
