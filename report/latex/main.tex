@@ -167,8 +167,15 @@ npm run send-push -- --validate-only --run run-e02-01 `
 \endgroup
 Kết quả \texttt{validated\_locally} cho biết dữ liệu đầu vào hợp lệ. Để xác nhận điện thoại đã nhận tín hiệu, cần tìm sự kiện \texttt{push\_received} có cùng mã tín hiệu trong nhật ký ứng dụng.
 
+\subsection{Cách đọc kết quả của một lần chạy}
+Sau khi tạo bản tin, người thực hiện ghi lại phiên bản đích và kiểm tra phiên bản trên điện thoại. Nếu cả hai đã giống nhau từ lúc bắt đầu, lần kiểm tra tiếp theo có thể nhận HTTP 304. Khi đó, ứng dụng đã có nội dung mới nhất nhưng chưa có bằng chứng rằng chính lần chạy đang xét đã làm thay đổi bảng tin.
+
+Với thông báo đẩy, cần giữ lại cả mã tín hiệu và mã yêu cầu tải. Mã tín hiệu trả lời câu hỏi điện thoại đã nhận đúng thông điệp nào. Mã yêu cầu cho biết tác vụ nào đã tải và lưu dữ liệu. Trong chế độ kết hợp, một tác vụ định kỳ có thể chạy ngay sau khi thiết bị nhận tín hiệu. Nếu chỉ dựa vào hai thời điểm gần nhau, người quan sát có thể gán nhầm kết quả của tác vụ định kỳ cho thông báo đẩy.
+
+\clearpage
 \subsection{Thiết kế các ca thử}
-\begin{table}[htbp]
+Hai ca đầu khảo sát riêng từng cách kích hoạt. Các ca tiếp theo thay đổi trạng thái thiết bị, kết nối hoặc thứ tự tín hiệu để kiểm tra cách hệ thống phản ứng. Bảng~\ref{tab:protocol} mô tả điều kiện đặt ra trước khi chạy. Kết quả thực tế được trình bày ở mục 2.6.
+\begin{table}[!ht]
 \centering
 \normalsize
 \caption{Điều kiện và tiêu chí quan sát của các ca E01–E06}
@@ -189,6 +196,9 @@ E06 & HYBRID, 45 phút từ khi lưu bản mới & Server chủ động bỏ g�
 
 Chuỗi log dùng \texttt{run\_id}, \texttt{device\_alias} và \texttt{signal\_id} để đối chiếu lần gửi và callback. Mã yêu cầu nối các sự kiện của một lần đồng bộ. Mã công việc có thể lặp qua nhiều chu kỳ. Để so sánh thời điểm trên hai máy, cần đo độ lệch đồng hồ và sai số. \source{experiments/PROTOCOL.md}{Protocol từng ca} · \source{experiments/ANALYSIS.md}{Tái lập phân tích}.
 
+\textbf{Khi nào một lượt hết hạn?} Với E02, nếu máy chủ lưu bản mới lúc 10:00:00 theo đồng hồ đã quy đổi, cửa sổ quan sát kết thúc lúc 10:02:00. Giả sử điện thoại lưu bản mới lúc 10:01:10, thời gian đã qua là 70 giây. Nếu người đo mở cửa sổ sớm một phút, cùng sự kiện đó sẽ bị ghi nhầm là đến muộn. Nhóm giữ lại nhật ký gốc và loại lượt sai mốc khỏi thống kê thay vì dịch thời điểm kết thúc sau khi xem kết quả. Đây là ví dụ minh họa quy tắc phân loại.
+
+\clearpage
 \section{Kết quả đầu ra}
 \label{sec:results}
 \subsection{Tổng hợp dữ liệu và phạm vi phép đo}
@@ -196,12 +206,12 @@ Nhóm tổng hợp 20 lượt trên máy ảo và ba lượt E01 bổ sung ngày
 
 Kế hoạch đo chính gồm 27 lượt trên máy ảo và 6 lượt trên OPPO. Chưa có lượt hợp lệ trong tập này. Nhóm tách kết quả theo bản cài, thiết bị và tuyến kết nối, chỉ mô tả hành vi quan sát được trong từng cấu hình. \source{experiments/SUMMARY.md}{Tổng hợp thử nghiệm} · \source{experiments/results.csv}{Dữ liệu từng lượt} · \source{docs/evidence/SEM-45/CHECKS.md}{Kiểm chứng phân tích}.
 
-Theo kết quả ngày 22/11/2026, 52/52 kiểm thử đơn vị Android, 7/7 kiểm thử giao diện Compose trên emulator API 37 và 22/22 kiểm thử server Node đạt. Các lượt này kiểm tra logic, giao diện và hành vi server trong bộ kiểm thử. Phép đo push đầu cuối được theo dõi riêng ở E02. \source{docs/TEST_GUIDE.md}{Hướng dẫn và kết quả kiểm thử}.
+Theo kết quả ngày 22/11/2026, 52/52 kiểm thử đơn vị Android, 7/7 kiểm thử giao diện Compose trên emulator API 37 và 22/22 kiểm thử server Node đạt. Các lượt này kiểm tra logic, giao diện và hành vi server trong bộ kiểm thử. Phép đo thông báo đẩy đầu cuối được theo dõi riêng ở E02. \source{docs/TEST_GUIDE.md}{Hướng dẫn và kết quả kiểm thử}.
 
 \subsection{Đồng bộ định kỳ trên OPPO và máy ảo}
 Bảng~\ref{tab:e01} trình bày ba lượt E01 ngày 20/11. Mục tiêu quan sát của E01 là ít nhất ba chu kỳ tự nhiên trong 90 phút. Điều kiện nguồn điện, tuyến mạng và bản build được giữ cùng từng kết quả.
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering
 \normalsize
 \caption{Ba pilot E01 ngày 20/11 theo manifest và Android elapsed}
@@ -333,6 +343,28 @@ Hình~\ref{fig:oppo-timeline} đặt năm mốc bắt đầu worker của OPPO r
   \item \textbf{Thiết bị, nguồn điện và đồng hồ.} OPPO run-02 bị gián đoạn khi app lên tiền cảnh; run-03 hoàn tất với USB. Các cấu hình khác nhau được giữ riêng. Khi thiếu thông tin về đồng hồ hoặc phiên khởi động, nhóm chỉ ghi số lần quan sát được và để trống thời lượng chưa xác minh.
 \end{itemize}
 \source{docs/evidence/SEM-41/SCHEDULER_OBSERVER_AUDIT.json}{Audit collector} · \source{docs/evidence/SEM-39/CORE_CASES.md}{Kiểm version guard} · \source{docs/evidence/SEM-42/CHECKS.md}{Evidence thiết bị}.
+
+\clearpage
+\subsection{Phân tích một lần đồng bộ thất bại}
+Sau buổi minh họa trên OPPO, người dùng bấm đồng bộ khi máy chủ đã tắt. Ứng dụng vẫn lưu bản 4 trên máy. Trong khoảng 15:14–15:18, nhật ký ghi nhiều lần xử lý bắt nguồn từ cùng một thao tác. Trường hợp này cho thấy vì sao cần đối chiếu số lần người dùng yêu cầu đồng bộ với số lần Android chạy tác vụ.
+
+\begin{table}[!ht]
+\centering
+\caption{Cách xác định bước gặp sự cố khi bảng tin chưa thay đổi}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Dấu hiệu} & \textbf{Điều có thể xác nhận} & \textbf{Bước kiểm tra tiếp theo} \\ \hline
+Máy chủ ghi nhận FCM chấp nhận gửi & Phía gửi đã chuyển thông điệp tới FCM. & Tìm mã thông điệp tương ứng ở thiết bị và kiểm tra mã lượt. \\ \hline
+Thiết bị nhận tín hiệu nhưng bảng tin chưa đổi & Ứng dụng đã tiếp nhận thông điệp. & Kiểm tra lựa chọn chế độ, trạng thái hàng đợi và điều kiện mạng. \\ \hline
+Tác vụ đã chạy, yêu cầu HTTP thất bại & Android đã cấp thời gian chạy cho tác vụ. & Kiểm tra máy chủ, tuyến kết nối và số lần thử lại. \\ \hline
+Máy chủ trả HTTP 304 & Phiên bản trên máy còn phù hợp với mã ETag gửi đi. & Đối chiếu phiên bản đích với nội dung đã lưu trước lần gọi. \\ \hline
+Máy chủ trả HTTP 200 & Ứng dụng nhận được nội dung phản hồi. & Kiểm tra phiên bản và sự kiện ghi dữ liệu trong Room. \\ \hline
+\end{tabularx}
+\end{table}
+
+Trong mã nguồn, \texttt{SyncWorker} chuyển yêu cầu thử lại cho WorkManager và giới hạn số lần thử lại ở ba. Đối với công việc định kỳ, khi tác vụ được thử lại, ứng dụng đọc mã yêu cầu đã lưu để liên kết các lần xử lý. Khi tác vụ kết thúc, ứng dụng giải phóng mã này để chu kỳ sau có thể dùng mã mới. \source{android/app/src/main/java/com/thanhtris/seminarie307/sync/SyncWorker.kt}{Mã nguồn SyncWorker}.
+
+Trong tình huống trên, sự kiện cuối ghi nhận đã hết số lần thử lại. Khi tra cứu, cần kiểm tra nguồn MANUAL và thời điểm của thao tác. Nếu chỉ đọc trạng thái cuối theo mã lượt, người xem có thể bỏ qua việc ứng dụng đã lưu thành công bản 4 từ trước bằng lịch định kỳ.
 
 \clearpage
 \section{Đồng bộ bảng tin trên OPPO Find X9}
