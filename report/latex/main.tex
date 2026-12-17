@@ -42,7 +42,8 @@
 \let\ps@plain\ps@seminar
 \makeatother
 \pagestyle{seminar}
-\newcommand{\demoimage}[1]{\includegraphics[height=.28\textheight]{../../docs/evidence/SEM-53/images/#1.png}}
+\newcommand{\opposource}[2]{\href{https://github.com/ThanhTris/Seminar-IE307/blob/78539fa73d4a72e18eee04ae3f2f3ef681408ae0/#1}{#2}}
+\newcommand{\oppoimage}[2]{\includegraphics[width=#1\linewidth]{../../docs/evidence/SEM-53/images/#2.png}}
 \begin{document}
 \input{front-matter.tex}
 \pagenumbering{arabic}
@@ -105,7 +106,7 @@ Node.js và TypeScript cung cấp CLI cập nhật, API đọc snapshot và nh�
 \end{figure}
 
 \subsection{Luồng xử lý snapshot}
-Máy chủ ghi bản tin mới và sự kiện \texttt{server\_updated} trong cùng một lần cập nhật. Khi chạy, worker gọi \texttt{GET /api/bulletin}. Nếu đã có dữ liệu trên máy, ứng dụng gửi kèm mã nhận dạng nội dung (ETag) để máy chủ kiểm tra xem dữ liệu có thay đổi hay không.
+Máy chủ ghi bản tin mới và sự kiện \texttt{server\_updated} trong cùng một lần cập nhật. Khi chạy, worker gọi \texttt{GET /api/bulletin}. Nếu đã có dữ liệu trên máy, ứng dụng gửi kèm mã nhận dạng nội dung (ETag) để kiểm tra thay đổi.
 
 Với phản hồi HTTP 304 hợp lệ, ứng dụng giữ nguyên bảng tin. Với HTTP 200, ứng dụng kiểm tra cấu trúc dữ liệu và đọc lại phiên bản trong Room ngay trước khi ghi. Ví dụ, nếu yêu cầu tải bản 6 hoàn tất sau khi bản 7 đã được lưu, phản hồi chứa bản 6 bị bỏ qua. Nếu bản nhận được mới hơn, ứng dụng thay danh sách, cập nhật phiên bản và ghi sự kiện \texttt{snapshot\_applied} trong một giao dịch. Việc lưu phiên bản riêng giúp ứng dụng nhận biết cả một bảng tin mới có danh sách rỗng. \source{docs/API.md}{Đặc tả API}.
 
@@ -122,6 +123,17 @@ Với phản hồi HTTP 304 hợp lệ, ứng dụng giữ nguyên bảng tin. V
 Đặt \texttt{HOST=127.0.0.1}, \texttt{PORT=3000} và \texttt{STORE\_DIR} riêng qua biến môi trường của shell. File \texttt{.env.example} ghi các biến cấu hình. Emulator đi qua host gateway \texttt{10.0.2.2:3000}. Thiết bị USB dùng \texttt{127.0.0.1:3000} với \texttt{adb reverse tcp:3000 tcp:3000} trên host server. Kiểm GET từ app bằng đồng bộ thủ công. Đặt mã lượt, bí danh thiết bị và chế độ trong app rồi đợi công việc cũ kết thúc trước khi đo. \source{docs/setup/SERVER.md}{Biến môi trường server}.
 
 Để gửi tín hiệu thật, cần cấu hình Firebase đúng tên gói ứng dụng và cấp quyền gửi cho máy chủ. Tệp \texttt{google-services.json}, thông tin xác thực và mã đăng ký thiết bị được giữ riêng trên máy thử. Nhật ký chỉ lưu dấu vân tay của mã đăng ký. Gói tin chỉ chứa dữ liệu, có mức ưu tiên thường và thời hạn 24 giờ. Với chế độ định kỳ, Android chỉ cho phép tác vụ tải dữ liệu khi thỏa điều kiện kết nối \citep{AndroidDefineWork,FirebaseAndroidPriority}. \source{docs/PUSH.md}{Cấu hình push} · \source{experiments/PROTOCOL.md}{Protocol từng ca}.
+
+\subsection{Kết nối điện thoại với máy chủ và Firebase}
+Buổi minh họa trên OPPO sử dụng hai đường truyền. Máy chủ gửi tín hiệu qua FCM bằng kết nối Internet. Khi nhận tín hiệu, điện thoại tải dữ liệu qua cổng 3000 được chuyển tiếp bằng USB. Lệnh \texttt{adb reverse} phục vụ yêu cầu HTTP, còn việc nhận tín hiệu cần Google Play services và kết nối tới Firebase.
+
+\begin{enumerate}
+\item Đặt tệp cấu hình vào \texttt{android/app/google-services.json} trước khi biên dịch. Cài lại APK và kiểm tra trạng thái đăng ký FCM. Trạng thái \texttt{READY} cho biết ứng dụng đã có mã đăng ký để phía gửi xác định thiết bị đích.
+\item Khởi động máy chủ với thư mục dữ liệu riêng. Chạy \texttt{adb reverse tcp:3000 tcp:3000} rồi đồng bộ thủ công bản tin có phiên bản đã biết. Bước này kiểm tra đường HTTP và khả năng ghi Room trước khi thử tín hiệu đẩy.
+\item Chọn Chỉ push. Đối chiếu mã lượt và thiết bị giữa phía gửi và ứng dụng. Khi đổi bản cài hoặc khi mã đăng ký được làm mới, kiểm tra lại dấu vân tay của mã trước khi gửi.
+\end{enumerate}
+
+Nếu đồng bộ thủ công thành công nhưng thiết bị chưa nhận tín hiệu, cần kiểm tra cấu hình Firebase và mã đăng ký. Nếu đã thấy tín hiệu mà nội dung vẫn cũ, cần kiểm tra hàng đợi, kết nối tới máy chủ và phiên bản phản hồi.
 
 \section{Các bước triển khai và thực thi}
 \subsection{Chuẩn bị và chạy một lượt}
@@ -204,9 +216,14 @@ Emulator 8d5816 & COMPLETED / SUCCESS / VALID & 2 chu kỳ, dưới mục tiêu 
 Phép đếm dùng các lần worker định kỳ bắt đầu với mã yêu cầu riêng trong cửa sổ đã khai báo, chỉ đếm lần chạy đầu của mỗi yêu cầu. Sự kiện thiếu mã phiên khởi động nên cột xác minh theo phiên vẫn trống. Mốc 930\,021 ms tính từ đầu cửa sổ theo đồng hồ Android. Chưa kiểm soát chênh lệch đồng hồ giữa hai máy nên để trống độ trễ từ server đến Android. \source{experiments/pilots/run-sem42-oppo-e01-03/manifest.json}{Manifest OPPO run-03} · \source{docs/evidence/SEM-42/CHECKS.md}{CHECKS SEM-42}.
 
 \subsection{Quan sát theo điều kiện thực thi}
-Hai lượt E03 ghi nhận ứng dụng lưu bản mới sau khi thiết bị thoát chế độ nghỉ sâu. Ba lượt E04 ghi nhận ứng dụng lưu bản mới sau khi có mạng trở lại. Cả năm lượt đều dùng lịch định kỳ. Trong hai lượt E06, máy chủ chủ động bỏ gửi tín hiệu và tác vụ định kỳ vẫn tải được bản đích. Các bản cài này chưa cấu hình Firebase nên chưa thể so sánh với tình huống gửi thành công.
+Hai lượt E03 ghi nhận ứng dụng lưu bản mới sau khi thiết bị thoát chế độ nghỉ sâu. Ba lượt E04 ghi nhận ứng dụng lưu bản mới sau khi có mạng trở lại. Cả năm lượt đều dùng lịch định kỳ. Trong hai lượt E06, máy chủ chủ động bỏ gửi tín hiệu và tác vụ định kỳ vẫn tải được bản đích. Hai lượt E06 này chỉ kiểm tra đường dự phòng trên bản cài tháng 11. Buổi minh họa ngày 17/12 sử dụng bản cài khác có Firebase.
 
-Nhóm chưa chạy E02 và E05 trên thiết bị. Để kiểm tra E05-C, cần chứng minh tín hiệu mới đến trong lúc worker trước vẫn đang chạy, sau đó kiểm tra phiên bản cuối trong Room. Kiểm thử riêng quy tắc so sánh phiên bản chỉ xác nhận bước ghi dữ liệu. \source{experiments/SUMMARY.md}{Quan sát và giới hạn theo ca} · \source{docs/evidence/SEM-39/CORE_CASES.md}{Kiểm logic cache}.
+Trong bộ thí nghiệm, E02 và E05 trên thiết bị vẫn ở trạng thái \texttt{NOT\_RUN}. Để kiểm tra E05-C, cần chứng minh tín hiệu mới đến trong lúc worker trước vẫn đang chạy, sau đó kiểm tra phiên bản cuối trong Room. Kiểm thử riêng quy tắc so sánh phiên bản chỉ xác nhận bước ghi dữ liệu. \source{experiments/SUMMARY.md}{Quan sát và giới hạn theo ca} · \source{docs/evidence/SEM-39/CORE_CASES.md}{Kiểm logic cache}.
+
+\subsection{Phân biệt kết quả minh họa và số liệu thí nghiệm}
+Ngày 17/12, nhóm xác nhận tín hiệu FCM đến điện thoại. Mã thông điệp ở phía nhận khớp với phía gửi. Nhật ký trên điện thoại ghi nhận tác vụ có nguồn PUSH đã tải và lưu phiên bản 2.
+
+Để đưa một lượt vào thí nghiệm E02, nhóm cần mở cửa sổ quan sát 120 giây từ thời điểm máy chủ ghi bản đích, quy đổi thời điểm đó về đồng hồ thiết bị với sai số đã xác minh và theo dõi cả các lượt không thành công. Trong buổi ghi hình, đồng hồ máy tính và điện thoại chưa được kiểm soát cho mục đích đo. Nhóm giữ nguyên 23 lượt thử sơ bộ và không tính độ trễ từ lúc gửi đến lúc lưu dựa trên đoạn phim.
 
 \section{Minh họa chức năng và thành phần chính}
 \label{sec:architecture}
@@ -247,10 +264,11 @@ Dấu vết xử lý
 \label{fig:room-schema}
 \end{figure}
 
+\input{room-evidence.tex}
 \subsection{Đọc giao diện và chuỗi sự kiện}
 Ba ô \textbf{Bản tin trên máy}, \textbf{Cách nhận} và \textbf{Cập nhật lúc} tóm tắt trạng thái bảng tin. Thẻ \textbf{Lượt đồng bộ gần nhất} hiển thị bốn bước Có tín hiệu, Được chạy, Hỏi server và Lưu vào máy. Với định kỳ, ô Có tín hiệu để mờ vì công việc đến từ lịch. Phần Xem chi tiết giải thích trường hợp này. Tab \textbf{Nhật ký} hiển thị từng lượt và cho phép mở mã sự kiện gốc. Mã lượt, tên thiết bị và lựa chọn cách nhận nằm trong hộp \textbf{Thiết lập}. \source{slides/inputs/APP_GUIDE.md}{Hướng dẫn giao diện}.
 
-Hình~\ref{fig:manual-ui} minh họa lượt Bấm tay trên emulator Android 17 (API 37). Manifest ghi riêng bản giao diện demo \texttt{8E9EB84\ldots}, bản APK đo pilot \texttt{814347F\ldots} và bản debug bàn giao ban đầu \texttt{DBAAD\ldots}. Kết quả đo định kỳ được trình bày riêng theo log pilot. \source{release/BUILD_MANIFEST.json}{Manifest các bản build}.
+Hình~\ref{fig:manual-ui} minh họa lượt Bấm tay trên emulator Android 17 (API 37). Manifest ghi riêng bản giao diện máy ảo \texttt{8E9EB84\ldots}, bản APK đo pilot \texttt{814347F\ldots} và bản debug bàn giao ban đầu \texttt{DBAAD\ldots}. Kết quả đo định kỳ được trình bày riêng theo log pilot. \source{release/BUILD_MANIFEST.json}{Manifest các bản build}.
 
 \begin{figure}[!htbp]
 \centering
@@ -314,41 +332,27 @@ Hình~\ref{fig:oppo-timeline} đặt năm mốc bắt đầu worker của OPPO r
 
 \clearpage
 \section{Video demo}
-Ngày 12/12/2026, nhóm ghi hình trên máy ảo Android API 37 bằng bản cài \texttt{8E9EB840\ldots}. Video dài 2 phút 33 giây, ghép từ các đoạn ghi màn hình và kết quả lệnh. Phần PUSH chỉ kiểm tra cấu trúc tín hiệu phiên bản 6 trên máy chủ. Hai lượt dưới đây minh họa hoạt động của ứng dụng, được tách khỏi 23 lượt thử sơ bộ. \source{release/VIDEO_MANIFEST.json}{Thông tin bản quay} · \source{docs/evidence/SEM-53/EMULATOR_2026-12-12.md}{Nhật ký đối chiếu}.
-
-\textbf{Định kỳ.} Khi ứng dụng về nền, máy vẫn giữ bản 4. Lúc 20:22:33 theo giờ Việt Nam, tác vụ bắt đầu chạy. Một giây sau, ứng dụng đã nhận phản hồi HTTP 200 và lưu bản 5.
-\begin{figure}[!ht]
-\centering
-\demoimage{01-periodic-truoc-v4}\hspace{5mm}
-\demoimage{02-periodic-sau-v5}\hspace{5mm}
-\demoimage{03-periodic-nhat-ky}
-\caption{Lượt định kỳ trên máy ảo, từ trái sang phải là bản 4, bản 5 và nhật ký}
-\end{figure}
-
-\textbf{Kết hợp.} Lúc 20:32:46, máy chủ bỏ gửi tín hiệu cho bản 7 theo kịch bản thử. Máy vẫn giữ bản 6. Đến 20:47:30, ứng dụng lưu bản 7 nhờ lịch định kỳ. Nhật ký không ghi nhận tín hiệu FCM đến thiết bị.
-\begin{figure}[!ht]
-\centering
-\demoimage{05-hybrid-truoc-v6}\hspace{5mm}
-\demoimage{07-hybrid-sau-v7}\hspace{5mm}
-\demoimage{08-hybrid-nhat-ky}
-\caption{Lượt kết hợp trên máy ảo, từ trái sang phải là bản 6, bản 7 và nhật ký}
-\end{figure}
+\input{oppo-demo.tex}
 
 \chapter{Kết luận và khuyến nghị}
 \section{Kết luận}
 Nhóm đã xây dựng máy chủ quản lý phiên bản và ứng dụng Android có thể đọc bảng tin từ Room khi mở lại. Qua nhật ký, nhóm phân biệt được ba kết quả thường dễ nhầm lẫn khi quan sát giao diện. Một tác vụ có thể đã đăng ký nhưng chưa chạy. Một lần tải có thể hoàn tất mà dữ liệu vẫn giữ nguyên. Chỉ khi phiên bản mới được ghi vào Room thì bảng tin trên máy mới thay đổi.
 
-Lượt thử trên OPPO cho thấy sự khác biệt này qua năm chu kỳ với một lần lưu bản mới và bốn phản hồi HTTP 304. Hai lượt thử kết hợp trên máy ảo cho thấy lịch định kỳ có thể bù cho lần chủ động bỏ gửi tín hiệu. Nhóm chưa cấu hình Firebase và chưa đo thông báo đẩy đầu cuối (E02, \texttt{NOT\_RUN}). Các kết quả hiện có chưa cho phép xếp hạng ba chế độ theo tốc độ, độ tin cậy hoặc mức tiêu thụ năng lượng.
+Trong lượt thử sơ bộ trên OPPO, năm chu kỳ chỉ tạo ra một lần lưu bản mới. Bốn phản hồi HTTP 304 sau đó cho thấy tác vụ vẫn chạy và kiểm tra máy chủ trong khi nội dung trên máy đã cập nhật.
+
+Ở buổi minh họa ngày 17/12, nhóm đã triển khai được thông báo đẩy im lặng qua Firebase trên OPPO Find X9. Tín hiệu đến khi ứng dụng ở nền và tác vụ PUSH lưu bản 2. Cũng trên điện thoại này, lịch định kỳ lưu bản 3 và tải bản 4 khi máy chủ chủ động bỏ gửi tín hiệu ở chế độ kết hợp. Nhật ký trong Room cho phép xác định nguồn của từng lần cập nhật ngay cả khi người dùng đã đổi chế độ sau đó.
+
+Thí nghiệm E02 vẫn ở trạng thái \texttt{NOT\_RUN}. Các kết quả hiện có chưa cho phép xếp hạng ba chế độ theo tốc độ, độ tin cậy hoặc mức tiêu thụ năng lượng.
 
 \section{Khuyến nghị}
 Với bảng tin có thể chấp nhận cập nhật muộn, nhóm đề xuất dùng lịch định kỳ và lưu bản gần nhất trên máy. Khi nội dung thay đổi bất thường, có thể bổ sung tín hiệu đẩy để yêu cầu kiểm tra sớm hơn. Với thông tin cần đến đúng giờ, chẳng hạn thay đổi phòng học sát giờ vào lớp, cần tính đến khả năng Android trì hoãn cả công việc nền lẫn tín hiệu ưu tiên thường.
 
-Bước kiểm chứng tiếp theo là cấu hình Firebase trên bản cài dùng cho tập đo chính. Trước hết, chạy E02 và nối từng tín hiệu từ máy chủ đến lần lưu bản tin bằng mã định danh. Tiếp theo, chạy E05-C để kiểm tra tình huống bản mới xuất hiện khi tác vụ trước chưa kết thúc. Khi so sánh độ trễ, cần kiểm soát chênh lệch đồng hồ và giữ ổn định điều kiện mạng, nguồn điện và bản cài giữa các lượt.
+Bước tiếp theo là xác nhận bản cài đủ điều kiện đo và kiểm tra đồng hồ trước mỗi lượt. Trước hết, chạy E02 và nối từng tín hiệu từ máy chủ đến lần lưu bản tin bằng mã định danh. Tiếp theo, chạy E05-C để kiểm tra tình huống bản mới xuất hiện khi tác vụ trước chưa kết thúc. Khi so sánh độ trễ, cần kiểm soát chênh lệch đồng hồ và giữ ổn định điều kiện mạng, nguồn điện và bản cài giữa các lượt.
 
 \appendix
 \renewcommand{\chapterdisplaynumber}{\thechapter}
 \chapter{Bảng phân công công việc}
-Bảng tổng hợp 45 đầu việc của nhóm 4 theo \source{docs/TEAM_ASSIGNMENTS.md}{TEAM\_ASSIGNMENTS} và \source{tasks/catalog.json}{catalog}. Mỗi dòng ghi người phụ trách chính của một đầu việc.
+Bảng tổng hợp 45 đầu việc của nhóm 4 theo \source{docs/TEAM_ASSIGNMENTS.md}{TEAM\_ASSIGNMENTS} và \source{tasks/catalog.json}{catalog}. Các đầu việc được nhóm theo thành viên. Cột mã công việc dùng để đối chiếu phạm vi phân công với kế hoạch của nhóm.
 \input{assignments.tex}
 
 \clearpage

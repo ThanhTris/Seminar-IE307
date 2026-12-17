@@ -65,7 +65,9 @@ Khi người dùng rời ứng dụng bảng tin, máy chủ vẫn có thể đ�
 
 Trong 23 lượt thử sơ bộ, 10 lượt hoàn tất hợp lệ. Trên OPPO Find X9, ứng dụng thực hiện năm chu kỳ trong 90 phút. Chu kỳ đầu lưu phiên bản 5, bốn chu kỳ sau giữ nguyên dữ liệu. Ở hai lượt thử chế độ kết hợp, ứng dụng lấy được bản mới qua lịch định kỳ dù máy chủ chủ động bỏ gửi tín hiệu.
 
-Môi trường thử nghiệm chưa cấu hình Firebase nên nhóm chưa đo được đường truyền từ máy chủ đến ứng dụng qua FCM (E02, \texttt{NOT\_RUN}). Tập đo chính chưa có lượt hợp lệ để so sánh độ trễ hoặc tỷ lệ hoàn thành giữa các chế độ.
+Ngày 17/12/2026, nhóm đã gửi thông báo đẩy im lặng qua Firebase tới OPPO Find X9 khi ứng dụng ở nền. Điện thoại nhận tín hiệu, tải bản tin phiên bản 2 và lưu vào Room. Tiếp đó, lịch định kỳ cập nhật phiên bản 3 và tải phiên bản 4 khi máy chủ chủ động bỏ gửi tín hiệu ở chế độ kết hợp.
+
+Ba lượt minh họa cho thấy cách từng cơ chế hoạt động trên cùng một thiết bị. Nhóm chưa chạy thí nghiệm E02 theo quy trình đo (\texttt{NOT\_RUN}). Dữ liệu hiện có chưa đủ để so sánh độ trễ hoặc tỷ lệ hoàn thành của ba chế độ.
 
 \textbf{Từ khóa.} Android, tải dữ liệu nền, thông báo đẩy im lặng, WorkManager, FCM, Room.
 \clearpage
