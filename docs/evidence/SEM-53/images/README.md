@@ -58,3 +58,28 @@ Mỗi loại là **một lượt minh họa**, không phải số đo thí nghi�
 
 <img src="17-oppo-hybrid-skip-push.png" width="640" alt="Kết quả lệnh update bỏ gửi push">
 
+## Database Inspector (OPPO Find X9, 17/12/2026)
+
+Ảnh chụp Database Inspector của Android Studio, gắn vào app đang chạy trên OPPO, sau ba lượt demo. Build: APK debug `0e30546`, SHA-256 `83FC5316…8B3E`. Token FCM được che trên ảnh 19.
+
+<img src="18-db-bulletin-items.png" width="900" alt="Bảng bulletin_items">
+
+**Hình 18.** `bulletin_items`: bốn bản tin v1–v4; v2 đến bằng push, v3 và v4 đến bằng lịch định kỳ.
+
+<img src="19-db-sync-metadata.png" width="900" alt="Bảng sync_metadata">
+
+**Hình 19.** `sync_metadata`: `cachedVersion` 4, lần lưu cuối 07:36:15Z. `mode` là PUSH vì sau khi quay, app được chuyển về Chỉ push để hủy lịch định kỳ.
+
+<img src="20-db-timeline-events-1.png" width="900" alt="timeline_events dòng 1 đến 22">
+
+<img src="21-db-timeline-events-2.png" width="900" alt="timeline_events dòng 23 đến 44">
+
+**Hình 20–21.** `timeline_events` (44 dòng). Cột `runId` bị cắt trên ảnh, đối chiếu theo dòng:
+
+| Dòng | Run | Ghi chú |
+| --- | --- | --- |
+| 1–12 | `sem53-oppo-push-r1` | baseline MANUAL v1, rồi push v2 |
+| 13–21 | `sem53-oppo-periodic-r1` | 304, rồi v3 |
+| 22–27 | `sem53-oppo-hybrid-r1` | v4 từ PERIODIC; dòng 27 hủy lịch khi dọn |
+| 28–44 | `sem53-oppo-hybrid-r1` | **Không thuộc demo:** một lần Đồng bộ thủ công lúc 15:14–15:18 khi server đã tắt, kết thúc `sync_failed` (`RETRY_EXHAUSTED`) |
+
