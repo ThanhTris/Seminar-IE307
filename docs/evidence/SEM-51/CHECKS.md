@@ -29,8 +29,8 @@ Tuấn (`mtuan2491`), 09/12/2026. Nhánh `codex/SEM-51-seminar-deck` từ `main`
 
 Trí (`ThanhTris`). Buổi trình bày là 10 phút gồm hỏi đáp, một người nói, demo bằng video. Mục này thay cho đầu ra và các dòng thời lượng, demo ở trên; phần trên giữ làm lịch sử.
 
-- PPTX: SHA-256 `51a05925be9fcdc31c6be7d832fe0931fc9c127a5ad05607d1e0d2d818f04088`
-- PDF: SHA-256 `642f94fd6f1ebb2121299d338f5bb7b4643ae821d2dc994a23d19c34fc7c733b`
+- PPTX: SHA-256 `4e9a4d6b179c1df3d797e0af530cf1582c5d0c205319f428357d34de08e69412`
+- PDF: SHA-256 `589aa37bd95b94b9e4c0248cc080defacb9b01c43eb9c1808e6d29edfe309f83`
 - Video demo (ngoài Git): `sem53-demo-10min.mp4`, SHA-256 `709f88c2ef739fe6aea0489bd8c23bbb5e498dc3cce0bac2d0c76bf898c7b131`
 
 | Kiểm tra | Kết quả thực tế | Trạng thái |
@@ -40,4 +40,3 @@ Trí (`ThanhTris`). Buổi trình bày là 10 phút gồm hỏi đáp, một ng�
 | Video | 88 giây, H.264, đã xem tờ khung hình | Pass |
 | Thời lượng | Phân bổ 8:00 cho 7 slide. Ước tính từ độ dài lời dẫn và video | Ước tính, chưa bấm giờ |
 | Diễn tập | Chưa chạy. [SEM-54](../../../tasks/backlog/SEM-54.md) | Not run |
-

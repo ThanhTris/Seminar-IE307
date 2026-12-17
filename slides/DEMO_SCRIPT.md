@@ -8,9 +8,9 @@ Buổi trình bày 10 phút gồm cả hỏi đáp, một người nói. Demo l�
 - SHA-256: `709f88c2ef739fe6aea0489bd8c23bbb5e498dc3cce0bac2d0c76bf898c7b131`.
 - Không nằm trong Git. Người trình bày chép sẵn vào máy chiếu, phát được khi không có mạng.
 
-## Trình tự (105 giây)
+## Trình tự (khoảng 2 phút)
 
-1. Nói câu dẫn của slide 5 trong [SPEAKER_NOTES](SPEAKER_NOTES.md), khoảng 15 giây.
+1. Nói câu dẫn của slide 5 trong [SPEAKER_NOTES](SPEAKER_NOTES.md), khoảng 30 giây; nói câu "Sau video" khi video hết.
 2. Phát video, không nói đè. Nếu cần chỉ tay thì chỉ số phiên bản ở góc trên:
    - Chỉ push: v1 → v2, app ở nền, không hiện thông báo.
    - Chỉ định kỳ: v2 → v3, đã cắt thời gian chờ.

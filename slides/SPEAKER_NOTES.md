@@ -10,7 +10,7 @@ Video demo `sem53-demo-10min.mp4` (88 giây, H.264) lưu ngoài Git trên máy n
 | 2 | 00:40–02:00 | Hai cách kích hoạt, một đường cập nhật |
 | 3 | 02:00–03:10 | Android quyết định lúc worker chạy |
 | 4 | 03:10–04:20 | Silent push: bốn mốc khác nhau |
-| 5 | 04:20–06:05 | Demo trên điện thoại thật |
+| 5 | 04:20–06:05 | App thử ba cách trên điện thoại thật |
 | 6 | 06:05–07:20 | Kết quả đo và giới hạn |
 | 7 | 07:20–08:00 | Chọn cơ chế |
 | 8 | khi có câu hỏi | Phụ lục hỏi đáp |
@@ -35,13 +35,13 @@ Nguồn: experiments/pilots/run-sem42-oppo-e01-03, docs/evidence/SEM-45/CHECKS.m
 
 ## 4. Silent push: bốn mốc khác nhau
 
-Push giải quyết chuyện đó, vì server chủ động báo. Nhưng phải tách bốn mốc. Một, Firebase chấp nhận yêu cầu gửi. Hai, ứng dụng trên máy nhận được tín hiệu. Ba, Android cho worker chạy. Bốn, bản tin được lưu. Khi Firebase trả về mã tin nhắn, ta mới ở mốc một, chưa biết gì về điện thoại. Vì vậy ứng dụng ghi nhật ký riêng cho từng mốc, và khi có lỗi thì biết nó đứt ở đâu. Ở lượt quay trên OPPO, ứng dụng đang ở nền, nhận tín hiệu lúc 14 giờ 02 phút 54 và lưu xong phiên bản 2 trong cùng giây đó, tính theo đồng hồ của điện thoại. Đây là một lượt minh họa, không phải số đo độ trễ. Nhóm dùng ưu tiên thường, nên khi máy ngủ sâu tín hiệu có thể bị hoãn. Và nếu người dùng buộc dừng ứng dụng, cả push lẫn lịch đều không chạy cho đến khi mở lại.
+Push giải quyết chuyện đó, vì server chủ động báo. Nhưng phải tách bốn mốc. Một, Firebase chấp nhận yêu cầu gửi. Hai, ứng dụng trên máy nhận được tín hiệu. Ba, Android cho worker chạy. Bốn, bản tin được lưu. Khi Firebase trả về mã tin nhắn, ta mới ở mốc một, chưa biết gì về điện thoại. Vì vậy ứng dụng ghi nhật ký riêng cho từng mốc, và khi có lỗi thì biết nó đứt ở đâu. Ở lượt quay trên OPPO, ứng dụng đang ở nền, nhận tín hiệu lúc 14 giờ 02 phút 54 và lưu xong phiên bản 2 trong cùng giây đó, tính theo đồng hồ của điện thoại. Đây là một lượt minh họa, không phải số đo độ trễ. Nhóm dùng ưu tiên thường, nên khi máy ngủ sâu tín hiệu có thể bị hoãn. Và nếu người dùng buộc dừng ứng dụng, cả push lẫn lịch đều không chạy cho đến khi mở lại. Tóm lại, mỗi cách đều có điểm yếu: tự đi hỏi thì chậm, còn chờ được báo thì tin báo có thể trễ hoặc lạc.
 
 Nguồn: docs/evidence/SEM-53/OPPO_2026-12-17.md (PR #42), docs/setup/FCM_SENDER.md
 
-## 5. Demo trên điện thoại thật
+## 5. App thử ba cách trên điện thoại thật
 
-Bây giờ là video quay trên OPPO, khoảng một phút rưỡi. Mọi người để ý số phiên bản ở góc trên. Đầu tiên chỉ bật push: một lên hai. Sau đó chỉ bật định kỳ: hai lên ba, phần chờ đã được cắt. Cuối cùng là Kết hợp, server cố ý không gửi push để xem lịch định kỳ có bù được không. **[PHÁT VIDEO sem53-demo-10min.mp4, 88 giây. Không nói đè. Nếu video lỗi: chỉ ba ảnh trên slide theo thứ tự trái sang phải.]**
+Vì vậy nhóm em làm app bảng tin này để thử cả ba cách trên điện thoại thật: chỉ chờ được báo, chỉ tự đi hỏi, và kết hợp cả hai. Cách kết hợp là đường dự phòng của nhóm: bình thường nhờ push cho nhanh, lỡ tin báo bị lạc thì lịch tự đi hỏi bù lại. Mọi người nhìn số phiên bản ở góc trên. Đoạn cuối, nhóm cố tình không gửi tin báo để xem app có còn lấy được bản mới không. **[PHÁT VIDEO sem53-demo-10min.mp4, 88 giây. Không nói đè. Nếu video lỗi: chỉ ba ảnh trên slide theo thứ tự trái sang phải.]** **[Sau video]** Ở đoạn cuối, không có tin báo mà app vẫn lấy được bản mới, tuy phải đợi.
 
 Nguồn: docs/evidence/SEM-53/OPPO_2026-12-17.md (PR #42)
 
