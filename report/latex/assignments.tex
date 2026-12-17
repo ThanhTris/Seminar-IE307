@@ -1,56 +1,39 @@
-\small
-\begin{longtable}{@{}p{1.7cm}p{2cm}p{11.2cm}@{}}
+\begingroup
+\fontsize{12}{15}\selectfont
+\newcommand{\assignmenthead}{%
 \toprule
-Mã & Phụ trách & Đầu việc \\
+\textbf{Thành viên} & \textbf{Công việc phụ trách} & \textbf{Mã công việc}\\
+\midrule}
+\par\medskip\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\assignmenthead
+\textbf{Lê Thị Thùy Trang}\par 23521627 & Trình bày cơ chế thông báo đẩy im lặng, giới hạn của FCM và đối chiếu hai nghiên cứu với API hiện hành. & SEM-15\par SEM-22 \\[5pt]
+ & Tiếp nhận tín hiệu trên Android, đưa tác vụ vào hàng đợi, xử lý đổi mã đăng ký, tín hiệu trùng và gợi ý phiên bản. & SEM-32\par SEM-33\par SEM-38 \\[5pt]
+ & Chuẩn bị phần trình bày về thông báo đẩy và lời dẫn cho bốn phút minh họa. & SEM-47 \\[5pt]
 \midrule
-\endhead
+\textbf{Nguyễn Thanh Trí}\par 23521645\par Trưởng nhóm & Xác định phạm vi đề tài, môi trường biên dịch Android, luồng dữ liệu và quy ước đồng bộ chung. & SEM-11\par SEM-14 \\[5pt]
+ & Xây dựng khung ứng dụng, giao diện bảng tin và nhật ký. Tích hợp đồng bộ thủ công và viết hướng dẫn cài đặt. & SEM-23\par SEM-28 \\[5pt]
+ & Đối chiếu các ca E01 và E02 trên OPPO, ghi giới hạn của thiết bị, kiểm tra quy trình thực thi và quay video minh họa. & SEM-42\par SEM-53 \\[5pt]
+\midrule
+\textbf{Trần Minh Hoài Tâm}\par 23521394 & Kiểm tra môi trường Node.js và quyền Firebase. Giải thích cách đối chiếu sự kiện gửi và nhận, phân tích nghiên cứu thứ hai. & SEM-13\par SEM-18\par SEM-21 \\[5pt]
+ & Thiết kế API và cấu trúc nhật ký, xây dựng máy chủ bảng tin cùng công cụ cập nhật, gửi tín hiệu FCM và chủ động bỏ gửi. & SEM-26\par SEM-27\par SEM-35\par SEM-40 \\[5pt]
+ & Phụ trách kiểm tra độc lập nguồn kích hoạt và phép tính trên tập chính. Chuẩn bị phần kiến trúc và lập luận nghiên cứu. & SEM-44\par SEM-49 \\[5pt]
 \bottomrule
-\endlastfoot
-SEM-11 & Trí & Chốt phạm vi và môi trường build Android \\
-SEM-14 & Trí & Vẽ luồng dữ liệu và hợp đồng sync chung \\
-SEM-23 & Trí & Tạo scaffold Android và UI cache/timeline \\
-SEM-28 & Trí & Ghép manual sync đầu cuối và chốt hướng dẫn setup \\
-SEM-42 & Trí & Chạy đối chiếu OPPO E01/E02 và ghi giới hạn OEM \\
-SEM-53 & Trí & Tái lập runbook và quay video dự phòng \\
-SEM-15 & Trang & Giải thích cơ chế silent push và giới hạn FCM \\
-SEM-22 & Trang & Đối chiếu hai bài nghiên cứu với API push hiện hành \\
-SEM-32 & Trang & Triển khai callback FCM và enqueue sync \\
-SEM-33 & Trang & Xử lý token refresh và bàn giao PUSH.md \\
-SEM-38 & Trang & Xử lý duplicate và version hint của push \\
-SEM-47 & Trang & Viết phần silent push và lời dẫn demo 4 phút \\
-SEM-12 & Vinh & Lập hồ sơ OPPO và emulator \\
-SEM-16 & Vinh & Lập ma trận lifecycle và protocol E01–E06 \\
-SEM-24 & Vinh & Chuẩn bị bộ xuất log và run manifest \\
-SEM-29 & Vinh & Chạy pilot periodic E01 trên hai thiết bị \\
-SEM-34 & Vinh & Chạy pilot push E02 và xác nhận cache nền \\
-SEM-41 & Vinh & Chạy tập chính E01–E06 trên emulator \\
-SEM-43 & Vinh & Chốt SUMMARY và bộ evidence thực nghiệm \\
-SEM-48 & Vinh & Viết nội dung và biểu đồ kết quả cho bài nói \\
-SEM-17 & Trung & Giải thích periodic WorkManager và constraints \\
-SEM-25 & Trung & Xây Room, SyncRepository và SyncWorker dùng chung \\
-SEM-30 & Trung & Triển khai unique periodic work \\
-SEM-31 & Trung & Bàn giao chẩn đoán và tài liệu periodic \\
-SEM-36 & Trung & Tích hợp ba mode và pilot hybrid \\
-SEM-37 & Trung & Chốt bản ứng viên và manifest phục vụ tập chính \\
-SEM-39 & Trung & Củng cố version guard, retry và race trong core \\
-SEM-52 & Trung & Build APK bàn giao và viết DEMO\_RUNBOOK \\
-\pagebreak
-SEM-13 & Tâm & Kiểm môi trường Node và quyền Firebase \\
-SEM-18 & Tâm & Giải thích server, FCM accepted và correlation \\
-SEM-21 & Tâm & Đọc bài nghiên cứu thứ hai và ghi chú nguồn \\
-SEM-26 & Tâm & Chốt hợp đồng API và event schema \\
-SEM-27 & Tâm & Triển khai server snapshot và CLI cập nhật \\
-SEM-35 & Tâm & Làm CLI gửi FCM data-only normal priority \\
-SEM-40 & Tâm & Thêm fault injection cố ý bỏ gửi push \\
-SEM-44 & Tâm & Kiểm độc lập trigger và phép tính dữ liệu main \\
-SEM-49 & Tâm & Viết phần kiến trúc và lập luận nghiên cứu thứ hai \\
-SEM-19 & Tuấn & Tổng hợp mô hình cơ chế và câu hỏi phản biện \\
-SEM-20 & Tuấn & Đọc bài nghiên cứu thứ nhất và ghi chú nguồn \\
-SEM-45 & Tuấn & Viết parser log và sinh results.csv \\
-SEM-46 & Tuấn & Viết phần mở bài và bàn giao lời dẫn thao tác demo \\
-SEM-50 & Tuấn & Hoàn thiện báo cáo, bibliography và CLAIMS \\
-SEM-51 & Tuấn & Ghép deck 15 phút, PDF và speaker notes \\
-SEM-54 & Tuấn & Điều phối hai lần diễn tập và ghi thời lượng \\
-SEM-55 & Tuấn & Chốt manifest và gói bàn giao seminar \\
-\end{longtable}
-\normalsize
+\end{tabularx}\par
+\clearpage
+\noindent\textbf{Bảng phân công công việc (tiếp theo)}\par
+\par\medskip\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\assignmenthead
+\textbf{Nguyễn Quốc Trung}\par 23521680 & Phân tích điều kiện chạy WorkManager. Xây dựng cơ sở dữ liệu Room, tác vụ đồng bộ, lịch định kỳ duy nhất và hướng dẫn chẩn đoán. & SEM-17\par SEM-25\par SEM-30\par SEM-31 \\[5pt]
+ & Tích hợp ba chế độ, thử chế độ kết hợp và chuẩn bị bản ứng viên. Xử lý phản hồi cũ, thử lại và các yêu cầu đồng thời. & SEM-36\par SEM-37\par SEM-39 \\[5pt]
+ & Biên dịch APK bàn giao và viết hướng dẫn chạy các tình huống minh họa. & SEM-52 \\[5pt]
+\midrule
+\textbf{Phạm Hoàng Vinh}\par 23521793 & Ghi cấu hình máy ảo và OPPO, xây dựng ma trận trạng thái ứng dụng, quy trình E01–E06 và công cụ xuất nhật ký. & SEM-12\par SEM-16\par SEM-24 \\[5pt]
+ & Phụ trách các lượt thử định kỳ, thử thông báo đẩy và triển khai kế hoạch đo trên máy ảo theo điều kiện sẵn có. & SEM-29\par SEM-34\par SEM-41 \\[5pt]
+ & Tổng hợp kết quả, đối chiếu bằng chứng và chuẩn bị biểu đồ cùng nội dung thuyết trình kết quả. & SEM-43\par SEM-48 \\[5pt]
+\midrule
+\textbf{Nguyễn Minh Tuấn}\par 23521720 & Tổng hợp cơ chế đồng bộ và câu hỏi phản biện, phân tích nghiên cứu thứ nhất, viết chương trình xử lý nhật ký và xuất kết quả. & SEM-19\par SEM-20\par SEM-45 \\[5pt]
+ & Soạn lời mở đầu và hướng dẫn thao tác, tổng hợp báo cáo, tài liệu tham khảo, slide và ghi chú thuyết trình. & SEM-46\par SEM-50\par SEM-51 \\[5pt]
+ & Điều phối hai buổi diễn tập, ghi thời lượng và phụ trách kiểm tra danh mục tệp cùng gói bài nộp. & SEM-54\par SEM-55 \\[5pt]
+\bottomrule
+\end{tabularx}\par
+\endgroup
