@@ -1,5 +1,21 @@
 # SEM-53 — Kiểm tra chuẩn bị tái lập và quay demo
 
+## Lượt quay demo trên OPPO Find X9 ngày 17/12/2026
+
+APK debug có Firebase, source `0e30546`. [Timeline và sai lệch](OPPO_2026-12-17.md). [Ảnh minh chứng](images/README.md#lượt-oppo-find-x9-17122026).
+
+| Kiểm tra | Expected | Actual | Kết quả |
+| --- | --- | --- | --- |
+| Tái lập đúng build | Hash bản cài trùng bản build | `83FC5316…8B3E` trùng. | Pass |
+| PUSH live | FCM thật, có callback và applied | `sem53-oppo-push-r1`: app ở nền, `push_received` 14:02:54, applied v2 cùng lượt. | Pass |
+| PERIODIC playback | Có clip từ cycle tự nhiên | `sem53-oppo-periodic-r1`: cache 2 → 3, source PERIODIC, một chu kỳ. | Pass |
+| HYBRID playback | Có `push_send_skipped` và applied từ PERIODIC | `sem53-oppo-hybrid-r1`: bỏ gửi ở version 4, PERIODIC applied 4. | Pass |
+| Video | Clip thật ≤4 phút, có hash | 134 giây, SHA-256 `3B643113…E302`. Lưu ngoài Git. | Pass |
+| Drive | Upload, chia sẻ, kiểm bằng tài khoản được chia sẻ | Chưa upload. | Not run |
+| Playback offline và đổi sang clip sau 30 giây | Người trình bày diễn tập | Chưa diễn tập. | Not run |
+
+SEM-53 chưa Done: còn Drive và diễn tập.
+
 ## Lượt quay demo ngày 12/12/2026
 
 APK demo source `f06d75c` trên emulator API 37. [Timeline và sai lệch runbook](EMULATOR_2026-12-12.md). [Ảnh minh chứng và chú thích cho báo cáo](images/README.md).

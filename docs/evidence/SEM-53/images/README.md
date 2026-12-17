@@ -1,12 +1,16 @@
-# SEM-53 — Ảnh minh chứng demo (12/12/2026)
+# SEM-53 — Ảnh minh chứng demo
+
+Push thật chỉ có ở mục [Lượt OPPO Find X9](#lượt-oppo-find-x9-17122026) (ảnh 10–17).
+
+## Lượt emulator (12/12/2026)
 
 Emulator API 37, APK demo source `f06d75c`, giờ Việt Nam. Số liệu và sai lệch so với runbook xem [timeline](../EMULATOR_2026-12-12.md).
 
-Mỗi loại là **một lượt minh họa**, không phải số đo thí nghiệm. **Push thật chưa chạy** (chưa cấu hình Firebase, E02 `NOT_RUN`), nên không dùng ảnh nào ở đây làm bằng chứng app đã nhận push.
+Mỗi loại là **một lượt minh họa**, không phải số đo thí nghiệm. **Lượt này chưa chạy push thật** (khi đó chưa cấu hình Firebase), nên không dùng ảnh 01–09 làm bằng chứng app đã nhận push.
 
 Ảnh 06 và 09 là khung trích từ video, ghi lại kết quả lệnh đã lưu, không phải ảnh chụp màn hình terminal.
 
-## PERIODIC — run `sem53-periodic-r1`
+### PERIODIC — run `sem53-periodic-r1`
 
 | Trước: cache v4 | Sau: worker tự chạy, cache v5 | Nhật ký |
 | --- | --- | --- |
@@ -16,7 +20,7 @@ Mỗi loại là **một lượt minh họa**, không phải số đo thí nghi�
 - **Hình 2.** Chu kỳ tự nhiên 20:22:33 lưu v5. Ô ① để mờ vì lịch định kỳ không có tín hiệu riêng.
 - **Hình 3.** Nhật ký phân biệt đăng ký lịch với lần chạy. Dòng 14:41:58 là dữ liệu cũ, không thuộc lượt này.
 
-## HYBRID — run `sem53-hybrid-r1`
+### HYBRID — run `sem53-hybrid-r1`
 
 | Chọn Kết hợp | Trước: cache v6 | Server bỏ gửi push |
 | --- | --- | --- |
@@ -32,8 +36,25 @@ Mỗi loại là **một lượt minh họa**, không phải số đo thí nghi�
 - **Hình 7.** Chu kỳ định kỳ 20:47:29 lưu v7.
 - **Hình 8.** Nhật ký chỉ có nguồn Định kỳ, không có `push_received`.
 
-## PUSH — chỉ kiểm hợp đồng
+### PUSH — chỉ kiểm hợp đồng
 
 <img src="09-push-contract.png" width="640" alt="Kết quả validate-only, nhãn CONTRACT">
 
 - **Hình 9.** `fcm-sender --validate-only` trả `validated_locally`. Chỉ kiểm cấu trúc bản tin tại máy gửi.
+
+## Lượt OPPO Find X9 (17/12/2026)
+
+Điện thoại thật, APK có Firebase, **push thật đã chạy**. Số liệu xem [ghi chép OPPO](../OPPO_2026-12-17.md). Ảnh 16 và 17 là khung trích từ video, ghi lại log và kết quả lệnh đã lưu.
+
+| PUSH trước: v1 | PUSH sau: v2 | Nhật ký PUSH |
+| --- | --- | --- |
+| <img src="10-oppo-push-truoc-v1.png" width="240" alt="OPPO giữ bản tin v1"> | <img src="11-oppo-push-sau-v2.png" width="240" alt="OPPO đã lưu v2 nhờ push im lặng"> | <img src="12-oppo-push-nhat-ky.png" width="240" alt="Nhật ký có nguồn Push im lặng"> |
+
+| PERIODIC: v3 | HYBRID: v4 | Nhật ký HYBRID |
+| --- | --- | --- |
+| <img src="13-oppo-periodic-sau-v3.png" width="240" alt="OPPO đã lưu v3 từ lịch định kỳ"> | <img src="14-oppo-hybrid-sau-v4.png" width="240" alt="OPPO đã lưu v4 từ lịch định kỳ ở chế độ Kết hợp"> | <img src="15-oppo-hybrid-nhat-ky.png" width="240" alt="Nhật ký lượt Kết hợp"> |
+
+<img src="16-oppo-push-timeline.png" width="640" alt="Timeline nhận push trên OPPO">
+
+<img src="17-oppo-hybrid-skip-push.png" width="640" alt="Kết quả lệnh update bỏ gửi push">
+
