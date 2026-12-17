@@ -7,12 +7,12 @@ Buổi trình bày 10 phút gồm cả hỏi đáp, một người nói, demo b�
 | Mốc | Thời lượng | Slide | Thông điệp và bằng chứng |
 |---|---:|---|---|
 | 00:00–00:40 | 0:40 | 1. Bài toán bảng tin | Khi app ở nền, bản tin mới đến máy thế nào? |
-| 00:40–02:00 | 1:20 | 2. Hai cách kích hoạt, một đường cập nhật | Định kỳ và push dùng chung worker, ETag/304, Room |
-| 02:00–03:10 | 1:10 | 3. Android quyết định lúc worker chạy | Timeline E01 trên OPPO |
-| 03:10–04:20 | 1:10 | 4. Silent push: bốn mốc | Gửi, nhận, chạy, lưu |
-| 04:20–06:05 | 1:45 | 5. Demo | Video OPPO ngày 17/12, [kịch bản](../slides/DEMO_SCRIPT.md) |
-| 06:05–07:20 | 1:15 | 6. Kết quả và giới hạn | 10/23 pilot hợp lệ, 0/33 main, kiểm thử triển khai |
-| 07:20–08:00 | 0:40 | 7. Chọn cơ chế | Chọn theo độ mới cần thiết |
+| 00:40–02:00 | 1:20 | 2. Đưa tin về máy: có hai cách | Định kỳ và push dùng chung worker, ETag/304, Room |
+| 02:00–03:10 | 1:10 | 3. Cách 1, tự đi hỏi: không đúng giờ | Timeline E01 trên OPPO |
+| 03:10–04:20 | 1:10 | 4. Cách 2, được báo: qua bốn mốc mới tới | Gửi, nhận, chạy, lưu |
+| 04:20–06:05 | 1:45 | 5. App thử ba cách trên điện thoại thật | Video OPPO ngày 17/12, [kịch bản](../slides/DEMO_SCRIPT.md) |
+| 06:05–07:20 | 1:15 | 6. App chạy được. Đo được tới đâu? | 10/23 pilot hợp lệ, 0/33 main, kiểm thử triển khai |
+| 07:20–08:00 | 0:40 | 7. Vậy chọn cách nào để đưa tin về? | Chọn theo độ mới cần thiết |
 | 08:00–10:00 | 2:00 | Hỏi đáp | Mở slide phụ lục khi cần |
 
 Khung giờ là phân bổ dự kiến, chưa được bấm giờ khi diễn tập. Lời nói của từng slide ở [SPEAKER_NOTES](../slides/SPEAKER_NOTES.md).
