@@ -1,6 +1,6 @@
 # Deadline từng task — một người thực hiện
 
-Tất cả mốc dưới đây dùng **giờ Việt Nam (UTC+7)**, năm **2026**. Đây là lịch mục tiêu bàn giao, không phải thời điểm task đã hoàn thành. Gói cuối SEM-55 chốt **12/11 lúc 22:00**; dự phòng sửa lỗi/nghiệm thu cuối đến **13/11 lúc 22:00**.
+Tất cả mốc dưới đây dùng **giờ Việt Nam (UTC+7)**, năm **2026**. Bảng ghi lịch mục tiêu của từng task. Trong kế hoạch ban đầu, SEM-55 bàn giao **12/11 lúc 22:00** và dự phòng đến **13/11 lúc 22:00**. Hạn nộp đã được dời, ngày mới chưa được ghi trong repo.
 
 [Mở Project theo người](https://github.com/users/ThanhTris/projects/3/views/2) · [Task và trạng thái đầu vào](README.md).
 
