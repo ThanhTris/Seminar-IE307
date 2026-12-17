@@ -4,7 +4,7 @@
 
 ## Build trên Windows
 
-Cài Tectonic và font Times New Roman, gồm regular, bold, italic và bold italic. Lần đầu Tectonic cần mạng để tải gói LaTeX vào cache. Từ thư mục gốc của repo, chạy PowerShell:
+Cài Tectonic và font Times New Roman cùng Consolas cho mã nguồn, gồm regular, bold, italic và bold italic. Lần đầu Tectonic cần mạng để tải gói LaTeX vào cache. Từ thư mục gốc của repo, chạy PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force .local/sem50-build | Out-Null

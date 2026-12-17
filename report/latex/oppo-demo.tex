@@ -5,9 +5,9 @@ Lúc 14:02:11, nhóm đồng bộ thủ công để lưu bản 1 rồi đưa ứ
 
 \begin{figure}[!ht]
 \centering
-\oppoimage{.30}{10-oppo-push-truoc-v1}\hfill
-\oppoimage{.30}{11-oppo-push-sau-v2}\hfill
-\oppoimage{.30}{12-oppo-push-nhat-ky}
+\oppoimage{.322}{10-oppo-push-truoc-v1}\hfill
+\oppoimage{.322}{11-oppo-push-sau-v2}\hfill
+\oppoimage{.322}{12-oppo-push-nhat-ky}
 \caption{Bản 1 trước khi gửi, bản 2 sau khi nhận tín hiệu và nhật ký trên OPPO}
 \end{figure}
 
@@ -19,13 +19,13 @@ Trong thời gian ứng dụng ở nền, màn hình không hiển thị các b�
 
 \begin{figure}[!ht]
 \centering
-\oppoimage{.93}{16-oppo-push-timeline}
+\oppoimage{1}{16-oppo-push-timeline}
 \caption{Nhật ký minh họa lần gửi FCM và các sự kiện trên điện thoại}\label{fcmtimeline}
 \end{figure}
 
 \begin{table}[!ht]
 \centering
-\caption{Các mốc trên điện thoại trong lượt \textnormal{sem53-oppo-push-r1} theo giờ Việt Nam}
+\caption{Các mốc trên điện thoại trong lượt \texttt{sem53-oppo-push-r1} theo giờ Việt Nam}
 \begin{tabularx}{\linewidth}{|l|l|>{\raggedright\arraybackslash}X|}
 \hline
 Thời điểm & Sự kiện & Ý nghĩa \\ \hline
@@ -46,18 +46,24 @@ Lúc 14:05:36, nhóm chọn Chỉ định kỳ. Lần kiểm tra đầu nhận H
 
 \begin{figure}[!ht]
 \centering
-\oppoimage{.29}{13-oppo-periodic-sau-v3}\hfill
-\oppoimage{.29}{14-oppo-hybrid-sau-v4}\hfill
-\oppoimage{.29}{15-oppo-hybrid-nhat-ky}
+\oppoimage{.322}{13-oppo-periodic-sau-v3}\hfill
+\oppoimage{.322}{14-oppo-hybrid-sau-v4}\hfill
+\oppoimage{.322}{15-oppo-hybrid-nhat-ky}
 \caption{Hạn nộp slide ở bản 3, phòng thi ở bản 4 và nhật ký chế độ kết hợp}
 \end{figure}
 
+\clearpage
+\subsection{Cách xác nhận tác vụ dự phòng đã chạy}
 Lúc 14:22:43, nhóm chuyển sang Kết hợp. Lúc 14:23:04, máy chủ tạo bản 4 và chủ động bỏ qua thao tác gửi. Nhật ký không có sự kiện nhận tín hiệu trong lượt này. Đến 14:36:15, tác vụ có nguồn PERIODIC đã lưu thông báo phòng thi.
 
 \begin{figure}[!ht]
 \centering
-\oppoimage{.54}{17-oppo-hybrid-skip-push}
+\oppoimage{1}{17-oppo-hybrid-skip-push}
 \caption{Khung trích kết quả lệnh tạo bản 4 với tùy chọn bỏ gửi tín hiệu}
 \end{figure}
 
 Lịch kết hợp giữ nhịp của công việc trước đó. Vì vậy, lần lưu bản 4 cách lần lưu bản 3 khoảng 15 phút dù người dùng mới chuyển chế độ được gần 14 phút. Điều kiện đang sạc và nối USB cũng cần được xét đến khi diễn giải kết quả trên thiết bị này.
+
+Để kiểm tra kết quả, trước hết cần đọc trường \texttt{reason} ở phía gửi. Giá trị \texttt{FAULT\_INJECTION\_SKIP} xác nhận máy chủ đã bỏ qua bước gửi theo kịch bản. Tiếp theo, đối chiếu bản 4 ở máy chủ với bản 4 trong Room và kiểm tra nguồn của tác vụ đã lưu. Ba dấu hiệu này giải thích vì sao bảng tin vẫn thay đổi dù điện thoại không nhận được tín hiệu cho bản 4.
+
+Nếu chỉ quan sát màn hình sau khi mở lại ứng dụng, người xem có thể cho rằng chế độ Kết hợp đã nhận thông báo đẩy. Nhật ký cho thấy lần cập nhật này đến từ lịch định kỳ. Lượt minh họa xác nhận đường dự phòng hoạt động trong điều kiện thử trên máy, còn khả năng FCM chuyển phát thành công cần được đánh giá bằng các lượt có gửi tín hiệu.

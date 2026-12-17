@@ -2,6 +2,7 @@
 \usepackage[margin=2.54cm]{geometry}
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
+\setmonofont[Scale=0.94]{Consolas}
 \usepackage{graphicx,xcolor,booktabs,tabularx,longtable,titlesec}
 \usepackage[font={normalsize,it},labelsep=period]{caption}
 \usepackage[numbers,sort&compress]{natbib}
@@ -280,20 +281,21 @@ Dấu vết xử lý
 
 \input{room-evidence.tex}
 \subsection{Đọc giao diện và chuỗi sự kiện}
-Ba ô \textbf{Bản tin trên máy}, \textbf{Cách nhận} và \textbf{Cập nhật lúc} tóm tắt trạng thái bảng tin. Thẻ \textbf{Lượt đồng bộ gần nhất} hiển thị bốn bước Có tín hiệu, Được chạy, Hỏi server và Lưu vào máy. Với định kỳ, ô Có tín hiệu để mờ vì công việc đến từ lịch. Phần Xem chi tiết giải thích trường hợp này. Tab \textbf{Nhật ký} hiển thị từng lượt và cho phép mở mã sự kiện gốc. Mã lượt, tên thiết bị và lựa chọn cách nhận nằm trong hộp \textbf{Thiết lập}. \source{slides/inputs/APP_GUIDE.md}{Hướng dẫn giao diện}.
+Hình~\ref{fig:manual-ui} ghi lại lượt Bấm tay trên máy ảo Android 17. Ba ô trên cùng cho biết bản tin đang lưu, cách nhận và lần cập nhật gần nhất. Thẻ bên dưới mô tả bốn bước từ lúc có tín hiệu đến lúc lưu. Với lịch định kỳ, bước nhận tín hiệu được làm mờ. Tab Nhật ký cho phép xem lại nguồn của từng lần chạy. \source{slides/inputs/APP_GUIDE.md}{Hướng dẫn giao diện}.
 
-Hình~\ref{fig:manual-ui} minh họa lượt Bấm tay trên emulator Android 17 (API 37). Manifest ghi riêng bản giao diện máy ảo \texttt{8E9EB84\ldots}, bản APK đo pilot \texttt{814347F\ldots} và bản debug bàn giao ban đầu \texttt{DBAAD\ldots}. Kết quả đo định kỳ được trình bày riêng theo log pilot. \source{release/BUILD_MANIFEST.json}{Manifest các bản build}.
-
-\begin{figure}[!htbp]
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=.43\linewidth,height=.39\textheight,keepaspectratio]{../../slides/inputs/app/03_luot_dong_bo.png}
-\hspace{1cm}
-\includegraphics[width=.43\linewidth,height=.39\textheight,keepaspectratio]{../../slides/inputs/app/05_nhat_ky.png}
+\includegraphics[width=.485\linewidth]{../../slides/inputs/app/03_luot_dong_bo.png}
+\hfill
+\includegraphics[width=.485\linewidth]{../../slides/inputs/app/05_nhat_ky.png}
 \caption{Lượt Bấm tay trên emulator. Màn hình đồng bộ ở trái, tab Nhật ký ở phải}
 \label{fig:manual-ui}
 \end{figure}
 
+\clearpage
 \subsection{Diễn biến một lượt định kỳ trên OPPO}
+Nhóm tách bản giao diện trên máy ảo (\texttt{8E9EB84\ldots}), bản đo thử trên OPPO (\texttt{814347F\ldots}) và bản debug bàn giao ban đầu (\texttt{DBAAD\ldots}) theo \source{release/BUILD_MANIFEST.json}{hồ sơ bản cài}. Các mốc dưới đây lấy từ nhật ký đo thử trên OPPO.
+
 Hình~\ref{fig:oppo-timeline} đặt năm mốc bắt đầu worker của OPPO run-03 trên trục thời gian tính từ đầu cửa sổ. Chu kỳ 1 bắt đầu tại 929\,992 ms. Sau khi GET trả HTTP 200, app ghi \texttt{snapshot\_applied} v5 tại 930\,021 ms với cùng mã yêu cầu. Bốn chu kỳ tiếp theo nhận HTTP 304 và giữ bản 5. Đây là dấu vết của cache đã cập nhật, với năm lần thực thi worker trong cửa sổ. \source{experiments/pilots/run-sem42-oppo-e01-03/events.jsonl}{Timeline canonical run-03}.
 
 \begin{figure}[htbp]
@@ -388,7 +390,7 @@ Bước tiếp theo là xác nhận bản cài đủ điều kiện đo và ki�
 \appendix
 \renewcommand{\chapterdisplaynumber}{\thechapter}
 \chapter{Bảng phân công công việc}
-Bảng tổng hợp 45 đầu việc của nhóm 4 theo \source{docs/TEAM_ASSIGNMENTS.md}{TEAM\_ASSIGNMENTS} và \source{tasks/catalog.json}{catalog}. Các đầu việc được nhóm theo thành viên. Cột mã công việc dùng để đối chiếu phạm vi phân công với kế hoạch của nhóm.
+Bảng tổng hợp 45 đầu việc của nhóm 4 theo \source{docs/TEAM_ASSIGNMENTS.md}{TEAM\_ASSIGNMENTS} và \source{tasks/catalog.json}{catalog}. Các công việc được nhóm theo từng thành viên và phạm vi phụ trách.
 \input{assignments.tex}
 
 \clearpage

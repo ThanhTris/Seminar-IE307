@@ -1,6 +1,12 @@
 \hypersetup{pageanchor=false}
 \begin{titlepage}
   \thispagestyle{empty}
+  \AddToHookNext{shipout/background}{%
+    \put(24,-821.05){\color[HTML]{215E99}\begingroup
+      \setlength{\fboxsep}{3pt}\setlength{\fboxrule}{.8pt}
+      \fbox{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{2pt}%
+        \fbox{\rule{0pt}{\dimexpr\paperheight-59.6pt}\rule{\dimexpr\paperwidth-59.6pt}{0pt}}}%
+    \endgroup}}
   \centering
   \setlength{\parskip}{0pt}
   {\fontsize{13}{17}\selectfont\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN, ĐHQG-HCM\par}
@@ -19,17 +25,16 @@
     \textbf{Môn học:} IE307 -- Công nghệ lập trình đa nền tảng cho ứng dụng di động\par\medskip
     \textbf{Giảng viên hướng dẫn:} ThS. Phạm Nhật Duy\par\medskip
     \textbf{Thực hiện bởi nhóm 4, bao gồm:}\par\medskip
-    \begin{tabularx}{\linewidth}{|X|l|l|}
-      \hline\textbf{Họ và tên} & \textbf{MSSV} & \textbf{Vai trò} \\ \hline
-      Lê Thị Thùy Trang & 23521627 & Thành viên \\ \hline
-      Nguyễn Thanh Trí & 23521645 & Trưởng nhóm \\ \hline
-      Trần Minh Hoài Tâm & 23521394 & Thành viên \\ \hline
-      Nguyễn Quốc Trung & 23521680 & Thành viên \\ \hline
-      Phạm Hoàng Vinh & 23521793 & Thành viên \\ \hline
-      Nguyễn Minh Tuấn & 23521720 & Thành viên \\ \hline
-    \end{tabularx}
-    \par\bigskip
-    \textbf{Thời gian thực hiện:} Tháng 10 -- tháng 12 năm 2026
+    \begin{tabbing}
+    \hspace{.6cm}\=\hspace{7.1cm}\=\hspace{3.8cm}\=\kill
+    \>\textbf{Họ và tên}\>\textbf{MSSV}\>\textbf{Vai trò}\\[4pt]
+    \>Lê Thị Thùy Trang\>23521627\>Thành viên\\[3pt]
+    \>Nguyễn Thanh Trí\>23521645\>Trưởng nhóm\\[3pt]
+    \>Trần Minh Hoài Tâm\>23521394\>Thành viên\\[3pt]
+    \>Nguyễn Quốc Trung\>23521680\>Thành viên\\[3pt]
+    \>Phạm Hoàng Vinh\>23521793\>Thành viên\\[3pt]
+    \>Nguyễn Minh Tuấn\>23521720\>Thành viên
+    \end{tabbing}
   \end{minipage}
   \vfill
 \end{titlepage}
@@ -83,5 +88,4 @@ Ngày 17/12/2026, nhóm đã gửi thông báo đẩy im lặng qua Firebase t�
 
 Ba lượt minh họa cho thấy cách từng cơ chế hoạt động trên cùng một thiết bị. Nhóm chưa chạy thí nghiệm E02 theo quy trình đo (\texttt{NOT\_RUN}). Dữ liệu hiện có chưa đủ để so sánh độ trễ hoặc tỷ lệ hoàn thành của ba chế độ.
 
-\textbf{Từ khóa.} Android, tải dữ liệu nền, thông báo đẩy im lặng, WorkManager, FCM, Room.
 \clearpage

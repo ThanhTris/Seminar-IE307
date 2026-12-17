@@ -5,7 +5,7 @@ Sau ba lượt minh họa, nhóm kết nối Database Inspector của Android St
 \begin{figure}[!ht]
 \centering
 \oppoimage{1}{18-db-bulletin-items}
-\caption{Bốn bản tin lưu trong bảng \textnormal{bulletin\_items} trên OPPO}\label{items}
+\caption{Bốn bản tin lưu trong bảng \texttt{bulletin\_items} trên OPPO}\label{items}
 \end{figure}
 
 Bản tin đầu tiên thông báo phòng thuyết trình. Sau đó máy chủ lần lượt bổ sung lịch thi giữa kỳ, hạn nộp slide và phòng thi. Việc bốn hàng cùng tồn tại cho thấy bản tải cuối vẫn chứa các thông báo trước đó. Muốn xác định bản nào đến qua tín hiệu đẩy, cần xem thêm nhật ký thực thi.
@@ -13,7 +13,7 @@ Bản tin đầu tiên thông báo phòng thuyết trình. Sau đó máy chủ l
 \begin{figure}[!ht]
 \centering
 \oppoimage{1}{19-db-sync-metadata}
-\caption{Trạng thái đồng bộ trong \textnormal{sync\_metadata} sau khi quay}\label{metadata}
+\caption{Trạng thái đồng bộ trong \texttt{sync\_metadata} sau khi quay}\label{metadata}
 \end{figure}
 
 Trong Hình~\ref{metadata}, \texttt{cachedVersion} bằng 4 và thời điểm lưu cuối là 07:36:15 UTC, tương ứng 14:36:15 tại Việt Nam. Sau khi quay, nhóm chuyển về Chỉ push để hủy lịch định kỳ. Vì thế, trường \texttt{mode} đang hiển thị PUSH dù bản 4 do tác vụ định kỳ tải về.
@@ -24,13 +24,13 @@ Bảng \texttt{timeline\_events} có 44 dòng. Do ảnh chỉ hiển thị một
 
 \begin{figure}[!ht]
 \centering
-\oppoimage{.94}{20-db-timeline-events-1}
+\oppoimage{1}{20-db-timeline-events-1}
 \caption{Nhật ký Room từ dòng 1 đến 22, từ lần chuẩn bị đến khi đăng ký lịch kết hợp}
 \end{figure}
 
 \begin{figure}[!ht]
 \centering
-\oppoimage{.94}{21-db-timeline-events-2}
+\oppoimage{1}{21-db-timeline-events-2}
 \caption{Nhật ký Room từ dòng 23 đến 44, gồm cả hoạt động sau buổi quay}
 \end{figure}
 
