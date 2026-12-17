@@ -1,12 +1,6 @@
 \hypersetup{pageanchor=false}
 \begin{titlepage}
   \thispagestyle{empty}
-  \AddToHookNext{shipout/background}{%
-    \put(24,-821.05){\color[HTML]{215E99}\begingroup
-      \setlength{\fboxsep}{3pt}\setlength{\fboxrule}{.8pt}
-      \fbox{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{2pt}%
-        \fbox{\rule{0pt}{\dimexpr\paperheight-59.6pt}\rule{\dimexpr\paperwidth-59.6pt}{0pt}}}%
-    \endgroup}}
   \centering
   \setlength{\parskip}{0pt}
   {\fontsize{13}{17}\selectfont\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN, ĐHQG-HCM\par}
@@ -17,22 +11,22 @@
   \vfill
   {\fontsize{18}{24}\selectfont\bfseries BÁO CÁO SEMINAR\par
    \vspace{.8cm}
-   ĐỀ TÀI: XỬ LÝ VIỆC TÌM NẠP NỀN VÀ\par
-   THÔNG BÁO ĐẨY IM LẶNG\par}
+   Xử lý việc tìm nạp nền và\par
+   thông báo đẩy im lặng\par}
   \vfill
   \begin{minipage}{\linewidth}
     \fontsize{13}{18}\selectfont
     \textbf{Môn học:} IE307 -- Công nghệ lập trình đa nền tảng cho ứng dụng di động\par\medskip
     \textbf{Giảng viên hướng dẫn:} ThS. Phạm Nhật Duy\par\medskip
     \textbf{Thực hiện bởi nhóm 4, bao gồm:}\par\medskip
-    \begin{tabularx}{\linewidth}{@{\hspace{.6cm}}X p{3.6cm}p{3.5cm}@{}}
-      \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Vai trò} \\
-      Lê Thị Thùy Trang & 23521627 & Thành viên \\
-      Nguyễn Thanh Trí & 23521645 & Trưởng nhóm \\
-      Trần Minh Hoài Tâm & 23521394 & Thành viên \\
-      Nguyễn Quốc Trung & 23521680 & Thành viên \\
-      Phạm Hoàng Vinh & 23521793 & Thành viên \\
-      Nguyễn Minh Tuấn & 23521720 & Thành viên
+    \begin{tabularx}{\linewidth}{|X|l|l|}
+      \hline\textbf{Họ và tên} & \textbf{MSSV} & \textbf{Vai trò} \\ \hline
+      Lê Thị Thùy Trang & 23521627 & Thành viên \\ \hline
+      Nguyễn Thanh Trí & 23521645 & Trưởng nhóm \\ \hline
+      Trần Minh Hoài Tâm & 23521394 & Thành viên \\ \hline
+      Nguyễn Quốc Trung & 23521680 & Thành viên \\ \hline
+      Phạm Hoàng Vinh & 23521793 & Thành viên \\ \hline
+      Nguyễn Minh Tuấn & 23521720 & Thành viên \\ \hline
     \end{tabularx}
     \par\bigskip
     \textbf{Thời gian thực hiện:} Tháng 10 -- tháng 12 năm 2026
@@ -40,23 +34,43 @@
   \vfill
 \end{titlepage}
 \cleardoublepage
-\pagenumbering{roman}
+\setcounter{page}{2}
 \hypersetup{pageanchor=true}
+\chapter*{NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN}
+\addcontentsline{toc}{chapter}{NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN}
+\begingroup
+\setlength{\parskip}{0pt}
+\newcount\commentline
+\loop\noindent\makebox[\linewidth]{\dotfill}\par\vspace{5pt}
+\advance\commentline by 1
+\ifnum\commentline<21\repeat
+\vspace{10pt}
+\begin{flushright}
+\begin{minipage}{.61\linewidth}
+\centering
+\textit{…………, ngày …… tháng …… năm 2026}\par\medskip
+\textbf{Người nhận xét}\par
+\textit{(Ký tên và ghi rõ họ tên)}
+\end{minipage}
+\end{flushright}
+\endgroup
+\clearpage
 
 \begingroup
 \setlength{\parskip}{0pt}
-\fontsize{11}{13}\selectfont
+\fontsize{13}{16}\selectfont
+\phantomsection
+\addcontentsline{toc}{chapter}{MỤC LỤC}
 \tableofcontents
 \endgroup
 \clearpage
-\chapter*{DANH SÁCH HÌNH, BẢNG}
-\addcontentsline{toc}{chapter}{DANH SÁCH HÌNH, BẢNG}
-\makeatletter
-\section*{Danh sách hình}
-\@starttoc{lof}
-\section*{Danh sách bảng}
-\@starttoc{lot}
-\makeatother
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH SÁCH HÌNH ẢNH}
+\listoffigures
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH SÁCH BẢNG}
+\listoftables
 \clearpage
 \chapter*{TÓM TẮT}
 \addcontentsline{toc}{chapter}{TÓM TẮT}

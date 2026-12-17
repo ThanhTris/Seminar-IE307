@@ -3,7 +3,7 @@
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \usepackage{graphicx,xcolor,booktabs,tabularx,longtable,titlesec}
-\usepackage[font={small,it},labelsep=period]{caption}
+\usepackage[font={normalsize,it},labelsep=period]{caption}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Xử lý việc tìm nạp nền và thông báo đẩy im lặng}}
@@ -36,7 +36,7 @@
 
 \makeatletter
 \def\ps@seminar{%
-  \def\@oddhead{\small\itshape Báo cáo seminar IE307\hfil Nhóm 4}%
+  \def\@oddhead{\itshape Báo cáo seminar IE307\hfil Nhóm 4}%
   \def\@oddfoot{\hfil\thepage\hfil}%
   \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \let\ps@plain\ps@seminar
@@ -44,9 +44,13 @@
 \pagestyle{seminar}
 \newcommand{\opposource}[2]{\href{https://github.com/ThanhTris/Seminar-IE307/blob/78539fa73d4a72e18eee04ae3f2f3ef681408ae0/#1}{#2}}
 \newcommand{\oppoimage}[2]{\includegraphics[width=#1\linewidth]{../../docs/evidence/SEM-53/images/#2.png}}
+\renewcommand{\normalsize}{\fontsize{13}{17}\selectfont}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{5pt}
 \begin{document}
+\normalsize
 \input{front-matter.tex}
-\pagenumbering{arabic}
+
 \fontsize{13}{17}\selectfont
 
 \chapter{Giới thiệu đề tài}
@@ -166,20 +170,20 @@ Kết quả \texttt{validated\_locally} cho biết dữ liệu đầu vào hợp
 \subsection{Thiết kế các ca thử}
 \begin{table}[htbp]
 \centering
-\small
+\normalsize
 \caption{Điều kiện và tiêu chí quan sát của các ca E01–E06}
 \label{tab:protocol}
-\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-Ca & Điều kiện thực thi & Dấu hiệu cần đối chiếu \\
-\midrule
-E01 & PERIODIC tự nhiên, 90 phút & Ít nhất ba chu kỳ là mục tiêu quan sát. Đếm yêu cầu định kỳ mới trong cửa sổ và kiểm tra phiên bản cuối. \\
-E02 & PUSH, 120 giây từ khi máy chủ lưu bản đích & Đối chiếu lần gửi, nhận, xếp hàng và lưu bản mới. Ghi hết hạn nếu đã theo dõi đủ thời gian mà chưa lưu được bản đích. \\
-E03 & 5 phút ban đầu, 20 phút nghỉ sâu, 10 phút sau khi thoát & Chỉ cập nhật sau khi xác nhận trạng thái IDLE. Đối chiếu nhật ký từng giai đoạn. \\
-E04 & Offline 2 phút, theo dõi 30 phút PERIODIC hoặc 5 phút PUSH sau nối lại & Cập nhật khi mất mạng. Kiểm tra thời điểm lưu sau khi có mạng trở lại. \\
-E05 & PUSH, ba tình huống, 15 phút mỗi lượt & Kiểm tín hiệu trùng, gợi ý phiên bản cũ và tín hiệu mới khi worker bận. Kiểm tra thời điểm chồng lấn và phiên bản cuối. \\
-E06 & HYBRID, 45 phút từ khi lưu bản mới & Server chủ động bỏ gửi. Xác nhận tác vụ định kỳ đã tải và lưu đúng bản đích. \\
-\bottomrule
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}X|}
+\hline
+Ca & Điều kiện thực thi & Dấu hiệu cần đối chiếu \\ \hline
+
+E01 & PERIODIC tự nhiên, 90 phút & Ít nhất ba chu kỳ là mục tiêu quan sát. Đếm yêu cầu định kỳ mới trong cửa sổ và kiểm tra phiên bản cuối. \\ \hline
+E02 & PUSH, 120 giây từ khi máy chủ lưu bản đích & Đối chiếu lần gửi, nhận, xếp hàng và lưu bản mới. Ghi hết hạn nếu đã theo dõi đủ thời gian mà chưa lưu được bản đích. \\ \hline
+E03 & 5 phút ban đầu, 20 phút nghỉ sâu, 10 phút sau khi thoát & Chỉ cập nhật sau khi xác nhận trạng thái IDLE. Đối chiếu nhật ký từng giai đoạn. \\ \hline
+E04 & Offline 2 phút, theo dõi 30 phút PERIODIC hoặc 5 phút PUSH sau nối lại & Cập nhật khi mất mạng. Kiểm tra thời điểm lưu sau khi có mạng trở lại. \\ \hline
+E05 & PUSH, ba tình huống, 15 phút mỗi lượt & Kiểm tín hiệu trùng, gợi ý phiên bản cũ và tín hiệu mới khi worker bận. Kiểm tra thời điểm chồng lấn và phiên bản cuối. \\ \hline
+E06 & HYBRID, 45 phút từ khi lưu bản mới & Server chủ động bỏ gửi. Xác nhận tác vụ định kỳ đã tải và lưu đúng bản đích. \\ \hline
+
 \end{tabularx}
 \end{table}
 
@@ -199,17 +203,17 @@ Bảng~\ref{tab:e01} trình bày ba lượt E01 ngày 20/11. Mục tiêu quan s�
 
 \begin{table}[htbp]
 \centering
-\small
+\normalsize
 \caption{Ba pilot E01 ngày 20/11 theo manifest và Android elapsed}
 \label{tab:e01}
-\begin{tabularx}{\textwidth}{@{}p{2.7cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-Lượt & Trạng thái nguồn & Quan sát \\
-\midrule
-OPPO run-03 & COMPLETED / SUCCESS / VALID & 5 chu kỳ trong 90 phút. Apply v5 tại 930\,021 ms từ đầu cửa sổ Android elapsed. Tuyến ADB reverse, cấp nguồn USB. \\
-OPPO run-02 & ABORTED / UNKNOWN / INVALID & App lên tiền cảnh và thiếu mốc mở. Số chu kỳ trong cửa sổ để trống. \\
-Emulator 8d5816 & COMPLETED / SUCCESS / VALID & 2 chu kỳ, dưới mục tiêu 3. Tuyến host gateway được phân nhóm riêng với host HTTP của loạt cũ. \\
-\bottomrule
+\begin{tabularx}{\textwidth}{|p{2.7cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}X|}
+\hline
+Lượt & Trạng thái nguồn & Quan sát \\ \hline
+
+OPPO run-03 & COMPLETED / SUCCESS / VALID & 5 chu kỳ trong 90 phút. Apply v5 tại 930\,021 ms từ đầu cửa sổ Android elapsed. Tuyến ADB reverse, cấp nguồn USB. \\ \hline
+OPPO run-02 & ABORTED / UNKNOWN / INVALID & App lên tiền cảnh và thiếu mốc mở. Số chu kỳ trong cửa sổ để trống. \\ \hline
+Emulator 8d5816 & COMPLETED / SUCCESS / VALID & 2 chu kỳ, dưới mục tiêu 3. Tuyến host gateway được phân nhóm riêng với host HTTP của loạt cũ. \\ \hline
+
 \end{tabularx}
 \end{table}
 
@@ -223,7 +227,7 @@ Trong bộ thí nghiệm, E02 và E05 trên thiết bị vẫn ở trạng thái
 \subsection{Phân biệt kết quả minh họa và số liệu thí nghiệm}
 Ngày 17/12, nhóm xác nhận tín hiệu FCM đến điện thoại. Mã thông điệp ở phía nhận khớp với phía gửi. Nhật ký trên điện thoại ghi nhận tác vụ có nguồn PUSH đã tải và lưu phiên bản 2.
 
-Để đưa một lượt vào thí nghiệm E02, nhóm cần mở cửa sổ quan sát 120 giây từ thời điểm máy chủ ghi bản đích, quy đổi thời điểm đó về đồng hồ thiết bị với sai số đã xác minh và theo dõi cả các lượt không thành công. Trong buổi ghi hình, đồng hồ máy tính và điện thoại chưa được kiểm soát cho mục đích đo. Nhóm giữ nguyên 23 lượt thử sơ bộ và không tính độ trễ từ lúc gửi đến lúc lưu dựa trên đoạn phim.
+Để đưa một lượt vào thí nghiệm E02, nhóm cần mở cửa sổ quan sát 120 giây từ thời điểm máy chủ ghi bản đích, quy đổi thời điểm đó về đồng hồ thiết bị với sai số đã xác minh và theo dõi cả các lượt không thành công. Trong buổi ghi hình, đồng hồ máy tính và điện thoại chưa được kiểm soát cho mục đích đo. Nhóm giữ nguyên 23 lượt thử sơ bộ và không tính độ trễ từ lúc gửi đến lúc lưu trong buổi minh họa.
 
 \section{Minh họa chức năng và thành phần chính}
 \label{sec:architecture}
@@ -331,7 +335,7 @@ Hình~\ref{fig:oppo-timeline} đặt năm mốc bắt đầu worker của OPPO r
 \source{docs/evidence/SEM-41/SCHEDULER_OBSERVER_AUDIT.json}{Audit collector} · \source{docs/evidence/SEM-39/CORE_CASES.md}{Kiểm version guard} · \source{docs/evidence/SEM-42/CHECKS.md}{Evidence thiết bị}.
 
 \clearpage
-\section{Video demo}
+\section{Đồng bộ bảng tin trên OPPO Find X9}
 \input{oppo-demo.tex}
 
 \chapter{Kết luận và khuyến nghị}

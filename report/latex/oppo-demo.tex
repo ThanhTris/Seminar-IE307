@@ -1,4 +1,4 @@
-Video dài 2 phút 14 giây, ghi trên OPPO Find X9 chạy Android 17 ngày 17/12/2026. Nhóm giữ nguyên dữ liệu giữa ba lượt để người xem theo dõi bảng tin từ phiên bản 1 đến phiên bản 4. Điện thoại đang sạc qua USB, có Google Play services và dùng bản cài tích hợp Firebase. Ứng dụng và máy chủ cùng lấy từ mã nguồn \texttt{0e30546}. \opposource{release/VIDEO_MANIFEST.json}{Thông tin bản quay} · \opposource{docs/evidence/SEM-53/OPPO_2026-12-17.md}{Nhật ký trên OPPO}.
+Ngày 17/12/2026, nhóm chạy ứng dụng trên OPPO Find X9 dùng Android 17. Nhóm giữ nguyên dữ liệu giữa ba lượt để người xem theo dõi bảng tin từ phiên bản 1 đến phiên bản 4. Điện thoại đang sạc qua USB, có Google Play services và dùng bản cài tích hợp Firebase. Ứng dụng và máy chủ cùng lấy từ mã nguồn \texttt{0e30546}. \opposource{docs/evidence/SEM-53/OPPO_2026-12-17.md}{Nhật ký trên OPPO}.
 
 \subsection{Thông báo đẩy im lặng đưa lịch thi lên điện thoại}
 Lúc 14:02:11, nhóm đồng bộ thủ công để lưu bản 1 rồi đưa ứng dụng về nền. Phía gửi chuyển một thông điệp chỉ chứa dữ liệu, có mức ưu tiên thường, qua FCM. Khi mở lại ứng dụng, người dùng thấy mục Lịch thi giữa kỳ ở đầu danh sách. Trong Nhật ký, dòng Push im lặng nằm phía trên dòng Bấm tay, cho thấy hai lượt có nguồn khác nhau.
@@ -15,26 +15,26 @@ Lúc 14:02:11, nhóm đồng bộ thủ công để lưu bản 1 rồi đưa ứ
 
 \clearpage
 \subsection{Đối chiếu tín hiệu với lần lưu bản tin}
-Trong thời gian ứng dụng ở nền, màn hình không hiển thị các bước xử lý. Video ghép các đoạn ghi trước và sau thao tác với phần trích nhật ký. Hình~\ref{fcmtimeline} dùng dữ liệu đã lưu để giải thích những gì xảy ra giữa hai lần mở ứng dụng.
+Trong thời gian ứng dụng ở nền, màn hình không hiển thị các bước xử lý. Nhóm đối chiếu trạng thái trước và sau thao tác với nhật ký lưu trong Room. Hình~\ref{fcmtimeline} dùng dữ liệu đã lưu để giải thích những gì xảy ra giữa hai lần mở ứng dụng.
 
 \begin{figure}[!ht]
 \centering
 \oppoimage{.93}{16-oppo-push-timeline}
-\caption{Khung trích video về lần gửi FCM và các sự kiện trên điện thoại}\label{fcmtimeline}
+\caption{Nhật ký minh họa lần gửi FCM và các sự kiện trên điện thoại}\label{fcmtimeline}
 \end{figure}
 
 \begin{table}[!ht]
 \centering
 \caption{Các mốc trên điện thoại trong lượt \textnormal{sem53-oppo-push-r1} theo giờ Việt Nam}
-\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
-\toprule
-Thời điểm & Sự kiện & Ý nghĩa \\
-\midrule
-14:02:54.152 & \texttt{push\_received} & Ứng dụng nhận tín hiệu khi ở nền. \\
-14:02:54.221 & \texttt{work\_started} & Android cho phép tác vụ PUSH chạy khi máy còn giữ bản 1. \\
-14:02:54.238 & HTTP 200 & Máy chủ trả nội dung phiên bản 2. \\
-14:02:54.245 & \texttt{snapshot\_applied} & Ứng dụng lưu phiên bản 2 vào Room. \\
-\bottomrule
+\begin{tabularx}{\linewidth}{|l|l|>{\raggedright\arraybackslash}X|}
+\hline
+Thời điểm & Sự kiện & Ý nghĩa \\ \hline
+
+14:02:54.152 & \texttt{push\_received} & Ứng dụng nhận tín hiệu khi ở nền. \\ \hline
+14:02:54.221 & \texttt{work\_started} & Android cho phép tác vụ PUSH chạy khi máy còn giữ bản 1. \\ \hline
+14:02:54.238 & HTTP 200 & Máy chủ trả nội dung phiên bản 2. \\ \hline
+14:02:54.245 & \texttt{snapshot\_applied} & Ứng dụng lưu phiên bản 2 vào Room. \\ \hline
+
 \end{tabularx}
 \end{table}
 
