@@ -387,14 +387,26 @@ Với bảng tin có thể chấp nhận cập nhật muộn, nhóm đề xuất
 
 Bước tiếp theo là xác nhận bản cài đủ điều kiện đo và kiểm tra đồng hồ trước mỗi lượt. Trước hết, chạy E02 và nối từng tín hiệu từ máy chủ đến lần lưu bản tin bằng mã định danh. Tiếp theo, chạy E05-C để kiểm tra tình huống bản mới xuất hiện khi tác vụ trước chưa kết thúc. Khi so sánh độ trễ, cần kiểm soát chênh lệch đồng hồ và giữ ổn định điều kiện mạng, nguồn điện và bản cài giữa các lượt.
 
+\renewcommand{\bibsection}{%
+  \chapter*{\bibname}%
+  \addcontentsline{toc}{chapter}{\bibname}}
+\bibliographystyle{plainnat}
+\bibliography{../../research/references}
+
 \appendix
 \renewcommand{\chapterdisplaynumber}{\thechapter}
 \chapter[BẢNG PHÂN CÔNG CÔNG VIỆC]{Bảng phân công công việc}
 Bảng tổng hợp 45 đầu việc của nhóm 4 theo \source{docs/TEAM_ASSIGNMENTS.md}{TEAM\_ASSIGNMENTS} và \source{tasks/catalog.json}{catalog}. Các công việc được nhóm theo từng thành viên và phạm vi phụ trách.
 \input{assignments.tex}
 
-\clearpage
-\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
-\bibliographystyle{plainnat}
-\bibliography{../../research/references}
+\chapter[LIÊN KẾT DỰ ÁN]{Liên kết dự án}
+\section*{Kho mã nguồn trên GitHub}
+Kho mã nguồn chứa ứng dụng Android, máy chủ bảng tin, công cụ phân tích nhật ký và tài liệu hướng dẫn triển khai. Để chạy lại hệ thống, bắt đầu từ tệp \texttt{README.md} tại thư mục gốc của dự án.
+
+\noindent\url{https://github.com/ThanhTris/Seminar-IE307}
+
+\section*{Thư mục Google Drive của nhóm}
+Giảng viên có thể mở thư mục dưới đây bằng tài khoản đã được cấp quyền để xem các tài liệu nhóm chia sẻ cho buổi seminar.
+
+\noindent\url{https://drive.google.com/drive/folders/1a84aZ9cDOT-CLsB8NLsL3WZ8GdSCNZk5?usp=drive_link}
 \end{document}

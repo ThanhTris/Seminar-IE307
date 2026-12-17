@@ -1,6 +1,6 @@
 # Biên dịch báo cáo Seminar IE307
 
-`main.tex` dùng bố cục LaTeX chuyển từ mẫu Word. `front-matter.tex` gồm trang bìa, mục lục, danh sách hình và bảng, cùng phần tóm tắt. Nội dung theo bố cục ba chương của seminar, có phụ lục phân công và tài liệu tham khảo. Biên dịch từ cùng checkout để Tectonic đọc các tệp nguồn trong `report/latex/` và `research/references.bib`.
+`main.tex` dùng bố cục LaTeX chuyển từ mẫu Word. `front-matter.tex` gồm trang bìa, mục lục, danh sách hình và bảng, cùng phần tóm tắt. Sau ba chương là tài liệu tham khảo từ BibTeX, Phụ lục A về phân công và Phụ lục B chứa liên kết GitHub và Google Drive. Sửa các liên kết tại cuối `main.tex`. Biên dịch từ cùng checkout để Tectonic đọc ảnh trong các thư mục docs và slides cùng thư viện tài liệu research/references.bib.
 
 ## Build trên Windows
 
