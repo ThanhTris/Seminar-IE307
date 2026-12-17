@@ -1,6 +1,16 @@
 # SEM-53 — Quy trình tái lập demo
 
-**Tình trạng:** Ngày 12/12/2026 đã quay PERIODIC và HYBRID playback trên APK demo; PUSH chỉ có đoạn kiểm hợp đồng vì chưa cấu hình Firebase; chưa upload Drive. Kết quả từng bước ghi tại [CHECKS](CHECKS.md).
+**Tình trạng:** Ngày 17/12/2026 đã quay PUSH thật, PERIODIC và HYBRID trên OPPO Find X9 ([ghi chép](OPPO_2026-12-17.md)); chưa upload Drive. Lượt emulator ngày 12/12/2026 giữ bên dưới. Kết quả từng bước ghi tại [CHECKS](CHECKS.md).
+
+## Các bước trên điện thoại thật có push (17/12/2026)
+
+1. Đặt `android/app/google-services.json` (đã git-ignore) rồi `assembleDebug`; lưu khóa service account ngoài Git.
+2. Cài APK, cắm USB, `adb reverse tcp:3000 tcp:3000`, chạy server với `STORE_DIR` riêng.
+3. Mở app đến khi token `READY`, chép token bằng `run-as` vào `.local/`, chỉ ghi fingerprint. Xem [PUSH](../../PUSH.md) và [FCM sender](../../setup/FCM_SENDER.md).
+4. PUSH: chọn **Chỉ push**, đưa app về nền, `npm run update -- … --mode PUSH`, rồi `npm run send-push -- --send …`; đợi tối đa 120 giây và kiểm `push_received`, `snapshot_applied`.
+5. PERIODIC và HYBRID: như các bước 3–4 bên dưới, đổi device alias.
+
+Bàn phím Gboard tiếng Việt (Telex) có thể đổi chữ khi gõ run ID; kiểm lại ID trước khi chọn chế độ.
 
 ## Các bước đã chạy ngày 12/12/2026
 
