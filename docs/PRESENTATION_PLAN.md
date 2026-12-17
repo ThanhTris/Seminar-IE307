@@ -1,42 +1,21 @@
-# Dàn ý thuyết trình 15 phút — Chủ đề 12
+# Dàn ý thuyết trình 10 phút — Chủ đề 12
 
-Đây là kế hoạch nội dung, chưa phải bộ slide hoàn chỉnh hoặc kết quả demo. Mục tiêu: người nghe hiểu trigger → hệ điều hành → worker → dữ liệu, rồi thấy bằng chứng và giới hạn.
+Buổi trình bày 10 phút gồm cả hỏi đáp, một người nói, demo bằng video. Mục tiêu: người nghe hiểu trigger → hệ điều hành → worker → dữ liệu, rồi thấy bằng chứng và giới hạn.
 
-## Phân bổ chính xác 15 phút
+## Phân bổ
 
-| Mốc | Thời lượng | Nội dung / slide | Thông điệp và bằng chứng |
+| Mốc | Thời lượng | Slide | Thông điệp và bằng chứng |
 |---|---:|---|---|
-| 00:00–00:45 | 0:45 | 1. Bài toán bảng tin | Khi app không mở, làm sao dữ liệu mới đến cache? |
-| 00:45–02:00 | 1:15 | 2. Hai cách kích hoạt | Định kỳ chủ động hỏi server; push báo cần kiểm tra dữ liệu |
-| 02:00–04:00 | 2:00 | 3. Cơ chế fetch nền | Scheduler, constraints, worker; một timeline thực của periodic |
-| 04:00–06:00 | 2:00 | 4. Cơ chế silent push | Server/FCM/callback/work; phân biệt notification và data-only v1 |
-| 06:00–07:00 | 1:00 | 5. Kiến trúc demo | Cùng sync engine, version guard và ba mode; một sơ đồ |
-| 07:00–11:00 | 4:00 | 6. Demo | Kiểm payload hoặc gửi FCM khi đã chạy thử E02. Phát lại log periodic và hybrid có nhãn pilot |
-| 11:00–12:45 | 1:45 | 7. Kết quả thực nghiệm | 8 pilot hợp lệ trong 20 lần thử SEM-41. E01 có 5 chu kỳ trong 90 phút. Tập chính 0 lượt, OPPO chưa đo |
-| 12:45–14:00 | 1:15 | 8. Lập luận và lựa chọn | Hai nghiên cứu hỗ trợ giả thuyết; kết quả nào phù hợp/khác và vì sao |
-| 14:00–15:00 | 1:00 | 9. Kết luận | Dùng khi nào, hạn chế nào, cách phục hồi; nguồn và repo ở chân slide |
+| 00:00–00:40 | 0:40 | 1. Bài toán bảng tin | Khi app ở nền, bản tin mới đến máy thế nào? |
+| 00:40–02:00 | 1:20 | 2. Hai cách kích hoạt, một đường cập nhật | Định kỳ và push dùng chung worker, ETag/304, Room |
+| 02:00–03:10 | 1:10 | 3. Android quyết định lúc worker chạy | Timeline E01 trên OPPO |
+| 03:10–04:20 | 1:10 | 4. Silent push: bốn mốc | Gửi, nhận, chạy, lưu |
+| 04:20–06:05 | 1:45 | 5. Demo | Video OPPO ngày 17/12, [kịch bản](../slides/DEMO_SCRIPT.md) |
+| 06:05–07:20 | 1:15 | 6. Kết quả và giới hạn | 10/23 pilot hợp lệ, 0/33 main, kiểm thử triển khai |
+| 07:20–08:00 | 0:40 | 7. Chọn cơ chế | Chọn theo độ mới cần thiết |
+| 08:00–10:00 | 2:00 | Hỏi đáp | Mở slide phụ lục khi cần |
 
-Nếu giảng viên tính cả hỏi đáp trong 15 phút: dùng biến thể 13 phút trình bày + 2 phút hỏi đáp; rút mỗi phần cơ chế 30 giây, demo 30 giây và kết quả 30 giây. Phương án chính hiện là 15 phút trình bày gồm demo theo xác nhận của người dùng.
-
-## Phân vai trình bày đề xuất
-
-| Phần theo lịch phía trên | Người trình bày |
-|---|---|
-| Mở bài 00:00–00:45 | Trí |
-| Hai cách kích hoạt 00:45–02:00 | Trung |
-| Periodic 02:00–04:00 | Trung |
-| Silent push 04:00–06:00 | Trang |
-| Kiến trúc 06:00–07:00 | Tâm |
-| Demo 07:00–11:00 | Trang dẫn toàn bộ; Trí thao tác thiết bị và mở log/video dự phòng |
-| Kết quả 11:00–12:45 | Vinh |
-| Đối chiếu nghiên cứu 12:45–14:00 | Tuấn |
-| Kết luận 14:00–15:00 | Tuấn |
-
-Gộp thành 7 lượt nói liên tục: Trí → Trung → Trang → Tâm → Trang (demo) → Vinh → Tuấn. Chỉ có 6 lần chuyển người; dành 5 giây mỗi lần ngay trong khung thời gian đã chia, tổng 30 giây chuyển tiếp và tối đa 14 phút 30 giây nội dung. Trang dẫn cả periodic/Doze trong demo để không đổi người giữa thao tác. Không thêm thời gian giới thiệu thành viên. Đây là phân vai nói, không thay phân công triển khai trong [TEAM_ASSIGNMENTS](TEAM_ASSIGNMENTS.md).
-
-## Kịch bản demo 4 phút
-
-Trang dẫn, Trí thao tác. Dùng chung [kịch bản theo từng mốc](../slides/DEMO_SCRIPT.md). Trước khi có lượt E02 thật, dùng lệnh kiểm payload và ghi rõ trạng thái silent push. Phần phát lại dùng log E01 và E06 của SEM-41. Khi đã kiểm được luồng FCM, thay phần kiểm payload bằng gửi thật trong cùng khung 60 giây. Chờ tối đa 30 giây trên sân khấu rồi chuyển sang bản ghi đã có. [Bằng chứng từng lượt](../experiments/SUMMARY.md)
+Khung giờ là phân bổ dự kiến, chưa được bấm giờ khi diễn tập. Lời nói của từng slide ở [SPEAKER_NOTES](../slides/SPEAKER_NOTES.md).
 
 ## Những điều phải nhìn thấy trong evidence
 
@@ -60,4 +39,4 @@ Trang dẫn, Trí thao tác. Dùng chung [kịch bản theo từng mốc](../sli
 
 ## Bộ tài liệu cuối
 
-SEM-50 (Tuấn) bàn giao báo cáo LaTeX/PDF, CLAIMS và bibliography; SEM-51 (Tuấn) bàn giao PPTX/PDF/notes. SEM-52 (Trung) giao APK/runbook; SEM-53 (Trí) tái lập và video demo trên Drive; SEM-54 (Tuấn) ghi diễn tập; SEM-55 (Tuấn) chốt manifest và file ZIP nộp. Yêu cầu nộp của giảng viên ở [SUBMISSION_REQUIREMENTS.md](SUBMISSION_REQUIREMENTS.md). Mỗi task chỉ một người thực hiện. Phụ lục dành cho sơ đồ chi tiết, metadata, payload đã loại token và tài liệu API mới; không nhồi vào 15 phút.
+SEM-50 (Tuấn) bàn giao báo cáo LaTeX/PDF, CLAIMS và bibliography; SEM-51 (Tuấn) bàn giao PPTX/PDF/notes. SEM-52 (Trung) giao APK/runbook; SEM-53 (Trí) tái lập và video demo trên Drive; SEM-54 (Tuấn) ghi diễn tập; SEM-55 (Tuấn) chốt manifest và file ZIP nộp. Yêu cầu nộp của giảng viên ở [SUBMISSION_REQUIREMENTS.md](SUBMISSION_REQUIREMENTS.md). Mỗi task chỉ một người thực hiện. Phụ lục dành cho sơ đồ chi tiết, metadata, payload đã loại token và tài liệu API mới; không nhồi vào phần nói chính.

@@ -24,3 +24,20 @@ Tuấn (`mtuan2491`), 09/12/2026. Nhánh `codex/SEM-51-seminar-deck` từ `main`
 - Phần Định kỳ được tổng hợp từ [tài liệu PERIODIC](../../PERIODIC.md) và kế hoạch trình bày. Trung cần duyệt lời dẫn cho slide 2–3 trong lần diễn tập.
 - E02 đầu cuối còn thiếu Firebase. Dùng phương án kiểm hợp đồng và phát lại log pilot có sẵn. Video dự phòng từ SEM-53 chưa bàn giao và phần chạy demo thực tế để SEM-54 kiểm. [PR SEM-53 #34](https://github.com/ThanhTris/Seminar-IE307/pull/34)
 - Tham chiếu báo cáo theo [Draft PR SEM-50 #38](https://github.com/ThanhTris/Seminar-IE307/pull/38). Bộ slide, PDF và ghi chú đã có để SEM-54 dùng diễn tập và SEM-55 chuẩn bị đóng gói.
+
+## Cập nhật 17/12/2026: rút còn 10 phút
+
+Trí (`ThanhTris`). Buổi trình bày là 10 phút gồm hỏi đáp, một người nói, demo bằng video. Mục này thay cho đầu ra và các dòng thời lượng, demo ở trên; phần trên giữ làm lịch sử.
+
+- PPTX: SHA-256 `51a05925be9fcdc31c6be7d832fe0931fc9c127a5ad05607d1e0d2d818f04088`
+- PDF: SHA-256 `642f94fd6f1ebb2121299d338f5bb7b4643ae821d2dc994a23d19c34fc7c733b`
+- Video demo (ngoài Git): `sem53-demo-10min.mp4`, SHA-256 `709f88c2ef739fe6aea0489bd8c23bbb5e498dc3cce0bac2d0c76bf898c7b131`
+
+| Kiểm tra | Kết quả thực tế | Trạng thái |
+| --- | --- | --- |
+| Dựng và xuất | Sửa PPTX cũ bằng script python-pptx (không đưa vào repo), xuất PDF bằng PowerPoint. 8 trang gồm 7 slide và 1 phụ lục. Đã xem hình từng trang | Pass |
+| Số liệu mới | Mốc OPPO 17/12 (14:02:54.152 → 14:02:54.245; đăng ký 14:05, chạy 14:20) lấy từ `docs/evidence/SEM-53/OPPO_2026-12-17.md` trong PR #42. Mỗi chế độ một lượt, máy đang sạc | Pass cho nội dung |
+| Video | 88 giây, H.264, đã xem tờ khung hình | Pass |
+| Thời lượng | Phân bổ 8:00 cho 7 slide. Ước tính từ độ dài lời dẫn và video | Ước tính, chưa bấm giờ |
+| Diễn tập | Chưa chạy. [SEM-54](../../../tasks/backlog/SEM-54.md) | Not run |
+
