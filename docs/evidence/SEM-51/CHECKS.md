@@ -45,8 +45,8 @@ Trí (`ThanhTris`). Buổi trình bày là 10 phút gồm hỏi đáp, một ng�
 
 Trí (`ThanhTris`). Bài nói mới của Trí thay cho dàn 17/12: kể chuyện đọc tin lúc mất mạng không chuông, ba cách và ba demo A/B/C bằng ảnh chụp. Deck dựng lại 7 slide và 1 phụ lục; mục này thay các mục trước về đầu ra, thời lượng và demo.
 
-- PPTX: SHA-256 `914731be…`
-- PDF: SHA-256 `3dadcad0…`
+- PPTX: SHA-256 `914731be…8577`
+- PDF: SHA-256 `3dadcad0…638c`
 - Ảnh và giờ demo: `docs/evidence/SEM-56/` trong PR app "Tin tức" (ảnh cũng được nhúng sẵn trong PPTX).
 
 | Kiểm tra | Kết quả thực tế | Trạng thái |
