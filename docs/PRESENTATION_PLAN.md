@@ -11,7 +11,7 @@ Buổi trình bày 10 phút gồm cả hỏi đáp, một người nói, demo b�
 | 1:40–3:00 | 1:20 | 3. Cách 1, tự hẹn giờ đi hỏi + Demo A | Tối thiểu 15 phút, Mendeley 96.792/100.000, OPPO 90 phút |
 | 3:00–4:25 | 1:25 | 4. Cách 2, tín hiệu ngầm + Demo B | Bốn bước: đồng ý gửi, nhận, được chạy, lưu |
 | 4:25–4:55 | 0:30 | 5. Cách 3, tín hiệu đến bình thường + Demo C phần 1 | Kết hợp: có tín hiệu thì lấy bài ngay |
-| 4:55–5:35 | 0:40 | 6. Cách 3, tín hiệu lỗi, lịch chạy bù + Demo C phần 2 | Lưới an toàn; ngủ sâu hay buộc dừng thì cả hai chờ |
+| 4:55–5:35 | 0:40 | 6. Cách 3, tín hiệu không đến, lịch hẹn giờ lấy bù + Demo C phần 2 | Lưới an toàn; ngủ sâu hay buộc dừng thì cả hai chờ |
 | 5:35–6:40 | 1:05 | 7. Ưu và nhược điểm | Bảng 3 cách |
 | 6:40–7:30 | 0:50 | 8. Làm app thì chọn cách nào | Ba thẻ ví dụ |
 | 7:30–10:00 | 2:30 | Hỏi đáp | Mở slide phụ lục khi cần |

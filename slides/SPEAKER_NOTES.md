@@ -9,7 +9,7 @@ Một người nói, khoảng 7:30 cho phần trình bày, còn lại dành cho 
 | 3 | 1:40–3:00 | Cách 1: tự hẹn giờ đi hỏi + Demo A |
 | 4 | 3:00–4:25 | Cách 2: tín hiệu ngầm, không chuông + Demo B |
 | 5 | 4:25–4:55 | Cách 3: kết hợp cả hai, tín hiệu đến bình thường + Demo C phần 1 |
-| 6 | 4:55–5:35 | Cách 3: khi tín hiệu bị lỗi, lịch chạy bù + Demo C phần 2 |
+| 6 | 4:55–5:35 | Cách 3: nếu tín hiệu không đến, lịch hẹn giờ lấy bù + Demo C phần 2 |
 | 7 | 5:35–6:40 | So sánh ưu và nhược điểm |
 | 8 | 6:40–7:30 | Làm app thì chọn cách nào? |
 | Phụ lục | khi có câu hỏi | Hỏi đáp |
@@ -64,11 +64,11 @@ Vì vậy, trong 4 bước này nếu một bước nào đó không thực hi�
 "Ở demo Cách 3, phần đầu: máy bật chế độ kết hợp ở Bản 3. Lúc 23:36:52, server đăng Bản 4 và gửi tín hiệu ngầm, máy nhận tín hiệu và lưu Bản 4 lúc 23:36:54."
 [Giờ thật: đăng ký lịch 23:35:27 (lượt đầu giữ Bản 3); Bản 4: laptop 23:36:52, máy lưu 23:36:54. Hai đồng hồ chưa đồng bộ nên không nói độ trễ.]
 
-## Slide 6. Cách 3: khi tín hiệu bị lỗi, lịch chạy bù + Demo C phần 2 (4:55–5:35)
+## Slide 6. Cách 3: nếu tín hiệu không đến, lịch hẹn giờ lấy bù + Demo C phần 2 (4:55–5:35)
 
 Còn nếu tín hiệu bị sót hoặc thất lạc, lịch hẹn giờ sẽ đứng phía sau làm lưới an toàn, tự đi lấy bài về bù lại.
 [Lời dẫn demo]
-"Bây giờ giả lập mất tín hiệu: lúc 23:37:28, server đăng Bản 5 nhưng nhóm cố ý không gửi tín hiệu ngầm. Máy chưa đổi ngay, nhưng đến 23:50:27, lịch hẹn giờ tự chạy và kéo được Bản 5 về bù lại."
+"Bây giờ giả lập tín hiệu bị mất: lúc 23:37:28, server đăng Bản 5 nhưng nhóm cố tình KHÔNG gửi tín hiệu ngầm, bằng một công tắc trên server, để giả lập tín hiệu bị mất hoặc thất lạc. Máy không hề biết có Bản 5 nên chưa đổi, nhưng đến 23:50:27, lịch hẹn giờ tự chạy và kéo được Bản 5 về bù lại."
 Tuy nhiên, kết hợp không phải phép màu: nếu điện thoại đang ngủ sâu ở chế độ tiết kiệm pin, hoặc chúng ta tự tay bấm buộc dừng ứng dụng trong phần Cài đặt, thì cả hai cách đều phải chờ. Kết hợp chỉ giúp tăng cơ hội đồng bộ khi một đường gặp sự cố và Android cho phép chạy.
 [Giờ thật: Bản 5 đăng 23:37:28 không gửi tín hiệu, Android tự chạy và lưu 23:50:27, khoảng 15 phút sau khi đăng ký lịch 23:35:27.]
 
