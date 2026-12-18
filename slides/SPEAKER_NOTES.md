@@ -8,10 +8,11 @@ Một người nói, khoảng 7:30 cho phần trình bày, còn lại dành cho 
 | 2 | 0:50–1:40 | Mất mạng vẫn đọc được: nhờ cuốn sổ trong máy |
 | 3 | 1:40–3:00 | Cách 1: tự hẹn giờ đi hỏi + Demo A |
 | 4 | 3:00–4:25 | Cách 2: tín hiệu ngầm, không chuông + Demo B |
-| 5 | 4:25–5:35 | Cách 3: kết hợp cả hai + Demo C |
-| 6 | 5:35–6:40 | So sánh ưu và nhược điểm |
-| 7 | 6:40–7:30 | Làm app thì chọn cách nào? |
-| 8 | khi có câu hỏi | Phụ lục hỏi đáp |
+| 5 | 4:25–4:55 | Cách 3: kết hợp cả hai, tín hiệu đến bình thường + Demo C phần 1 |
+| 6 | 4:55–5:35 | Cách 3: khi tín hiệu bị lỗi, lịch chạy bù + Demo C phần 2 |
+| 7 | 5:35–6:40 | So sánh ưu và nhược điểm |
+| 8 | 6:40–7:30 | Làm app thì chọn cách nào? |
+| Phụ lục | khi có câu hỏi | Hỏi đáp |
 
 ## Slide 1. Đọc tin lúc mất mạng, không reo chuông (0:00–0:50)
 
@@ -56,16 +57,22 @@ Vì vậy, trong 4 bước này nếu một bước nào đó không thực hi�
 "Ở demo Cách 2: máy đang ở Bản 2 và thoát ra màn hình chính. Khi server đăng Bản 3 và gửi tín hiệu ngầm, các bạn thấy thanh thông báo phía trên không có thông báo nào từ app. Nhưng mở app lên là có ngay Bản 3 cùng 4 bước đã hoàn tất. Mình lưu ý nhỏ: đoạn này quay lúc máy đang cắm sạc nên chỉ để minh họa cách hoạt động, không phải khẳng định cách này lúc nào cũng nhanh."
 [Giờ thật: server đăng Bản 3 lúc 23:34:47 giờ laptop; máy ghi nhận tín hiệu và lưu Bản 3 lúc 23:34:50 giờ máy; trước đó ô "Có tín hiệu" còn xám. Hai đồng hồ chưa đồng bộ nên không nói độ trễ.]
 
-## Slide 5. Cách 3: kết hợp cả hai + Demo C (4:25–5:35)
+## Slide 5. Cách 3: kết hợp cả hai, tín hiệu đến bình thường + Demo C phần 1 (4:25–4:55)
 
-Để giải quyết nhược điểm của cả hai cách trên, chúng ta dùng Cách 3: kết hợp cả hai lại — bật song song tín hiệu ngầm và lịch hẹn giờ định kỳ.
-Bình thường có tín hiệu ngầm thì app lấy bài sớm; còn nếu tín hiệu bị sót hoặc thất lạc, lịch hẹn giờ sẽ đứng phía sau làm lưới an toàn, tự đi lấy bài về bù lại.
-Tuy nhiên, kết hợp không phải phép màu: nếu điện thoại đang ngủ sâu ở chế độ tiết kiệm pin, hoặc chúng ta tự tay bấm buộc dừng ứng dụng trong phần Cài đặt, thì cả hai cách đều phải chờ. Kết hợp chỉ giúp tăng cơ hội đồng bộ khi một đường gặp sự cố và Android cho phép chạy.
+Để giải quyết nhược điểm của cả hai cách trên, chúng ta dùng Cách 3: kết hợp cả hai lại — bật song song tín hiệu ngầm và lịch hẹn giờ định kỳ. Bình thường có tín hiệu ngầm thì app lấy bài sớm.
 [Lời dẫn demo]
-"Ở demo Cách 3: máy bật chế độ kết hợp ở Bản 3. Lúc 23:36:52, server đăng Bản 4 và gửi tín hiệu ngầm, máy nhận tín hiệu và lưu Bản 4 lúc 23:36:54. Sau đó, lúc 23:37:28, server đăng Bản 5 nhưng nhóm cố ý không gửi tín hiệu ngầm để giả lập lỗi mất tín hiệu. Máy chưa đổi ngay, nhưng đến 23:50:27, lịch hẹn giờ tự chạy và kéo được Bản 5 về bù lại."
-[Giờ thật: đăng ký lịch 23:35:27 (lượt đầu giữ Bản 3). Bản 4 có tín hiệu: laptop 23:36:52, máy lưu 23:36:54. Bản 5 bỏ gửi tín hiệu: đăng 23:37:28, Android tự chạy và lưu 23:50:27, khoảng 15 phút sau khi đăng ký. Hai đồng hồ chưa đồng bộ nên không nói độ trễ.]
+"Ở demo Cách 3, phần đầu: máy bật chế độ kết hợp ở Bản 3. Lúc 23:36:52, server đăng Bản 4 và gửi tín hiệu ngầm, máy nhận tín hiệu và lưu Bản 4 lúc 23:36:54."
+[Giờ thật: đăng ký lịch 23:35:27 (lượt đầu giữ Bản 3); Bản 4: laptop 23:36:52, máy lưu 23:36:54. Hai đồng hồ chưa đồng bộ nên không nói độ trễ.]
 
-## Slide 6. So sánh ưu và nhược điểm (5:35–6:40)
+## Slide 6. Cách 3: khi tín hiệu bị lỗi, lịch chạy bù + Demo C phần 2 (4:55–5:35)
+
+Còn nếu tín hiệu bị sót hoặc thất lạc, lịch hẹn giờ sẽ đứng phía sau làm lưới an toàn, tự đi lấy bài về bù lại.
+[Lời dẫn demo]
+"Bây giờ giả lập mất tín hiệu: lúc 23:37:28, server đăng Bản 5 nhưng nhóm cố ý không gửi tín hiệu ngầm. Máy chưa đổi ngay, nhưng đến 23:50:27, lịch hẹn giờ tự chạy và kéo được Bản 5 về bù lại."
+Tuy nhiên, kết hợp không phải phép màu: nếu điện thoại đang ngủ sâu ở chế độ tiết kiệm pin, hoặc chúng ta tự tay bấm buộc dừng ứng dụng trong phần Cài đặt, thì cả hai cách đều phải chờ. Kết hợp chỉ giúp tăng cơ hội đồng bộ khi một đường gặp sự cố và Android cho phép chạy.
+[Giờ thật: Bản 5 đăng 23:37:28 không gửi tín hiệu, Android tự chạy và lưu 23:50:27, khoảng 15 phút sau khi đăng ký lịch 23:35:27.]
+
+## Slide 7. So sánh ưu và nhược điểm (5:35–6:40)
 
 Nhìn lại cả 3 cách vừa xem, mỗi cách đều có ưu và nhược điểm rõ ràng:
 * Cách 1 — Tự hẹn giờ đi hỏi:
@@ -79,14 +86,14 @@ Nhìn lại cả 3 cách vừa xem, mỗi cách đều có ưu và nhược đi�
 * Nhược điểm: Hệ thống phức tạp hơn để quản lý cả hai đường, và vẫn phải tuân theo quy định tiết kiệm pin của Android — không tự vượt qua được chế độ ngủ sâu hay khi người dùng buộc dừng app.
 [Lưu ý: 'giảm số lần đi hỏi uổng' của Cách 2 là đặc điểm thiết kế, nhóm chưa đo.]
 
-## Slide 7. Làm app thì chọn cách nào? (6:40–7:30)
+## Slide 8. Làm app thì chọn cách nào? (6:40–7:30)
 
 Vậy sau này khi chúng ta tự làm một ứng dụng trên Android cần tải sẵn dữ liệu âm thầm lúc đang đóng, nên chọn cách nào?
 * Chọn Tự hẹn giờ định kỳ khi dữ liệu ít thay đổi, người dùng chờ chậm một chút cũng không sao và mình muốn hệ thống gọn nhẹ nhất — ví dụ như tải danh mục sản phẩm mới hay cập nhật dữ liệu mỗi ngày một lần.
 * Chọn Tín hiệu ngầm không chuông khi dữ liệu đổi bất chợt, muốn lấy sớm mà không làm phiền người dùng — ví dụ như app ghi chú đồng bộ giữa máy tính và điện thoại (bạn vừa sửa ghi chú trên máy tính thì điện thoại tự cập nhật ngầm theo), hoặc app nghe nhạc tự cập nhật danh sách phát bạn vừa thêm trên máy tính.
 * Chọn Kết hợp cả hai khi muốn an toàn nhất, vừa cập nhật sớm lúc thuận lợi vừa không sợ bị sót dữ liệu nếu tín hiệu gặp trục trặc — ví dụ như app đọc tin tức ngoại tuyến, app dự báo thời tiết hay app cập nhật tỷ giá, giá vàng.
 
-## Slide 8. Phụ lục hỏi đáp (khi có câu hỏi)
+## Phụ lục. Hỏi đáp hỏi đáp (khi có câu hỏi)
 
 Chỉ mở khi có câu hỏi. Nói đúng số đo ở khung trái, không nói độ trễ.
 
