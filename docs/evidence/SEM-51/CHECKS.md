@@ -29,8 +29,8 @@ Tuấn (`mtuan2491`), 09/12/2026. Nhánh `codex/SEM-51-seminar-deck` từ `main`
 
 Trí (`ThanhTris`). Buổi trình bày là 10 phút gồm hỏi đáp, một người nói, demo bằng video. Mục này thay cho đầu ra và các dòng thời lượng, demo ở trên; phần trên giữ làm lịch sử.
 
-- PPTX: SHA-256 `9274d919bc98787f22f6077fefcecd714e6a6c60f79c6080d3bd6961aed4a752`
-- PDF: SHA-256 `511a63081a98f0a199462919b9e70b51d2d2d15f04277acd6e5c27120ba673af`
+- PPTX: SHA-256 `baa16610…7735`
+- PDF: SHA-256 `17ab2e71…d361`
 - Video demo (ngoài Git): `sem53-demo-10min.mp4`, SHA-256 `709f88c2ef739fe6aea0489bd8c23bbb5e498dc3cce0bac2d0c76bf898c7b131`
 
 | Kiểm tra | Kết quả thực tế | Trạng thái |
@@ -45,14 +45,14 @@ Trí (`ThanhTris`). Buổi trình bày là 10 phút gồm hỏi đáp, một ng�
 
 Trí (`ThanhTris`). Bài nói mới của Trí thay cho dàn 17/12: kể chuyện đọc tin lúc mất mạng không chuông, ba cách và ba demo A/B/C bằng ảnh chụp. Deck dựng lại 7 slide và 1 phụ lục; mục này thay các mục trước về đầu ra, thời lượng và demo.
 
-- PPTX: SHA-256 `914731be…8577`
-- PDF: SHA-256 `3dadcad0…638c`
+- PPTX: SHA-256 `baa16610…7735`
+- PDF: SHA-256 `17ab2e71…d361`
 - Ảnh và giờ demo: `docs/evidence/SEM-56/` trong PR app "Tin tức" (ảnh cũng được nhúng sẵn trong PPTX).
 
 | Kiểm tra | Kết quả thực tế | Trạng thái |
 | --- | --- | --- |
 | Dựng và xuất | Dựng lại bằng script python-pptx (không đưa vào repo), xuất PDF bằng PowerPoint, 8 trang, đã xem hình từng trang | Pass |
-| Demo | Ba demo, mỗi demo ba ảnh, lấy từ OPPO Find X9 ngày 18/12/2026; giờ khớp `timeline_events` của app. Mỗi demo một lần chạy, máy đang cắm sạc | Pass, giới hạn nêu trong `slides/DEMO_SCRIPT.md` |
+| Demo | Ba demo (C có hai phần: có tín hiệu rồi mất tín hiệu), mỗi phần ba ảnh, lấy từ OPPO Find X9 ngày 18/12/2026; giờ khớp `timeline_events` của app. Mỗi demo một lần chạy, máy đang cắm sạc | Pass, giới hạn nêu trong `slides/DEMO_SCRIPT.md` |
 | Giới hạn | Mỗi demo một lần chạy, máy đang cắm sạc; chưa có ảnh thanh thông báo trống của demo B (thanh thông báo chứa tin nhắn cá nhân) | Đã nêu trên slide, notes và phụ lục |
 | Số đo | Slide chỉ dùng số đã có: 23 pilot (10 hợp lệ), main 0/33, E02 chưa chạy, độ trễ N/A, kiểm thử 52/7/22 (UI 7/7 chạy lại trên OPPO ngày 18/12 sau khi đổi tên app; unit 52 và server 22 chưa chạy lại) | Pass |
 | Thời lượng | Phân bổ 7:30 theo bài nói của Trí | Ước tính, chưa bấm giờ |
