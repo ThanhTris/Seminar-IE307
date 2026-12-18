@@ -29,8 +29,8 @@ Tuấn (`mtuan2491`), 09/12/2026. Nhánh `codex/SEM-51-seminar-deck` từ `main`
 
 Trí (`ThanhTris`). Buổi trình bày là 10 phút gồm hỏi đáp, một người nói, demo bằng video. Mục này thay cho đầu ra và các dòng thời lượng, demo ở trên; phần trên giữ làm lịch sử.
 
-- PPTX: SHA-256 `da3e88f2…e148`
-- PDF: SHA-256 `d88d5738…ef2b`
+- PPTX: SHA-256 `daa7450b…5045`
+- PDF: SHA-256 `e98e7ff5…9771`
 - Video demo (ngoài Git): `sem53-demo-10min.mp4`, SHA-256 `709f88c2ef739fe6aea0489bd8c23bbb5e498dc3cce0bac2d0c76bf898c7b131`
 
 | Kiểm tra | Kết quả thực tế | Trạng thái |
@@ -45,8 +45,8 @@ Trí (`ThanhTris`). Buổi trình bày là 10 phút gồm hỏi đáp, một ng�
 
 Trí (`ThanhTris`). Bài nói mới của Trí thay cho dàn 17/12: kể chuyện đọc tin lúc mất mạng không chuông, ba cách và ba demo A/B/C bằng ảnh chụp. Deck dựng lại 8 slide và 1 phụ lục; mục này thay các mục trước về đầu ra, thời lượng và demo.
 
-- PPTX: SHA-256 `da3e88f2…e148`
-- PDF: SHA-256 `d88d5738…ef2b`
+- PPTX: SHA-256 `daa7450b…5045`
+- PDF: SHA-256 `e98e7ff5…9771`
 - Ảnh và giờ demo: `docs/evidence/SEM-56/` trong PR app "Tin tức" (ảnh cũng được nhúng sẵn trong PPTX).
 
 | Kiểm tra | Kết quả thực tế | Trạng thái |
