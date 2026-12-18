@@ -1,21 +1,21 @@
 # Dàn ý thuyết trình 10 phút — Chủ đề 12
 
-Buổi trình bày 10 phút gồm cả hỏi đáp, một người nói, demo bằng video. Mục tiêu: người nghe hiểu trigger → hệ điều hành → worker → dữ liệu, rồi thấy bằng chứng và giới hạn.
+Buổi trình bày 10 phút gồm cả hỏi đáp, một người nói, demo bằng ảnh chụp trong app "Tin tức". Câu chuyện: đọc tin lúc mất mạng mà không bị reo chuông, rồi ba cách đưa tin về máy (tự hẹn giờ, tín hiệu ngầm, kết hợp), mỗi cách đi kèm một demo.
 
 ## Phân bổ
 
 | Mốc | Thời lượng | Slide | Thông điệp và bằng chứng |
 |---|---:|---|---|
-| 00:00–00:40 | 0:40 | 1. Bài toán bảng tin | Khi app ở nền, bản tin mới đến máy thế nào? |
-| 00:40–02:00 | 1:20 | 2. Đưa tin về máy: có hai cách | Định kỳ và push dùng chung worker, ETag/304, Room |
-| 02:00–03:10 | 1:10 | 3. Cách 1, tự đi hỏi: không đúng giờ | Timeline E01 trên OPPO |
-| 03:10–04:20 | 1:10 | 4. Cách 2, được báo: qua bốn mốc mới tới | Gửi, nhận, chạy, lưu |
-| 04:20–06:05 | 1:45 | 5. App thử ba cách trên điện thoại thật | Video OPPO ngày 17/12, [kịch bản](../slides/DEMO_SCRIPT.md) |
-| 06:05–07:20 | 1:15 | 6. App chạy được. Đo được tới đâu? | 10/23 pilot hợp lệ, 0/33 main, kiểm thử triển khai |
-| 07:20–08:00 | 0:40 | 7. Vậy chọn cách nào để đưa tin về? | Chọn theo độ mới cần thiết |
-| 08:00–10:00 | 2:00 | Hỏi đáp | Mở slide phụ lục khi cần |
+| 0:00–0:50 | 0:50 | 1. Đọc tin lúc mất mạng, không reo chuông | Nêu tình huống và tên chủ đề |
+| 0:50–1:40 | 0:50 | 2. Cuốn sổ trong máy và 3 bước cập nhật | Mở app đọc từ sổ; Android chỉ cho xin chạy |
+| 1:40–3:00 | 1:20 | 3. Cách 1, tự hẹn giờ đi hỏi + Demo A | Tối thiểu 15 phút, Mendeley 96.792/100.000, OPPO 90 phút |
+| 3:00–4:25 | 1:25 | 4. Cách 2, tín hiệu ngầm + Demo B | Bốn bước: đồng ý gửi, nhận, được chạy, lưu |
+| 4:25–5:35 | 1:10 | 5. Cách 3, kết hợp + Demo C | Lưới an toàn; ngủ sâu hay buộc dừng thì cả hai chờ |
+| 5:35–6:40 | 1:05 | 6. Ưu và nhược điểm | Bảng 3 cách |
+| 6:40–7:30 | 0:50 | 7. Làm app thì chọn cách nào | Ba thẻ ví dụ |
+| 7:30–10:00 | 2:30 | Hỏi đáp | Mở slide phụ lục khi cần |
 
-Khung giờ là phân bổ dự kiến, chưa được bấm giờ khi diễn tập. Lời nói của từng slide ở [SPEAKER_NOTES](../slides/SPEAKER_NOTES.md).
+Khung giờ là phân bổ theo bài nói, chưa được bấm giờ khi diễn tập. Lời nói của từng slide ở [SPEAKER_NOTES](../slides/SPEAKER_NOTES.md); cách dùng ảnh demo ở [DEMO_SCRIPT](../slides/DEMO_SCRIPT.md).
 
 ## Những điều phải nhìn thấy trong evidence
 

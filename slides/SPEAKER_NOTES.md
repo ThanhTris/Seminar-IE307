@@ -1,64 +1,97 @@
-# Lời dẫn Seminar IE307
+# Lời dẫn 10 phút (bài nói của Trí, app "Tin tức")
 
-Chủ đề 12 về tìm nạp nền và thông báo đẩy im lặng trên Android. Một người nói, buổi 10 phút gồm cả hỏi đáp: 7 slide trong 8:00, còn lại dành cho câu hỏi. Khung giờ là phân bổ dự kiến, chưa được bấm giờ khi diễn tập. Slide phụ lục không tính giờ.
+Một người nói, khoảng 7:30 cho phần trình bày, còn lại dành cho hỏi đáp. Lời dẫn là bài nói do Trí soạn; ở chỗ demo, giờ thật của lần quay 18/12/2026 đã được điền vào. Các ghi chú trong ngoặc vuông là điều cần nói thật hoặc lưu ý, không phải lời đọc.
 
-Video demo `sem53-demo-10min.mp4` (88 giây, H.264) lưu ngoài Git trên máy người trình bày.
-
-| Slide | Khung giờ | Nội dung |
-| --- | --- | --- |
-| 1 | 00:00–00:40 | Bài toán |
-| 2 | 00:40–02:00 | Đưa tin về máy: có hai cách |
-| 3 | 02:00–03:10 | Cách 1, tự đi hỏi: không đúng giờ |
-| 4 | 03:10–04:20 | Cách 2, được báo: qua bốn mốc mới tới |
-| 5 | 04:20–06:05 | App thử ba cách trên điện thoại thật |
-| 6 | 06:05–07:20 | App chạy được. Đo được tới đâu? |
-| 7 | 07:20–08:00 | Chọn cơ chế |
+| Slide | Mốc | Nội dung |
+|---:|---|---|
+| 1 | 0:00–0:50 | Đọc tin lúc mất mạng, không reo chuông |
+| 2 | 0:50–1:40 | Mất mạng vẫn đọc được: nhờ cuốn sổ trong máy |
+| 3 | 1:40–3:00 | Cách 1: tự hẹn giờ đi hỏi + Demo A |
+| 4 | 3:00–4:25 | Cách 2: tín hiệu ngầm, không chuông + Demo B |
+| 5 | 4:25–5:35 | Cách 3: kết hợp cả hai + Demo C |
+| 6 | 5:35–6:40 | So sánh ưu và nhược điểm |
+| 7 | 6:40–7:30 | Làm app thì chọn cách nào? |
 | 8 | khi có câu hỏi | Phụ lục hỏi đáp |
 
-## 1. Bài toán
+## Slide 1. Đọc tin lúc mất mạng, không reo chuông (0:00–0:50)
 
-Chào thầy cô và các bạn. Em đại diện nhóm trình bày chủ đề 12: tìm nạp nền và thông báo đẩy im lặng trên Android. Thử hình dung lớp vừa dời phòng thi, nhưng bạn đang không mở ứng dụng. Lần sau mở lên, bạn muốn thấy ngay phòng mới, kể cả khi mạng đang yếu. Muốn vậy, dữ liệu phải về máy từ trước, trong lúc ứng dụng ở nền. Đó là câu hỏi xuyên suốt: khi ứng dụng ở nền, bản tin mới đến máy bằng cách nào, và Android cho phép đến đâu? Để trả lời, nhóm làm một ứng dụng bảng tin môn học. Ảnh bên phải chụp trên điện thoại thật: bản tin phiên bản 2 đã được lưu nhờ một tín hiệu push, không hiện thông báo nào.
+Chào thầy và các bạn. Hôm nay mình đại diện nhóm trình bày phần thuyết trình của nhóm.
+Hãy thử tưởng tượng khi chúng ta đang ở trong thang máy, hoặc một nơi nào đó mạng rất yếu. Chúng ta muốn mở app tin tức lên đọc để giết thời gian, và điều chúng ta mong muốn là thấy ngay những bài báo mới vừa đăng sáng nay — chứ không phải màn hình quay vòng tròn báo "Không có mạng" hay tin cũ từ hôm qua.
+Nhưng mặt khác, tin tức được đăng liên tục cả ngày. Chúng ta không muốn cứ mỗi lần có bài mới là điện thoại lại kêu ting ting, hiện thông báo làm phiền liên tục — và cũng không ai mở app đó suốt cả ngày chỉ để chờ cập nhật tin mới.
+Vậy bài toán đặt ra là: khi app Tin tức đang đóng trên màn hình, làm sao âm thầm tải sẵn bài mới về máy, không reo chuông làm phiền, để lúc mất mạng mở ra vẫn đọc được ngay? Hôm nay mình sẽ giới thiệu đến thầy và các bạn chủ đề Tìm nạp nền và thông báo đẩy im lặng trên Android.
 
-Nguồn: docs/evidence/SEM-53/OPPO_2026-12-17.md (PR #42)
+## Slide 2. Mất mạng vẫn đọc được: nhờ cuốn sổ trong máy (0:50–1:40)
 
-## 2. Đưa tin về máy: có hai cách
+Đầu tiên, mình nhìn nhanh xem app Tin tức làm sao để mất mạng vẫn đọc được.
+Các bạn cứ tưởng tượng trong điện thoại có sẵn một cuốn sổ lưu tin. Mỗi lần chúng ta bấm mở app, app không đợi lên mạng tải bài — mà lật ngay cuốn sổ trong máy ra cho chúng ta đọc. Nhờ vậy, kể cả khi ở nơi mất sóng thì bài báo vẫn nằm sẵn ở đó.
+Để cuốn sổ đó luôn có bài mới khi app đang đóng, mỗi lần được Android cho phép chạy ở phía sau, app chỉ làm đúng 3 việc rất gọn:
+1. Hỏi server: "Có bài nào mới hơn bản tôi đang giữ không?" Nếu chưa có thì dừng lại ngay; nếu có rồi thì mới sang bước 2.
+2. Kiểm tra số phiên bản: chỉ chép vào sổ nếu bài mới hơn bản đang có, để tin cũ đến trễ không bao giờ đè lên tin mới.
+3. Lưu xong vào cuốn sổ trong máy.
+Cái khó trên Android là: hệ điều hành không cho app đang đóng muốn chạy lúc nào thì chạy vì rất tốn pin. App chỉ được xin chạy, còn chạy lúc nào là hệ điều hành quyết định. Và để đánh thức app xin hệ điều hành cho chạy, chúng ta có 3 cách sau.
 
-Vậy đưa tin về máy bằng cách nào? Có hai cách để bắt đầu một lần cập nhật. Cách thứ nhất là tìm nạp định kỳ: ứng dụng đăng ký một lịch với WorkManager, đến lượt thì tự hỏi server xem có gì mới. Cách này đơn giản, không cần dịch vụ bên ngoài, nhưng phải hỏi cả khi không có gì thay đổi. Cách thứ hai là push im lặng: khi có tin mới, server nhờ Firebase Cloud Messaging gửi một gói chỉ có dữ liệu. Không có tiêu đề, không chuông, người dùng không thấy gì. Gói này không chở bản tin, nó chỉ báo rằng hãy đi lấy. Ứng dụng nhận trong một khoảng thời gian ngắn, nên nó giao việc tải cho WorkManager. Vì vậy cả hai cách đi chung một đường như sơ đồ. Worker gọi HTTP GET kèm ETag; nếu không đổi, server trả 304 và không gửi lại nội dung. Nếu có bản mới, ứng dụng kiểm tra số phiên bản rồi ghi vào Room trong một giao dịch, nên bản cũ đến muộn không ghi đè được bản mới. Giao diện chỉ đọc từ Room, vì thế mở app lên là thấy ngay. Chế độ Kết hợp bật cả lịch lẫn push.
+## Slide 3. Cách 1: tự hẹn giờ đi hỏi + Demo A (1:40–3:00)
 
-Nguồn: docs/SYNC_CORE_API.md, docs/PERIODIC.md, docs/PUSH.md
+Cách 1 là tìm nạp định kỳ — nói đơn giản là tự hẹn giờ đi hỏi.
+Cách này giống như cứ cách một khoảng thời gian, app tự chạy và hỏi server xem có bài mới chưa; nếu có thì sẽ cập nhật. Trên Android, app có thể đặt lịch hẹn này, nhưng khoảng cách ngắn nhất hệ điều hành cho phép là 15 phút một lần.
+Nhưng thực tế cách này gặp hai vấn đề:
+* Một là hẹn 15 phút không có nghĩa cứ đúng 15 phút là được chạy. Hệ điều hành có quyền gom việc lại hoặc lùi giờ để tiết kiệm pin. Nên nếu server có bài mới mà chưa tới lượt chạy, mình đành phải chờ và chưa được cập nhật ngay.
+* Hai là tốn công đi hỏi uổng: Có khi suốt vài tiếng server không đăng gì nhưng app vẫn phải thức dậy đi hỏi. Một nghiên cứu năm 2017 trên ứng dụng Mendeley cho thấy trong 100.000 lần tự đi hỏi thì có tới 96.792 lần chẳng có gì mới. Trên chiếc điện thoại thật của nhóm chạy thử 90 phút, app được cho đi hỏi 5 lần: chỉ lần đầu có bài mới, còn 4 lần sau đều về tay không.
+[Lời dẫn demo]
+"Như hình/đoạn demo ở đây: lúc 20:12, máy đang ở Bản 1 và mình thoát app ra ngoài, sau đó server đăng Bản 2. Mình không đụng vào máy, đến 20:27 Android tự cho chạy và tải sẵn Bản 2 — lúc bật chế độ máy bay mở lại app, bài mới đã nằm sẵn trong máy."
+[Giờ thật: đăng ký lịch 20:12:00, Android tự chạy 20:27:26, tức cách khoảng 15 phút 26 giây.]
 
-## 3. Cách 1, tự đi hỏi: không đúng giờ
+## Slide 4. Cách 2: tín hiệu ngầm, không chuông + Demo B (3:00–4:25)
 
-Trước hết xem cách thứ nhất, tự đi hỏi, tốt tới đâu. Điểm dễ hiểu nhầm nhất là 15 phút là khoảng lặp tối thiểu, không phải đồng hồ hẹn giờ. Đây là một lượt chạy thử 90 phút trên OPPO Find X9. Trục ngang là số phút, mỗi chấm là một lần worker thật sự chạy. Có năm lần chạy. Lần đầu server trả 200 và máy lưu phiên bản 5; bốn lần sau server trả 304 nên máy giữ nguyên. Các chấm không nằm đúng vạch 15, 30, 45: thời điểm chạy do Android và WorkManager chọn, ứng dụng chỉ đăng ký được yêu cầu. Hôm quay demo cũng vậy: đăng ký lúc 14 giờ 05, đến 14 giờ 20 worker mới chạy. Bốn lần 304 còn cho thấy cái giá của việc hỏi định kỳ: trong lượt này, bốn trên năm lần hỏi không có gì mới. Nếu dữ liệu cần đến sớm hơn, chỉ chỉnh lịch là không đủ, vì không thể đặt thấp hơn 15 phút.
+Để khắc phục tình trạng đi hỏi uổng công như vậy, chúng ta sang Cách 2: thông báo đẩy im lặng.
+Lần này ta làm ngược lại: ngay khi server đăng bài mới, server sẽ gửi một tín hiệu ngầm xuống điện thoại để báo cho app biết mà đi cập nhật bài mới.
+Chỗ này rất dễ nhầm: đây không phải thông báo bình thường như thông báo Facebook hay Messenger. Thông báo bình thường sẽ hiện ra màn hình và kêu chuông; còn đây là tín hiệu ngầm, hoàn toàn không hiện gì ra màn hình của chúng ta, chỉ âm thầm báo hiệu cho app biết để chạy nền cập nhật tin mới.
+Và một điều rất quan trọng: khi có tín hiệu từ server thì không có nghĩa trong app của chúng ta đã có tin mới ngay. Để bài mới thật sự nằm trong máy, vẫn phải đi qua đủ 4 bước:
+1. Bên chuyển tin đồng ý gửi tín hiệu.
+2. Điện thoại nhận được tín hiệu.
+3. Android cho phép app chạy.
+4. App tải và lưu xong bài mới vào cuốn sổ.
+Vì vậy, trong 4 bước này nếu một bước nào đó không thực hiện được — chẳng hạn tín hiệu bị thất lạc hoặc bị hoãn — thì app sẽ chưa cập nhật được tin mới.
+[Lời dẫn demo]
+"Ở demo Cách 2: máy đang ở Bản 2 và thoát ra màn hình chính. Khi server đăng Bản 3 và gửi tín hiệu ngầm, các bạn thấy thanh thông báo phía trên không có thông báo nào từ app. Nhưng mở app lên là có ngay Bản 3 cùng 4 bước đã hoàn tất. Mình lưu ý nhỏ: đoạn này quay lúc máy đang cắm sạc nên chỉ để minh họa cách hoạt động, không phải khẳng định cách này lúc nào cũng nhanh."
+[Giờ thật: server đăng Bản 3 và FCM nhận lúc 20:28:55 giờ laptop; máy ghi nhận tín hiệu 20:29:12 và lưu Bản 3 20:29:12 giờ máy. Hai đồng hồ chưa đồng bộ nên không nói độ trễ.]
 
-Nguồn: experiments/pilots/run-sem42-oppo-e01-03, docs/evidence/SEM-45/CHECKS.md
+## Slide 5. Cách 3: kết hợp cả hai + Demo C (4:25–5:35)
 
-## 4. Cách 2, được báo: qua bốn mốc mới tới
+Để giải quyết nhược điểm của cả hai cách trên, chúng ta dùng Cách 3: kết hợp cả hai lại — bật song song tín hiệu ngầm và lịch hẹn giờ định kỳ.
+Bình thường có tín hiệu ngầm thì app lấy bài sớm; còn nếu tín hiệu bị sót hoặc thất lạc, lịch hẹn giờ sẽ đứng phía sau làm lưới an toàn, tự đi lấy bài về bù lại.
+Tuy nhiên, kết hợp không phải phép màu: nếu điện thoại đang ngủ sâu ở chế độ tiết kiệm pin, hoặc chúng ta tự tay bấm buộc dừng ứng dụng trong phần Cài đặt, thì cả hai cách đều phải chờ. Kết hợp chỉ giúp tăng cơ hội đồng bộ khi một đường gặp sự cố và Android cho phép chạy.
+[Lời dẫn demo]
+"Ở demo Cách 3: máy bật chế độ kết hợp ở Bản 3. Lúc 20:30:20, server đăng Bản 4 nhưng nhóm cố ý không gửi tín hiệu ngầm để giả lập lỗi mất tín hiệu. Máy chưa đổi ngay, nhưng đến 20:30:36, lịch hẹn giờ tự chạy và kéo được Bản 4 về bù lại."
+[Nói thật khi trình bày: lần quay này lượt định kỳ đầu chạy ngay sau khi đăng ký, nên Bản 4 về máy sau khoảng 16 giây chứ không phải sau 15 phút. Ảnh chỉ chứng minh không có tín hiệu mà Bản 4 vẫn vào máy nhờ lịch định kỳ.]
 
-Hỏi theo lịch thì không đúng giờ và hay uổng. Vậy để server chủ động báo thì sao? Nhanh hơn, vì có tin mới server mới báo. Nhưng phải tách bốn mốc. Một, Firebase chấp nhận yêu cầu gửi. Hai, ứng dụng trên máy nhận được tín hiệu. Ba, Android cho worker chạy. Bốn, bản tin được lưu. Khi Firebase trả về mã tin nhắn, ta mới ở mốc một, chưa biết gì về điện thoại. Vì vậy ứng dụng ghi nhật ký riêng cho từng mốc, và khi có lỗi thì biết nó đứt ở đâu. Ở lượt quay trên OPPO, ứng dụng đang ở nền, nhận tín hiệu lúc 14 giờ 02 phút 54 và lưu xong phiên bản 2 trong cùng giây đó, tính theo đồng hồ của điện thoại. Đây là một lượt minh họa, không phải số đo độ trễ. Nhóm dùng ưu tiên thường, nên khi máy ngủ sâu tín hiệu có thể bị hoãn. Và nếu người dùng buộc dừng ứng dụng, cả push lẫn lịch đều không chạy cho đến khi mở lại. Tóm lại, mỗi cách đều có điểm yếu: tự đi hỏi thì chậm, còn chờ được báo thì tin báo có thể trễ hoặc lạc.
+## Slide 6. So sánh ưu và nhược điểm (5:35–6:40)
 
-Nguồn: docs/evidence/SEM-53/OPPO_2026-12-17.md (PR #42), docs/setup/FCM_SENDER.md
+Nhìn lại cả 3 cách vừa xem, mỗi cách đều có ưu và nhược điểm rõ ràng:
+* Cách 1 — Tự hẹn giờ đi hỏi:
+* Ưu điểm: Đơn giản, dễ làm, tự chạy đều mà không cần hệ thống gửi tín hiệu từ máy chủ.
+* Nhược điểm: Phải chờ tới lượt Android cho chạy nên dễ chậm, và đi hỏi uổng công rất nhiều khi chưa có bài mới.
+* Cách 2 — Tín hiệu ngầm không chuông:
+* Ưu điểm: Giảm hẳn những lần đi hỏi uổng công, cập nhật sớm hơn khi điều kiện thuận lợi và không làm phiền người dùng bằng chuông.
+* Nhược điểm: Phụ thuộc hoàn toàn vào tín hiệu gửi xuống — nếu tín hiệu bị lỗi gửi, bị trễ hoặc thất lạc thì máy đứng yên ở bản cũ.
+* Cách 3 — Kết hợp cả hai:
+* Ưu điểm: Vừa có cơ hội cập nhật sớm nhờ tín hiệu ngầm, vừa có lịch hẹn giờ làm lưới an toàn phòng khi tín hiệu bị sót.
+* Nhược điểm: Hệ thống phức tạp hơn để quản lý cả hai đường, và vẫn phải tuân theo quy định tiết kiệm pin của Android — không tự vượt qua được chế độ ngủ sâu hay khi người dùng buộc dừng app.
+[Lưu ý: 'giảm số lần đi hỏi uổng' của Cách 2 là đặc điểm thiết kế, nhóm chưa đo.]
 
-## 5. App thử ba cách trên điện thoại thật
+## Slide 7. Làm app thì chọn cách nào? (6:40–7:30)
 
-Vì vậy nhóm em làm app bảng tin này để thử cả ba cách trên điện thoại thật: chỉ chờ được báo, chỉ tự đi hỏi, và kết hợp cả hai. Cách kết hợp là đường dự phòng của nhóm: bình thường nhờ push cho nhanh, lỡ tin báo bị lạc thì lịch tự đi hỏi bù lại. Mọi người nhìn số phiên bản ở góc trên. Đoạn cuối, nhóm cố tình không gửi tin báo để xem app có còn lấy được bản mới không. **[PHÁT VIDEO sem53-demo-10min.mp4, 88 giây. Không nói đè. Nếu video lỗi: chỉ ba ảnh trên slide theo thứ tự trái sang phải.]** **[Sau video]** Ở đoạn cuối, không có tin báo mà app vẫn lấy được bản mới, tuy phải đợi.
+Vậy sau này khi chúng ta tự làm một ứng dụng trên Android cần tải sẵn dữ liệu âm thầm lúc đang đóng, nên chọn cách nào?
+* Chọn Tự hẹn giờ định kỳ khi dữ liệu ít thay đổi, người dùng chờ chậm một chút cũng không sao và mình muốn hệ thống gọn nhẹ nhất — ví dụ như tải danh mục sản phẩm mới hay cập nhật dữ liệu mỗi ngày một lần.
+* Chọn Tín hiệu ngầm không chuông khi dữ liệu đổi bất chợt, muốn lấy sớm mà không làm phiền người dùng — ví dụ như app ghi chú đồng bộ giữa máy tính và điện thoại (bạn vừa sửa ghi chú trên máy tính thì điện thoại tự cập nhật ngầm theo), hoặc app nghe nhạc tự cập nhật danh sách phát bạn vừa thêm trên máy tính.
+* Chọn Kết hợp cả hai khi muốn an toàn nhất, vừa cập nhật sớm lúc thuận lợi vừa không sợ bị sót dữ liệu nếu tín hiệu gặp trục trặc — ví dụ như app đọc tin tức ngoại tuyến, app dự báo thời tiết hay app cập nhật tỷ giá, giá vàng.
 
-Nguồn: docs/evidence/SEM-53/OPPO_2026-12-17.md (PR #42)
+## Slide 8. Phụ lục hỏi đáp (khi có câu hỏi)
 
-## 6. App chạy được. Đo được tới đâu?
+Chỉ mở khi có câu hỏi. Nói đúng số đo ở khung trái, không nói độ trễ.
 
-Video cho thấy app chạy được. Còn nhanh và ổn định tới đâu? Em nói đúng những gì nhóm có. Nhóm có 23 lượt chạy thử, gọi là pilot, trong đó 10 lượt hợp lệ và hoàn tất, 13 lượt không hợp lệ. Bộ đo chính theo kế hoạch gồm 33 lượt, nhưng chưa lượt nào đủ điều kiện, nên nhóm không công bố độ trễ hay tỷ lệ thành công, và thí nghiệm đo push vẫn chưa chạy. Phần đã kiểm chắc là mã nguồn: 52 kiểm thử đơn vị, 7 kiểm thử giao diện và 22 kiểm thử server đều đạt. Video vừa xem là mỗi chế độ một lượt, máy đang sạc và nối USB, nên không suy ra được cho máy khác hay cho lúc chạy pin. Để có một mốc tham chiếu bên ngoài: nghiên cứu của Simon và cộng sự trên ứng dụng Mendeley ghi nhận 96.792 trên 100.000 chu kỳ đồng bộ không có gì mới. Con số đó của ứng dụng khác, nhưng gợi ý rằng nên đếm xem bao nhiêu lần hỏi thật sự đem về dữ liệu.
+## Nguồn số liệu
 
-Nguồn: experiments/results.csv, experiments/SUMMARY.md, docs/TEST_GUIDE.md, Simon và cộng sự (2017)
-
-## 7. Chọn cơ chế
-
-Quay lại câu hỏi đầu bài: làm sao đưa tin mới về máy? Câu trả lời là chọn theo độ mới mà người dùng cần. Dữ liệu chờ được thì dùng định kỳ. Server biết đúng lúc có tin mới thì dùng push im lặng. Cần thêm một đường bù khi push không tới thì dùng kết hợp, nhưng lúc chạy vẫn do Android quyết định. Điều mong mọi người nhớ: tín hiệu đến chưa phải là dữ liệu đã đến; hãy kiểm tra ở mốc dữ liệu được lưu. Em xin cảm ơn, mời thầy cô và các bạn đặt câu hỏi.
-
-Nguồn: docs/PRESENTATION_PLAN.md
-
-## 8. Phụ lục hỏi đáp
-
-Chỉ mở khi có câu hỏi.
-
-Nguồn: docs/PRESENTATION_PLAN.md, docs/SCOPE.md
+- Demo A/B/C: `docs/evidence/SEM-56/DEMO_2026-12-18.md` (PR app "Tin tức") và ảnh trong `docs/evidence/SEM-56/images/`.
+- Mendeley 96.792/100.000: Simon và cộng sự (2017). OPPO 90 phút: log run-03 (SEM-45).
+- Số đo của nhóm ở phụ lục: `experiments/results.csv`, `experiments/SUMMARY.md`, `docs/TEST_GUIDE.md`.
