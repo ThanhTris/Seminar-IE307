@@ -9,14 +9,14 @@
 - [Project nhóm task theo từng người](https://github.com/users/ThanhTris/projects/3/views/2)
 - [Deadline ngày giờ cho từng task, theo người](tasks/DEADLINES.md)
 - [Phân công 6 thành viên](docs/TEAM_ASSIGNMENTS.md)
-- [Kịch bản thuyết trình 15 phút](docs/PRESENTATION_PLAN.md)
+- [Kịch bản thuyết trình 10 phút](docs/PRESENTATION_PLAN.md)
 - [Thiết kế kiểm thử](docs/EXPERIMENT_PROTOCOL.md)
 - [Yêu cầu báo cáo và gói nộp của giảng viên](docs/SUBMISSION_REQUIREMENTS.md)
 - [Tài liệu tham khảo](research/README.md)
 
 ## Đã chốt
 
-- Thuyết trình **15 phút, bao gồm demo**.
+- Thuyết trình **10 phút, gồm demo và hỏi đáp**.
 - Không bắt buộc framework; chọn Kotlin native để quan sát cơ chế Android trực tiếp.
 - Thiết bị: **OPPO Find X9 và máy ảo Android**. Đã có pilot trên emulator Android 17/API 37. SEM-42 còn chờ đối chiếu trên OPPO.
 - 80% công sức cho cơ chế, demo và thực nghiệm; 20% cho nghiên cứu, lập luận và đối chiếu tài liệu.
