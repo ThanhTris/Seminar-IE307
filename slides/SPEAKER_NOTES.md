@@ -38,8 +38,8 @@ Nhưng thực tế cách này gặp hai vấn đề:
 * Một là hẹn 15 phút không có nghĩa cứ đúng 15 phút là được chạy. Hệ điều hành có quyền gom việc lại hoặc lùi giờ để tiết kiệm pin. Nên nếu server có bài mới mà chưa tới lượt chạy, mình đành phải chờ và chưa được cập nhật ngay.
 * Hai là tốn công đi hỏi uổng: Có khi suốt vài tiếng server không đăng gì nhưng app vẫn phải thức dậy đi hỏi. Một nghiên cứu năm 2017 trên ứng dụng Mendeley cho thấy trong 100.000 lần tự đi hỏi thì có tới 96.792 lần chẳng có gì mới. Trên chiếc điện thoại thật của nhóm chạy thử 90 phút, app được cho đi hỏi 5 lần: chỉ lần đầu có bài mới, còn 4 lần sau đều về tay không.
 [Lời dẫn demo]
-"Như hình/đoạn demo ở đây: lúc 20:12, máy đang ở Bản 1 và mình thoát app ra ngoài, sau đó server đăng Bản 2. Mình không đụng vào máy, đến 20:27 Android tự cho chạy và tải sẵn Bản 2 — lúc bật chế độ máy bay mở lại app, bài mới đã nằm sẵn trong máy."
-[Giờ thật: đăng ký lịch 20:12:00, Android tự chạy 20:27:26, tức cách khoảng 15 phút 26 giây.]
+"Như hình/đoạn demo ở đây: lúc 20:40, máy đang ở Bản 1 và mình thoát app ra ngoài, sau đó server đăng Bản 2. Mình không đụng vào máy, đến 20:56 Android tự cho chạy và tải sẵn Bản 2 — lúc bật chế độ máy bay mở lại app, bài mới đã nằm sẵn trong máy."
+[Giờ thật: đăng ký lịch 20:40:49, Android tự chạy 20:56:01, tức cách khoảng 15 phút 12 giây.]
 
 ## Slide 4. Cách 2: tín hiệu ngầm, không chuông + Demo B (3:00–4:25)
 
@@ -54,7 +54,7 @@ Và một điều rất quan trọng: khi có tín hiệu từ server thì khôn
 Vì vậy, trong 4 bước này nếu một bước nào đó không thực hiện được — chẳng hạn tín hiệu bị thất lạc hoặc bị hoãn — thì app sẽ chưa cập nhật được tin mới.
 [Lời dẫn demo]
 "Ở demo Cách 2: máy đang ở Bản 2 và thoát ra màn hình chính. Khi server đăng Bản 3 và gửi tín hiệu ngầm, các bạn thấy thanh thông báo phía trên không có thông báo nào từ app. Nhưng mở app lên là có ngay Bản 3 cùng 4 bước đã hoàn tất. Mình lưu ý nhỏ: đoạn này quay lúc máy đang cắm sạc nên chỉ để minh họa cách hoạt động, không phải khẳng định cách này lúc nào cũng nhanh."
-[Giờ thật: server đăng Bản 3 và FCM nhận lúc 20:28:55 giờ laptop; máy ghi nhận tín hiệu 20:29:12 và lưu Bản 3 20:29:12 giờ máy. Hai đồng hồ chưa đồng bộ nên không nói độ trễ.]
+[Giờ thật: server đăng Bản 3 lúc 20:57:09 giờ laptop; máy ghi nhận tín hiệu 20:57:12 và lưu Bản 3 lúc 20:57:13 giờ máy. Hai đồng hồ chưa đồng bộ nên không nói độ trễ.]
 
 ## Slide 5. Cách 3: kết hợp cả hai + Demo C (4:25–5:35)
 
@@ -62,8 +62,8 @@ Vì vậy, trong 4 bước này nếu một bước nào đó không thực hi�
 Bình thường có tín hiệu ngầm thì app lấy bài sớm; còn nếu tín hiệu bị sót hoặc thất lạc, lịch hẹn giờ sẽ đứng phía sau làm lưới an toàn, tự đi lấy bài về bù lại.
 Tuy nhiên, kết hợp không phải phép màu: nếu điện thoại đang ngủ sâu ở chế độ tiết kiệm pin, hoặc chúng ta tự tay bấm buộc dừng ứng dụng trong phần Cài đặt, thì cả hai cách đều phải chờ. Kết hợp chỉ giúp tăng cơ hội đồng bộ khi một đường gặp sự cố và Android cho phép chạy.
 [Lời dẫn demo]
-"Ở demo Cách 3: máy bật chế độ kết hợp ở Bản 3. Lúc 20:30:20, server đăng Bản 4 nhưng nhóm cố ý không gửi tín hiệu ngầm để giả lập lỗi mất tín hiệu. Máy chưa đổi ngay, nhưng đến 20:30:36, lịch hẹn giờ tự chạy và kéo được Bản 4 về bù lại."
-[Nói thật khi trình bày: lần quay này lượt định kỳ đầu chạy ngay sau khi đăng ký, nên Bản 4 về máy sau khoảng 16 giây chứ không phải sau 15 phút. Ảnh chỉ chứng minh không có tín hiệu mà Bản 4 vẫn vào máy nhờ lịch định kỳ.]
+"Ở demo Cách 3: máy bật chế độ kết hợp ở Bản 3. Lúc 20:59:41, server đăng Bản 4 nhưng nhóm cố ý không gửi tín hiệu ngầm để giả lập lỗi mất tín hiệu. Máy chưa đổi ngay, nhưng đến 21:13, lịch hẹn giờ tự chạy và kéo được Bản 4 về bù lại."
+[Giờ thật: đăng ký lịch 20:57:55, đăng Bản 4 bỏ gửi tín hiệu 20:59:41, Android tự chạy và lưu Bản 4 lúc 21:13:01, khoảng 15 phút 6 giây sau khi đăng ký.]
 
 ## Slide 6. So sánh ưu và nhược điểm (5:35–6:40)
 

@@ -4,14 +4,14 @@ Trên lớp chỉ dùng ảnh chụp trên slide 3, 4 và 5, không phát video.
 
 | Demo | Chế độ | Ảnh 1 | Ảnh 2 (cửa sổ lệnh thật) | Ảnh 3 |
 |---|---|---|---|---|
-| A, slide 3 | Chỉ định kỳ | Bản 1, đăng ký lịch 20:12:00 | Đăng Bản 2 lúc 20:12:49, không gửi push | Android tự chạy lúc 20:27:26, mở app lúc bật máy bay: Bản 2 |
-| B, slide 4 | Chỉ push | Bản 2, thoát app | Đăng Bản 3, FCM nhận 20:28:55 | Nhận và lưu 20:29:12, đủ 4 ô, không chuông |
-| C, slide 5 | Kết hợp | Bản 3, thoát app | Đăng Bản 4 với `--skip-push` lúc 20:30:20, server báo skipped | Lưu 20:30:36, nguồn "Định kỳ" |
+| A, slide 3 | Chỉ định kỳ | Bản 1, đăng ký lịch 20:40:49 | Đăng Bản 2 lúc 20:41:04, không gửi push | Android tự chạy lúc 20:56:01, mở app lúc bật máy bay: Bản 2 |
+| B, slide 4 | Chỉ push | Bản 2, thoát app | Đăng Bản 3, đăng 20:57:09, FCM nhận | Nhận 20:57:12, lưu 20:57:13, đủ 4 ô, không chuông |
+| C, slide 5 | Kết hợp | Bản 3, thoát app | Đăng Bản 4 với `--skip-push` lúc 20:59:41, server báo skipped | Lưu 21:13:01, nguồn "Định kỳ" |
 
 ## Nói thật
 
 - Mỗi demo chỉ một lần chạy, máy đang cắm sạc và USB: minh họa, không phải số đo.
 - Không nói độ trễ server tới máy: hai đồng hồ chưa đồng bộ.
-- Demo C: lượt định kỳ đầu chạy 29 giây sau khi đăng ký nên Bản 4 về sau khoảng 16 giây. Ảnh chỉ chứng minh không có tín hiệu mà Bản 4 vẫn vào máy nhờ lịch định kỳ.
+- Demo C: Bản 4 đăng sau lượt đầu hơn 1 phút, rồi chờ khoảng 15 phút 6 giây mới có lượt định kỳ tự chạy.
 - Chưa có ảnh thanh thông báo trống cho demo B. Lời nói "không có thông báo nào từ app" dựa trên quan sát tại chỗ; cần chụp lại sau khi xóa thông báo cá nhân nếu muốn có ảnh.
 - Chế độ máy bay chỉ bật ngay trước khi chụp, không dùng để ép chạy; không ép JobScheduler.

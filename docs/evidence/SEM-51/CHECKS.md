@@ -45,15 +45,15 @@ Trí (`ThanhTris`). Buổi trình bày là 10 phút gồm hỏi đáp, một ng�
 
 Trí (`ThanhTris`). Bài nói mới của Trí thay cho dàn 17/12: kể chuyện đọc tin lúc mất mạng không chuông, ba cách và ba demo A/B/C bằng ảnh chụp. Deck dựng lại 7 slide và 1 phụ lục; mục này thay các mục trước về đầu ra, thời lượng và demo.
 
-- PPTX: SHA-256 `62c9e83fc796ba1eb79a00b5ea3ac1f0faf51f52f78df70a7ee28254e273adf3`
-- PDF: SHA-256 `190440aa6e62c3b9c3a178494663f72716b7358948d9379b8acd47eaa7ff95da`
+- PPTX: SHA-256 `8ee81215…0442`
+- PDF: SHA-256 `3480fb02…376b`
 - Ảnh và giờ demo: `docs/evidence/SEM-56/` trong PR app "Tin tức" (ảnh cũng được nhúng sẵn trong PPTX).
 
 | Kiểm tra | Kết quả thực tế | Trạng thái |
 | --- | --- | --- |
 | Dựng và xuất | Dựng lại bằng script python-pptx (không đưa vào repo), xuất PDF bằng PowerPoint, 8 trang, đã xem hình từng trang | Pass |
 | Demo | Ba demo, mỗi demo ba ảnh, lấy từ OPPO Find X9 ngày 18/12/2026; giờ khớp `timeline_events` của app. Mỗi demo một lần chạy, máy đang cắm sạc | Pass, giới hạn nêu trong `slides/DEMO_SCRIPT.md` |
-| Giới hạn | Demo C: lượt định kỳ đầu chạy 29 giây sau khi đăng ký (Bản 4 về sau khoảng 16 giây). Chưa có ảnh thanh thông báo trống của demo B | Đã nêu trên slide, notes và phụ lục |
+| Giới hạn | Mỗi demo một lần chạy, máy đang cắm sạc; chưa có ảnh thanh thông báo trống của demo B (thanh thông báo chứa tin nhắn cá nhân) | Đã nêu trên slide, notes và phụ lục |
 | Số đo | Slide chỉ dùng số đã có: 23 pilot (10 hợp lệ), main 0/33, E02 chưa chạy, độ trễ N/A, kiểm thử 52/7/22 (UI 7/7 chạy trước khi đổi tên app) | Pass |
 | Thời lượng | Phân bổ 7:30 theo bài nói của Trí | Ước tính, chưa bấm giờ |
 | Diễn tập | Chưa chạy. [SEM-54](../../../tasks/backlog/SEM-54.md) | Not run |
