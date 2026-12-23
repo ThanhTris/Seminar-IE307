@@ -33,7 +33,7 @@ npm ci
 # 3. Biên dịch TypeScript sang JavaScript
 npm run build
 
-# 4. Chạy kiểm thử tự động (9/9 tests)
+# 4. Chạy kiểm thử tự động (22/22 tests)
 npm test
 
 # 5. Khởi chạy server (lắng nghe cổng 3000 mặc định)
@@ -85,7 +85,7 @@ Quy trình xác nhận hệ thống hoạt động thực tế đầu cuối qua
 
 1. **Khởi động ban đầu:**
    - Server đang chạy (`npm start` trong thư mục `server/`).
-   - Mở ứng dụng "Seminar IE307" trên Android Emulator.
+   - Mở ứng dụng "Tin tức" trên Android Emulator.
    - Trạng thái ban đầu: thẻ trạng thái hiển thị "Bản tin đang lưu trên máy" (version cache) là `—` hoặc `v1`; tab Bản tin hiển thị rỗng hoặc dữ liệu khởi tạo. Nút "Đồng bộ thủ công" chỉ bấm được sau khi nhập mã lượt thí nghiệm (Run ID), tên thiết bị (Device alias) và chọn cách nhận cập nhật ở mục "Thiết lập thí nghiệm".
 
 2. **Phát hành bản tin mới từ Server:**
@@ -130,6 +130,6 @@ python experiments/scripts/export_logs.py --run-id "$RUN_ID" --manifest experime
 ## 6. Khắc phục Sự cố Thường gặp (Troubleshooting)
 
 - **Cổng 3000 bị chiếm dụng (EADDRINUSE):** Chạy `Get-Process -Id (Get-NetTCPConnection -LocalPort 3000).OwningProcess | Stop-Process` trên PowerShell hoặc đổi cổng qua biến môi trường `$env:PORT = '3001'`.
-- **Khóa `state.json.lock` cũ sau khi server bị tắt đột ngột (SIGKILL):** Kiểm tra tiến trình cũ đã dừng hoàn toàn, sau đó xóa tệp `server/data/state.json.lock`.
+- **Server báo `STORE_UNAVAILABLE_OR_LOCKED` khi khởi động:** Lần trước server bị tắt đột ngột nên còn sót tệp khóa. Kiểm tra server cũ đã dừng hẳn, rồi xóa `server/.local/server/state.json.lock` (nếu có đặt `STORE_DIR` thì tệp nằm trong thư mục đó). Chỉ xóa tệp `.lock`, dữ liệu vẫn còn. Nên dừng server bằng `Ctrl+C` để không bị sót khóa.
 - **Android không kết nối được Server host (`Connection refused`):** App tự chọn `http://10.0.2.2:3000` trên emulator và `http://127.0.0.1:3000` trên thiết bị thật. Với thiết bị USB, giữ server bind `127.0.0.1:3000` trên cùng máy và chạy `adb -s <serial-local> reverse tcp:3000 tcp:3000`; sau đó đồng bộ thủ công để xác nhận GET `/api/bulletin` từ app. Không ghi serial thiết bị vào evidence.
 - **Lỗi Windows fsync thư mục:** Snapshot server đã được cấu hình tối ưu để bỏ qua `fsync` directory trên Windows (commit `af60deb`), bảo đảm an toàn trên mọi hệ điều hành.

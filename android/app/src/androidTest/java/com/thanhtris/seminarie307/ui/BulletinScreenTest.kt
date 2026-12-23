@@ -55,7 +55,7 @@ class BulletinScreenTest {
 
         composeRule.onNodeWithText("Bản tin").assertIsDisplayed()
         composeRule.onNodeWithText("Nhật ký").assertIsDisplayed()
-        composeRule.onNodeWithText("Bản tin trên máy").assertIsDisplayed()
+        composeRule.onNodeWithText("Bản trên máy").assertIsDisplayed()
         composeRule.onNodeWithText("Chưa chọn").assertIsDisplayed()
         scrollToText("Chưa có bản tin trong cache")
         composeRule.onNodeWithText("Chưa có bản tin trong cache").assertIsDisplayed()
@@ -88,7 +88,7 @@ class BulletinScreenTest {
         assertEquals(1, gateway.enqueueCount)
         scrollToText("Đã gửi yêu cầu; kết quả hiện ở thẻ phía trên.")
         composeRule.onNodeWithText("Đã gửi yêu cầu; kết quả hiện ở thẻ phía trên.").assertIsDisplayed()
-        composeRule.onNodeWithText("Bản tin trên máy").assertIsDisplayed()
+        composeRule.onNodeWithText("Bản trên máy").assertIsDisplayed()
         composeRule.onNodeWithText("v41").assertIsDisplayed()
     }
 

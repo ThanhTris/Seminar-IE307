@@ -75,7 +75,7 @@ fun BulletinScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text("Bảng tin môn học") },
+                title = { Text("Tin tức") },
                 actions = { TextButton(onClick = { showSetup = true }) { Text("Thiết lập") } },
             )
         },
@@ -134,7 +134,7 @@ private fun StatusSummary(state: BulletinUiState) {
     ) {
         StatBlock(
             value = state.cachedVersion?.let { "v$it" } ?: "—",
-            label = "Bản tin trên máy",
+            label = "Bản trên máy",
             modifier = Modifier.weight(1f),
         )
         StatBlock(

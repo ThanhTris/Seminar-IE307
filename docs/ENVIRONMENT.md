@@ -2,6 +2,8 @@
 
 Tài liệu này là chỉ mục tổng hợp toàn diện cấu hình môi trường từ **ba hồ sơ môi trường cơ sở** và **hai tài liệu hướng dẫn thành phần**, phục vụ kiểm thử và nghiệm thu cột mốc **M1** (Đồng bộ thủ công đầu cuối) cùng các cơ chế đồng bộ tiếp theo (Periodic, Push, Hybrid).
 
+> Cập nhật 23/12/2026: OPPO Find X9 (CPH2797, Android 17, ColorOS 17) đã kết nối và chạy được cả ba cách, kể cả thông báo đẩy qua Firebase. Các dòng ghi máy hoặc Firebase chưa sẵn sàng bên dưới là trạng thái tháng 11.
+
 ---
 
 ## 1. Danh mục Hồ sơ Môi trường và Setup Cơ sở

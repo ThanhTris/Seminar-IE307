@@ -1,6 +1,6 @@
 # Yêu cầu nộp Seminar của giảng viên — đối chiếu ngày 11/11/2026
 
-Chủ đề 12: **Xử lý việc tìm nạp nền và thông báo đẩy im lặng**. Tài liệu này ghi lại yêu cầu giảng viên đã gửi và task nào chịu trách nhiệm cho từng mục. Đây là danh sách yêu cầu, chưa phải xác nhận các đầu ra đã có.
+Chủ đề 12: **Xử lý việc tìm nạp nền và thông báo đẩy im lặng**. Tài liệu này ghi lại yêu cầu giảng viên đã gửi và task nào chịu trách nhiệm cho từng mục. Trạng thái từng đầu ra nằm ở mục 3.
 
 Nguyên tắc của giảng viên: seminar không chỉ giới thiệu công nghệ mà phải **chứng minh nhóm đã hiểu và triển khai/minh họa được chủ đề**. Phạm vi demo hiện tại (periodic WorkManager, FCM data-only, hybrid, có log thực nghiệm) phù hợp nguyên tắc này; phần thiếu nằm ở hình thức báo cáo và gói nộp.
 
@@ -34,27 +34,27 @@ Hai bài nghiên cứu đã đọc (SEM-20/21/22) đặt trong phần giới thi
 | Mã nguồn code | `android/`, `server/`, `experiments/scripts/` | SEM-55 đóng gói |
 | Mã nguồn LaTeX | `report/latex/` | SEM-50 |
 | Demo | APK (SEM-52) và video demo (SEM-53) | SEM-52, SEM-53 |
-| File ZIP | `IE307.R11_Seminar_Nhom<X>.ZIP` | SEM-55 |
+| File ZIP | `IE307.R11_Seminar_Nhom4.ZIP` | SEM-55 |
 
 Quy tắc đóng gói:
 
-- Nén tất cả thành một file ZIP, đặt tên đúng `IE307.R11_Seminar_NhomX.ZIP` với X là số nhóm.
+- Nén tất cả thành một file ZIP, đặt tên đúng `IE307.R11_Seminar_Nhom4.ZIP` (nhóm 4).
 - File hoặc video dung lượng lớn upload lên Drive, **chia sẻ quyền truy cập cho email giảng viên nêu trong thông báo seminar**, và đưa link vào file báo cáo. Email không ghi trong repo public.
 - ZIP không chứa `.env`, service-account key, `google-services.json`, `node_modules/`, `build/`, `.gradle/` hay `.local/`.
 - ZIP không commit vào repo; SEM-55 ghi SHA256 và nơi nộp trong `release/MANIFEST.json`.
 
-## 3. Phần đã lệch so với yêu cầu tại ngày 11/11/2026
+## 3. Trạng thái ngày 24/12/2026
 
-| Yêu cầu | Hiện trạng | Cách sửa |
-|---|---|---|
-| Báo cáo LaTeX theo template | Task SEM-50 chỉ yêu cầu `report/REPORT.md`; repo chưa có file `.tex` hay template | Đổi đầu ra SEM-50 sang `report/latex/` và PDF |
-| Bố cục 3 chương và phụ lục | Bản nháp trên nhánh `codex/SEM-50-report-claims` theo bố cục bài nghiên cứu 8 mục, thiếu cài đặt, cấu hình, triển khai, vấn đề gặp phải, phụ lục phân công | SEM-50 sắp lại theo bảng mục 1 |
-| Video demo là mục phải nộp | SEM-53 chỉ gọi là video dự phòng, chưa yêu cầu Drive và chia sẻ cho giảng viên | Bổ sung vào SEM-53 |
-| ZIP đúng tên, link Drive trong báo cáo | SEM-55 chỉ có manifest và README | Bổ sung đóng gói ZIP và checklist vào SEM-55 |
-| Bảng phân công đúng thực tế | PLAN, TEAM_ASSIGNMENTS, PRESENTATION_PLAN, EXPERIMENT_PROTOCOL còn ghi người phụ trách cũ | Đã sửa theo `tasks/catalog.json` và Project |
+| Yêu cầu | Trạng thái |
+|---|---|
+| Báo cáo theo template LaTeX UIT, 3 chương và phụ lục phân công | Đã viết đủ mục, còn biên dịch PDF trên Overleaf |
+| PPTX | Đã có bản cuối 15 trang trình bày |
+| Mã nguồn code và LaTeX | Đã gom trong gói nộp |
+| Demo | Đã có APK, video 2 phút 4 giây (app "Tin tức") và bộ ảnh ba cách trên OPPO Find X9 |
+| File ZIP | `IE307.R11_Seminar_Nhom4.ZIP`, đóng gói sau khi có PDF |
+| Quyền truy cập Drive cho giảng viên | Trưởng nhóm kiểm tra trước khi nộp |
 
-## 4. Thông tin còn thiếu
+## 4. Phần báo cáo ghi rõ là chưa làm
 
-- Số nhóm X để đặt tên ZIP.
-- File template LaTeX của môn chưa có trong repo; SEM-50 cần nhận template trước khi chuyển nội dung.
-- Hạn nộp đã được dời so với kế hoạch ban đầu. Khi viết mục Kết quả đầu ra, dùng pilot đã kiểm chứng và ghi rõ những lượt đo chính còn thiếu.
+- 33 lượt đo chính thức. Năm lượt tín hiệu ngầm ngày 23/12 là phần [bổ sung](evidence/SEM-56/BO_SUNG_2026-12-23.md), không tính vào đó.
+- Đo pin, thử chế độ ngủ sâu và vuốt tắt app trên điện thoại thật. Buộc dừng mới thử một lần.
