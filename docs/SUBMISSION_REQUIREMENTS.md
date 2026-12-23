@@ -47,11 +47,11 @@ Quy tắc đóng gói:
 
 | Yêu cầu | Trạng thái |
 |---|---|
-| Báo cáo theo template LaTeX UIT, 3 chương và phụ lục phân công | Đã viết đủ mục, còn biên dịch PDF trên Overleaf |
+| Báo cáo theo template LaTeX UIT, 3 chương và phụ lục phân công | Đã viết đủ mục. PDF trong gói xuất từ bản Word cùng nội dung; mã LaTeX chưa biên dịch thử trên Overleaf |
 | PPTX | Đã có bản cuối 15 trang trình bày |
 | Mã nguồn code và LaTeX | Đã gom trong gói nộp |
 | Demo | Đã có APK, video 2 phút 4 giây (app "Tin tức") và bộ ảnh ba cách trên OPPO Find X9 |
-| File ZIP | `IE307.R11_Seminar_Nhom4.ZIP`, đóng gói sau khi có PDF |
+| File ZIP | `IE307.R11_Seminar_Nhom4.ZIP`, đã đóng gói thử ngày 24/12; đóng lại nếu sửa báo cáo |
 | Quyền truy cập Drive cho giảng viên | Trưởng nhóm kiểm tra trước khi nộp |
 
 ## 4. Phần báo cáo ghi rõ là chưa làm
