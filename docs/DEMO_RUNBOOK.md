@@ -1,6 +1,6 @@
 ﻿# Demo runbook — SEM-52
 
-**Readiness: NOT READY.** This runbook is prepared, but there is no release APK for this branch. Before using it, complete `release/BUILD_MANIFEST.json`, confirm its source revision and APK SHA-256, and verify the device has that exact APK installed. Never present a `NOT_RUN` slot or fixture as a completed demo result.
+**Trạng thái 23/12/2026:** demo ba cách đã chạy trên OPPO Find X9 ngày 18/12/2026, xem [ảnh và mốc giờ](evidence/SEM-56/DEMO_2026-12-18.md) kèm SHA-256 của APK. Các bước dưới đây viết cho bản ứng viên tháng 11; chỗ ghi "not built" là trạng thái lúc đó. Never present a `NOT_RUN` slot or fixture as a completed demo result.
 
 ## 1. Preconditions
 
