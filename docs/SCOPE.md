@@ -4,7 +4,7 @@ Cập nhật 30/10/2026 theo kế hoạch hiện hành. Đây là phạm vi sả
 
 ## Mục tiêu
 
-Xây một demo Android nhỏ dạng bảng tin môn học để quan sát việc dữ liệu mới đi từ server vào cache khi ứng dụng ở nền. Người nghe cần phân biệt được trigger, lúc worker thật sự chạy và lúc snapshot mới được áp dụng.
+Xây một demo Android nhỏ dạng app tin tức để quan sát việc dữ liệu mới đi từ server vào cache khi ứng dụng ở nền. Người nghe cần phân biệt được trigger, lúc worker thật sự chạy và lúc snapshot mới được áp dụng.
 
 ## Phạm vi chức năng
 

@@ -19,7 +19,7 @@ Tỷ lệ 80/20 là công sức, không áp đặt tỷ lệ số slide. Phần 
 |---|---|
 | Nền tảng | Android; Kotlin + Compose, Room, WorkManager, Firebase Messaging |
 | Backend | Node.js + TypeScript, Firebase Admin SDK; API nhỏ và lệnh CLI, không làm dashboard web |
-| Bài toán | Một bảng tin môn học, mỗi bản cập nhật có version tăng đơn điệu |
+| Bài toán | Một app tin tức, mỗi bản cập nhật có version tăng đơn điệu |
 | Dữ liệu | Một snapshot nhỏ, lưu cache; lấy bản hiện hành từ server |
 | Thiết bị | Máy ảo có Google Play services cho ca kiểm soát; OPPO Find X9 cho đối chiếu |
 | Trình bày | 15 phút gồm 4 phút demo; phân bổ chi tiết tại PRESENTATION_PLAN.md |
