@@ -1,0 +1,69 @@
+Ngày 17/12/2026, nhóm chạy ứng dụng trên OPPO Find X9 dùng Android 17. Nhóm giữ nguyên dữ liệu giữa ba lượt để người xem theo dõi bảng tin từ phiên bản 1 đến phiên bản 4. Điện thoại đang sạc qua USB, có Google Play services và dùng bản cài tích hợp Firebase. Ứng dụng và máy chủ cùng lấy từ mã nguồn \texttt{0e30546}. \opposource{docs/evidence/SEM-53/OPPO_2026-12-17.md}{Nhật ký trên OPPO}.
+
+\subsection{Thông báo đẩy im lặng đưa lịch thi lên điện thoại}
+Lúc 14:02:11, nhóm đồng bộ thủ công để lưu bản 1 rồi đưa ứng dụng về nền. Phía gửi chuyển một thông điệp chỉ chứa dữ liệu, có mức ưu tiên thường, qua FCM. Khi mở lại ứng dụng, người dùng thấy mục Lịch thi giữa kỳ ở đầu danh sách. Trong Nhật ký, dòng Push im lặng nằm phía trên dòng Bấm tay, cho thấy hai lượt có nguồn khác nhau.
+
+\begin{figure}[!ht]
+\centering
+\oppoimage{.322}{10-oppo-push-truoc-v1}\hfill
+\oppoimage{.322}{11-oppo-push-sau-v2}\hfill
+\oppoimage{.322}{12-oppo-push-nhat-ky}
+\caption{Bản 1 trước khi gửi, bản 2 sau khi nhận tín hiệu và nhật ký trên OPPO}
+\end{figure}
+
+\textbf{Cách đọc giao diện.} Ở ảnh bên trái, ô Cách nhận đã ghi Chỉ push nhưng lượt gần nhất vẫn là Bấm tay. Ô này phản ánh lựa chọn của người dùng. Thẻ Lượt đồng bộ gần nhất bên dưới cho biết điều gì đã thực sự kích hoạt lần cập nhật. Ở ảnh giữa, cả bốn bước đều có thời điểm ghi nhận.
+
+\clearpage
+\subsection{Đối chiếu tín hiệu với lần lưu bản tin}
+Trong thời gian ứng dụng ở nền, màn hình không hiển thị các bước xử lý. Nhóm đối chiếu trạng thái trước và sau thao tác với nhật ký lưu trong Room. Hình~\ref{fcmtimeline} dùng dữ liệu đã lưu để giải thích những gì xảy ra giữa hai lần mở ứng dụng.
+
+\begin{figure}[!ht]
+\centering
+\oppoimage{1}{16-oppo-push-timeline}
+\caption{Nhật ký minh họa lần gửi FCM và các sự kiện trên điện thoại}\label{fcmtimeline}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\caption{Các mốc trên điện thoại trong lượt \texttt{sem53-oppo-push-r1} theo giờ Việt Nam}
+\begin{tabularx}{\linewidth}{|l|l|>{\raggedright\arraybackslash}X|}
+\hline
+Thời điểm & Sự kiện & Ý nghĩa \\ \hline
+
+14:02:54.152 & \texttt{push\_received} & Ứng dụng nhận tín hiệu khi ở nền. \\ \hline
+14:02:54.221 & \texttt{work\_started} & Android cho phép tác vụ PUSH chạy khi máy còn giữ bản 1. \\ \hline
+14:02:54.238 & HTTP 200 & Máy chủ trả nội dung phiên bản 2. \\ \hline
+14:02:54.245 & \texttt{snapshot\_applied} & Ứng dụng lưu phiên bản 2 vào Room. \\ \hline
+
+\end{tabularx}
+\end{table}
+
+Thông điệp mang mã \texttt{sem53-oppo-signal-1}. Việc FCM chấp nhận thông điệp chỉ xác nhận bước gửi. Mã thông điệp trùng khớp ở hai đầu và sự kiện nhận trên máy xác nhận tín hiệu đã tới ứng dụng. Hai mốc cuối giúp phân biệt lúc dữ liệu về tới máy với lúc ứng dụng đã ghi dữ liệu. Bảng trên chỉ dùng đồng hồ điện thoại nên không cho biết thời gian truyền từ máy chủ qua FCM.
+
+\clearpage
+\subsection{Lịch định kỳ và tình huống chủ động bỏ gửi}
+Lúc 14:05:36, nhóm chọn Chỉ định kỳ. Lần kiểm tra đầu nhận HTTP 304 vì bản 2 trên máy vẫn còn mới. Đến 14:05:56, máy chủ đã có bản 3 về hạn nộp slide. Nhóm để ứng dụng ở nền và không ép bộ lập lịch chạy. Lúc 14:20:59, tác vụ định kỳ lưu bản 3.
+
+\begin{figure}[!ht]
+\centering
+\oppoimage{.322}{13-oppo-periodic-sau-v3}\hfill
+\oppoimage{.322}{14-oppo-hybrid-sau-v4}\hfill
+\oppoimage{.322}{15-oppo-hybrid-nhat-ky}
+\caption{Hạn nộp slide ở bản 3, phòng thi ở bản 4 và nhật ký chế độ kết hợp}
+\end{figure}
+
+\clearpage
+\subsection{Cách xác nhận tác vụ dự phòng đã chạy}
+Lúc 14:22:43, nhóm chuyển sang Kết hợp. Lúc 14:23:04, máy chủ tạo bản 4 và chủ động bỏ qua thao tác gửi. Nhật ký không có sự kiện nhận tín hiệu trong lượt này. Đến 14:36:15, tác vụ có nguồn PERIODIC đã lưu thông báo phòng thi.
+
+\begin{figure}[!ht]
+\centering
+\oppoimage{1}{17-oppo-hybrid-skip-push}
+\caption{Khung trích kết quả lệnh tạo bản 4 với tùy chọn bỏ gửi tín hiệu}
+\end{figure}
+
+Lịch kết hợp giữ nhịp của công việc trước đó. Vì vậy, lần lưu bản 4 cách lần lưu bản 3 khoảng 15 phút dù người dùng mới chuyển chế độ được gần 14 phút. Điều kiện đang sạc và nối USB cũng cần được xét đến khi diễn giải kết quả trên thiết bị này.
+
+Để kiểm tra kết quả, trước hết cần đọc trường \texttt{reason} ở phía gửi. Giá trị \texttt{FAULT\_INJECTION\_SKIP} xác nhận máy chủ đã bỏ qua bước gửi theo kịch bản. Tiếp theo, đối chiếu bản 4 ở máy chủ với bản 4 trong Room và kiểm tra nguồn của tác vụ đã lưu. Ba dấu hiệu này giải thích vì sao bảng tin vẫn thay đổi dù điện thoại không nhận được tín hiệu cho bản 4.
+
+Nếu chỉ quan sát màn hình sau khi mở lại ứng dụng, người xem có thể cho rằng chế độ Kết hợp đã nhận thông báo đẩy. Nhật ký cho thấy lần cập nhật này đến từ lịch định kỳ. Lượt minh họa xác nhận đường dự phòng hoạt động trong điều kiện thử trên máy, còn khả năng FCM chuyển phát thành công cần được đánh giá bằng các lượt có gửi tín hiệu.

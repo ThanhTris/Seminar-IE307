@@ -1,0 +1,91 @@
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \AddToHookNext{shipout/background}{%
+    \put(24,-821.05){\color[HTML]{215E99}\begingroup
+      \setlength{\fboxsep}{3pt}\setlength{\fboxrule}{.8pt}
+      \fbox{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{2pt}%
+        \fbox{\rule{0pt}{\dimexpr\paperheight-59.6pt}\rule{\dimexpr\paperwidth-59.6pt}{0pt}}}%
+    \endgroup}}
+  \centering
+  \setlength{\parskip}{0pt}
+  {\fontsize{13}{17}\selectfont\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN, ĐHQG-HCM\par}
+  \smallskip
+  {\fontsize{15}{19}\selectfont\bfseries KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN\par}
+  \vfill
+  \includegraphics[width=5.41cm,height=4.46cm]{assets/uit-logo.png}\par
+  \vfill
+  {\fontsize{18}{24}\selectfont\bfseries BÁO CÁO SEMINAR\par
+   \vspace{.8cm}
+   XỬ LÝ VIỆC TÌM NẠP NỀN VÀ\par
+   THÔNG BÁO ĐẨY IM LẶNG\par}
+  \vfill
+  \begin{minipage}{\linewidth}
+    \fontsize{13}{18}\selectfont
+    \textbf{Môn học:} IE307 -- Công nghệ lập trình đa nền tảng cho ứng dụng di động\par\medskip
+    \textbf{Giảng viên hướng dẫn:} ThS. Phạm Nhật Duy\par\medskip
+    \textbf{Thực hiện bởi nhóm 4, bao gồm:}\par\medskip
+    \begin{tabbing}
+    \hspace{.6cm}\=\hspace{7.1cm}\=\hspace{3.8cm}\=\kill
+    \>\textbf{Họ và tên}\>\textbf{MSSV}\>\textbf{Vai trò}\\[4pt]
+    \>Lê Thị Thùy Trang\>23521627\>Thành viên\\[3pt]
+    \>Nguyễn Thanh Trí\>23521645\>Trưởng nhóm\\[3pt]
+    \>Trần Minh Hoài Tâm\>23521394\>Thành viên\\[3pt]
+    \>Nguyễn Quốc Trung\>23521680\>Thành viên\\[3pt]
+    \>Phạm Hoàng Vinh\>23521793\>Thành viên\\[3pt]
+    \>Nguyễn Minh Tuấn\>23521720\>Thành viên
+    \end{tabbing}
+  \end{minipage}
+  \vfill
+\end{titlepage}
+\cleardoublepage
+\setcounter{page}{2}
+\hypersetup{pageanchor=true}
+\chapter*{NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN}
+\addcontentsline{toc}{chapter}{NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN}
+\begingroup
+\setlength{\parskip}{0pt}
+\newcount\commentline
+\loop\noindent\makebox[\linewidth]{\dotfill}\par\vspace{5pt}
+\advance\commentline by 1
+\ifnum\commentline<21\repeat
+\vspace{10pt}
+\begin{flushright}
+\begin{minipage}{.61\linewidth}
+\centering
+\textit{…………, ngày …… tháng …… năm 2026}\par\medskip
+\textbf{Người nhận xét}\par
+\textit{(Ký tên và ghi rõ họ tên)}
+\end{minipage}
+\end{flushright}
+\endgroup
+\clearpage
+
+\begingroup
+\setlength{\parskip}{0pt}
+\fontsize{13}{16}\selectfont
+\phantomsection
+\addcontentsline{toc}{chapter}{MỤC LỤC}
+\tableofcontents
+\endgroup
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH SÁCH HÌNH ẢNH}
+\listoffigures
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH SÁCH BẢNG}
+\listoftables
+\clearpage
+\chapter*{TÓM TẮT}
+\addcontentsline{toc}{chapter}{TÓM TẮT}
+\fontsize{13}{17}\selectfont
+Khi người dùng rời ứng dụng bảng tin, máy chủ vẫn có thể đăng thông báo mới. Nhóm xây dựng ứng dụng Android để kiểm tra khi nào bản tin trên máy được cập nhật và cách ứng dụng xử lý một lần gửi thông báo bị bỏ qua. Ứng dụng đọc dữ liệu từ Room. Công việc định kỳ do WorkManager quản lý và tín hiệu đẩy im lặng qua Firebase Cloud Messaging (FCM) cùng dẫn đến một quy trình lấy dữ liệu và kiểm tra phiên bản.
+
+Trong 23 lượt thử sơ bộ, 10 lượt hoàn tất hợp lệ. Trên OPPO Find X9, ứng dụng thực hiện năm chu kỳ trong 90 phút. Chu kỳ đầu lưu phiên bản 5, bốn chu kỳ sau giữ nguyên dữ liệu. Ở hai lượt thử chế độ kết hợp, ứng dụng lấy được bản mới qua lịch định kỳ dù máy chủ chủ động bỏ gửi tín hiệu.
+
+Ngày 17/12/2026, nhóm đã gửi thông báo đẩy im lặng qua Firebase tới OPPO Find X9 khi ứng dụng ở nền. Điện thoại nhận tín hiệu, tải bản tin phiên bản 2 và lưu vào Room. Tiếp đó, lịch định kỳ cập nhật phiên bản 3 và tải phiên bản 4 khi máy chủ chủ động bỏ gửi tín hiệu ở chế độ kết hợp.
+
+Ba lượt minh họa cho thấy cách từng cơ chế hoạt động trên cùng một thiết bị. Nhóm chưa chạy thí nghiệm E02 theo quy trình đo (\texttt{NOT\_RUN}). Dữ liệu hiện có chưa đủ để so sánh độ trễ hoặc tỷ lệ hoàn thành của ba chế độ.
+
+\clearpage
